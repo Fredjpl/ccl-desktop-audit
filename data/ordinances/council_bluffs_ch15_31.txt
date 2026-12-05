@@ -1,0 +1,74 @@
+SOURCE: https://councilbluffs.municipalcodeonline.com/book?type=ordinances#name=Chapter_15.31_-_COMMUNICATION_TOWERS
+RETRIEVED: 2026-12-02
+CAPTURE METHOD: manual (the code host rejects scripted requests via a same-site AJAX filter; text copied from the rendered page)
+
+Chapter 15.31 - COMMUNICATION TOWERS
+
+15.31.010 Statement Of Intent
+
+The purpose of this chapter is to provide for the appropriate location of communication towers and related accessory facilities to serve the needs of the community. The conditional use procedure set forth in CBMC 15.02 provides for the review and discretionary approval of communication tower sites considering conditions specific to the location while offering uniform and comprehensive standards for the development of functionally equivalent services. These regulations are designed to assure the managed development of the community's communication infrastructure through a timely and responsible review process.
+
+(Ord. No. 6053, § 1, 3-8-2010)
+
+15.31.020 Applicability
+
+Communication towers exceeding the maximum height allowed in the underlying zoning district to a maximum height of two hundred (200) feet are permitted in all zoning districts, subject to approval of a conditional use permit as set forth in CBMC 15.02 and the additional minimum standards in this chapter.
+
+The following types of communication towers are subject to the standards and procedures of this chapter:
+UHF, VHF and cable television.
+AM, FM, and two-way radio.
+Fixed point microwave.
+Wireless communications, including but not limited to paging, cellular, enhanced specialized mobile radio (ESMR), and personal communications systems (PCS).
+An antenna and supporting structure for the following are exempt from the development standards of this chapter and are allowed in any zoning district, if accessory to a permitted use and in compliance with other applicable regulations of that zoning district.
+Amateur radios licensed by the FCC.
+Citizens band radios.
+Direct broadcast satellite discs.
+Conventional home television antennas, including UHF and VHF antennas.
+Towers for police, fire and emergency communications or other municipal systems are exempt from the development standards of this chapter.
+Towers attached to utility poles located in public right-of-way are exempt from the development standards of this chapter. However, placement of such towers shall be subject to review and approval by the public works department and the appropriate utility.
+Communications facilities to be co-located onto an existing legally established tower with no increase in height are exempt from the review procedures of this chapter. However, documentation of the capacity of the structure to support weight or wind load from the additional equipment shall be provided to the building division of the public works department prior to issuance of a building permit.
+Building-attached facilities, either roof mounted antennas or antennas attached to the side of a building are exempt from the standards and conditions of this chapter. These structures shall be subject to review for compliance with all applicable federal, state and local regulations by the building division of the public works department, prior to issuance of any local permits. The community development department shall have the authority to approve placement of communication facilities proposed to be mounted on other structures such as water tanks, steeples or other creative locations, if it is determined that the proposed location is consistent with the facilities exempted from the procedures of this chapter.
+No tower shall be constructed in a manner which will interfere with emergency communication transmissions of the county. The applicant shall request documentation from the county sheriff to verify that said tower will not create such interference. Said documentation shall be submitted with the application. Any cost incurred in the process of certifying that the tower, transmitter, receiver or any other communications equipment will not interfere with emergency communication transmissions shall be at the applicant's expense.
+
+(Ord. No. 6053, § 2, 3-8-2010)
+
+15.31.030 Accessory Uses
+Accessory structures used in direct support of a tower, including equipment cabinets and fencing shall be allowed, but not broadcast studios, vehicle storage or other outdoor storage unless otherwise permitted in the zoning district.
+
+(Ord. 5458 § 3 (part), 1999)
+
+15.31.040 Site Plan Review Procedure
+Application. The property owner or their authorized representative may submit an application for a conditional use permit. The application shall be filed with the community development department, along with the required filing fee. The following information shall be considered the minimum. The community development director shall determine the adequacy and completeness of the application prior to scheduling the case before the zoning board of adjustment.
+Legal description and location of the property with a scaled drawing with north arrow and date, showing the relationship of the parcel to the surrounding area;
+A site plan showing all existing and proposed structures located within the property, total acreage of the parcel, dimensions and distances of all structures within the property and two hundred (200) feet beyond the property line;
+Engineering information and drawings pertaining to tower design, building materials, accessory structures and attached equipment, capacity and the number and type of antennas;
+A landscape plan, including screening, fencing, lighting and security measures. Notice or proof of application to the Federal Aviation Administration, Federal Communications Commission and/or any other applicable state or federal regulator allowing a tower at the proposed location. Final notice shall be required prior to issuance of the building permit, if a conditional use permit is granted.
+
+(Ord. 5458 § 3 (part), 1999)
+
+15.31.050 Standards And Conditions For Approval
+
+Conditional use permits for the purpose of installing communication towers shall be evaluated based on the following information:
+
+Compliance with CBMC 15.02 "Administration and Enforcement" authorizing the zoning board of adjustment to make final decisions on applications for conditional uses and the process as described in that chapter.
+The type and purpose of the tower.
+The height of the proposed tower as measured from the natural undisturbed ground surface below the center of the base of the tower to the tip of the highest antenna or piece of equipment attached.
+Minimum setbacks from all adjoining property equal to:
+One hundred percent (100%) of the tower height from the base of the tower to any adjoining residential dwelling, whether located upon residentially zoned property or not.
+Twenty (20) feet from the base of the tower to any adjoining lot which is not zoned for residential use.
+The zoning board of adjustment may reduce the required setbacks on a finding that such reduction will not adversely affect adjacent properties and is consistent with the purpose and intent of this chapter.
+Operational characteristics of the facility including maintenance routines, employee access and security requirements.
+Landscaping and other buffers proposed to screen the base of the tower from residential or commercial uses, streets, parks or other public property.
+Other proposed measures to minimize the adverse visual effects on adjacent land including lighting, non-interference with radio and television reception or other mitigating factors.
+Proximity to other towers and documentation of incompatibility with those towers, attempts to co-located and/or accommodate other providers on the proposed tower.
+Towers requiring painting or lighting to meet Federal Aviation Administration requirements are permitted in any zoning district.
+
+(Ord. No. 6053, § 3, 3-8-2010)
+
+15.31.060 Additional Regulations
+A conditional use permit shall become void two years after the date of approval unless the applicant has obtained a building permit and is in the process of or has completed construction of the communication tower as approved;
+A conditional use permit approved subject to these procedures shall run with the land and continue to be valid regardless of change of ownership of either the land or the approved structure; however, the owner is required to notify the city of any subleases or shared use of the tower.
+After proper notice of a public hearing on the matter as required elsewhere in this title, the zoning board of adjustment may revoke a conditional use if it finds that the use is in violation of the terms of approval;
+All obsolete or unused towers and accessory facilities shall be removed at owner's expense within twelve (12) months of cessation of operation at the site.
+
+(Ord. 5458 § 3 (part), 1999)

@@ -1,0 +1,31 @@
+# Transcribed from the client's human audit "Tinlam_Desktop Audit -TI-OPP-35482 with Zoning.docx" (dated 5/30/24).
+# Used ONLY for comparison after generation - never read by the generator.
+opp_id: TI-OPP-35482
+source_file: "Tinlam_Desktop Audit -TI-OPP-35482 with Zoning.docx"
+date: 2024-05-30
+radius_ft: 779
+rad_ft: 125
+recommendation: Proceed to SCIP
+existing_site: "122' monopole owned by American Towers (unregistered)"
+jurisdictions:
+  - {name: City of Council Bluffs, share: 100, level: null, path: "CUP (Zoning Board of Adjustment) in R-1 and A-2, up to 200 ft; A-2 parcels preferred"}
+ordinance_url: https://councilbluffs.municipalcodeonline.com/book?type=ordinances#name=Chapter_15.31_-_COMMUNICATION_TOWERS
+floodplain: "not a factor"
+wetlands: "not a factor"
+elevation: "drops up to 130 ft"
+towers_2mi: 21
+towers_half_mi: 1
+parcels:
+  A: {owner: SHARLENE D ANDERSON, pin: "754329326004", note: "Preclusive zoning (cannot meet setbacks)"}
+  B: {owner: RANDALL T & CHRISTY L NASH, pin: "754329177010", note: "Primary pursuit in A-1"}
+  C: {owner: DANIEL B & NANCY S STUBBLEFIELD, pin: "754329326001"}
+  D: {owner: CAIN LYLE EDWARD JR TRUST, pin: "754329326005", note: "+ other property"}
+  E: {owner: JOHN M SHULL, pin: "754329177006", note: "Primary pursuit in A-1"}
+  F: {owner: WILLIAM F & LISA LYN BUHRMAN, pin: "754329327011"}
+  G: {owner: PAUL D SMITH, pin: "754329327014"}
+  H: {owner: KIMBERLY K LAWLESS, pin: "754329327012"}
+human_issues:
+  - "Parcels B and E are marked 'Primary pursuit in A-1', but the recommendation text and the city zoning layer give A-2 for the north part of the ring (there is no A-1 here)."
+  - "Only 8 parcels listed; no disposition except parcel A."
+  - "No zoning level label."
+  - "Parcel A (Anderson) is marked 'Preclusive zoning (cannot meet setbacks)', but the footprint test finds ~3.3 ac of the parcel at least 135 ft from every mapped dwelling and 20 ft from its lot lines (generated letter Q, Pursue) - the evidence supports pursuing it, subject to field check."

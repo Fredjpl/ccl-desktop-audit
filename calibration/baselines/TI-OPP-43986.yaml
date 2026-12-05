@@ -1,0 +1,34 @@
+# Transcribed from the client's human audit "TI-OPP-43986 Desktop Audit-with zoning_5.02.26 - MOST RECENT DA DOCUMENT.docx"
+# (dated 5/02/26) - the client's most recent template. Used ONLY for comparison after generation.
+opp_id: TI-OPP-43986
+source_file: "TI-OPP-43986 Desktop Audit-with zoning_5.02.26 - MOST RECENT DA DOCUMENT.docx"
+date: 2026-05-02
+radius_ft: 3281
+rad_ft: 215
+recommendation: Proceed to SCIP
+existing_site: "250' registered self-support tower owned by Array Digital Infrastructure (ASR 1257292)"
+jurisdictions:
+  - {name: City of Oakland, share: null, level: 4, path: "towers only listed in M-1; elsewhere a text amendment"}
+  - {name: Pottawattamie County, share: null, level: 3, path: "8.004.220; R-2 and A-2 in the ring"}
+ordinance_url: https://www.cityofoaklandiowa.com/sites/default/files/uploads/ordinances/135310758.pdf ; https://www.pottcounty-ia.gov/files/county_code/_86947.pdf
+floodplain: "(map only)"
+wetlands: "(map only)"
+towers_2mi: 3
+towers_2mi_note: "2 constructed + 1 granted"
+parcels:
+  A: {owner: R-L CLEAVELAND LLC, pin: "753907176002"}
+  B: {owner: CLEAVELAND RICHARD, pin: "753907300008"}
+  C: {owner: RONALD & SUSAN ADAMS, pin: "753907300010"}
+  D: {owner: LOESS TRAILS FARMS INC, pin: "753907300011", note: "and 753907400007"}
+  E: {owner: WHITE LISA CHRISTINE, pin: "753918100001", note: "and 753918100005, 753918100006, 753918200003"}
+  F: {owner: HERITAGE FOX LTD, pin: "753918100005"}
+  G: {owner: DAVIS LAND CORP, pin: "753918300002"}
+scip_followup: "SCIP (2026-06-11) recommends Candidate A (Lisa White, Hemlock Ave, 'In Search Ring: no') and Candidate B (Loess Trails Farm Inc., in ring); both county, CUP."
+human_issues:
+  - "PIN 753918100005 is listed under both WHITE LISA CHRISTINE and HERITAGE FOX LTD."
+  - "Oakland: says towers are only allowed in M-1 so a text amendment is needed, but Oakland Sec. 5.A.7 lists 'Radio tower or broadcasting station' as a City Council special use in any district - a possible path the audit does not mention."
+  - "County block's Building Permit and Ancillary Permit lines say 'through the City of Oakland' (copied from the city block)."
+  - "Entitlement timeframe given twice with different values (4-5 months and 5-6 months) in each block."
+  - "'The entire search ring is partially within the City of Oakland' - self-contradictory; no share given."
+  - "Header says Customer Region: East; the tranche sheet says WEST."
+  - "County Level 3 = a typical CUP in the template's wording; the county text agrees a CUP is needed (R-2 caps by-right towers at 100 ft, the tower is ~225 ft) - same path, different scale."

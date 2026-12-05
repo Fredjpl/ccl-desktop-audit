@@ -1,0 +1,990 @@
+{
+  "opp_id": "TI-OPP-37954",
+  "tower_h_ft": 130.0,
+  "radius_ft": 979.0,
+  "rad_ft": 120.0,
+  "airport_flags": [
+    {
+      "airport": "Eppley Airfield (OMA)",
+      "text": "Public-use airport 19,543 ft from ring centre (W); 100:1 notice surface allows ~195 ft at that distance."
+    }
+  ],
+  "proceed": true,
+  "reason": "",
+  "level": 4,
+  "jurisdictions": [
+    {
+      "key": "pottawattamie_county",
+      "label": "Pottawattamie County (unincorporated)",
+      "share": 21.433907260552434,
+      "n_parcels": 5,
+      "n_pursue": 4,
+      "level": 4,
+      "district_source": "county zoning GIS",
+      "districts": {
+        "R-2": 100.00000000000017
+      }
+    },
+    {
+      "key": "council_bluffs",
+      "label": "City of Council Bluffs, IA",
+      "share": 78.56609273944767,
+      "n_parcels": 88,
+      "n_pursue": 9,
+      "level": 4,
+      "district_source": "Council Bluffs zoning GIS",
+      "districts": {
+        "R-1": 96.68167117468501,
+        "R-3": 3.3183344685559373
+      }
+    }
+  ],
+  "dispositions": {
+    "Pursue": 13,
+    "Do not pursue": 69,
+    "Unresolved": 11
+  },
+  "parcels": [
+    {
+      "letter": "C",
+      "pin": "754317351003",
+      "owner": "ABEL, LANNING K-VIRGINIA S",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 0.29
+    },
+    {
+      "letter": "CM",
+      "pin": "754318451004",
+      "owner": "SOUTHSIDE AUTO SUPPLY INC",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.01
+    },
+    {
+      "letter": "CK",
+      "pin": "754318451021",
+      "owner": "COLE, MATTHEW B",
+      "district": "R-3",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 0.32
+    },
+    {
+      "letter": "CH",
+      "pin": "754318454005",
+      "owner": "TRUE, COURTNEY",
+      "district": "R-3",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.0
+    },
+    {
+      "letter": "CI",
+      "pin": "754318454006",
+      "owner": "MCCARTY, JONATHAN M-TARA J",
+      "district": "R-3",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.39
+    },
+    {
+      "letter": "CJ",
+      "pin": "754318454007",
+      "owner": "ZIMMER, MATTHEW LEE AND KACI",
+      "district": "R-3",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 1.09
+    },
+    {
+      "letter": "A",
+      "pin": "754318476006",
+      "owner": "CHRISTIAN, KEVIN J-MICHELLE M",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 4.66
+    },
+    {
+      "letter": "CL",
+      "pin": "754318476007",
+      "owner": "COUNCIL BLUFFS, CITY OF",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 5.37
+    },
+    {
+      "letter": "B",
+      "pin": "754318476008",
+      "owner": "MCKEE, DIANE S",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 4.48
+    },
+    {
+      "letter": "CG",
+      "pin": "754319203019",
+      "owner": "BOLLING, JOSEPH G",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 5.96
+    },
+    {
+      "letter": "CE",
+      "pin": "754319203028",
+      "owner": "HAYMARKET RENTALS LLC",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 1.93
+    },
+    {
+      "letter": "CD",
+      "pin": "754319203029",
+      "owner": "CONNOLLY, BENJAMIN-MADELINE",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.91
+    },
+    {
+      "letter": "CL",
+      "pin": "754319226001",
+      "owner": "COUNCIL BLUFFS, CITY OF",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 10.69
+    },
+    {
+      "letter": "BZ",
+      "pin": "754319226002",
+      "owner": "WEIKERT, BRET R-JESSIE L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 3.17
+    },
+    {
+      "letter": "CC",
+      "pin": "754319226003",
+      "owner": "WHALEY, JILLIAN MARIE",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "CB",
+      "pin": "754319226004",
+      "owner": "BUMAN, KRISTI A",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "CA",
+      "pin": "754319226005",
+      "owner": "WILLIAMS, MARCUS L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "BX",
+      "pin": "754319226006",
+      "owner": "JONES, DALTON L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "BT",
+      "pin": "754319226007",
+      "owner": "REICKS, JOSHUA M-KYLA A",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "BQ",
+      "pin": "754319226008",
+      "owner": "WINDLAN, SARAH",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "BN",
+      "pin": "754319226009",
+      "owner": "JOHANNES, LORI KEIKO",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "BH",
+      "pin": "754319226010",
+      "owner": "PENNER, MAKAYLA M",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "BC",
+      "pin": "754319226011",
+      "owner": "JACOBSMA, CRAIG-CYNTHIA S",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.21
+    },
+    {
+      "letter": "AR",
+      "pin": "754319226012",
+      "owner": "SCHNITKER, ROGER-KIMBERLEY TRUST",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.28
+    },
+    {
+      "letter": "AS",
+      "pin": "754319226013",
+      "owner": "HOFFMAN, JOHN M",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "AT",
+      "pin": "754319226014",
+      "owner": "SCOTT, RICHARD M",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "CF",
+      "pin": "754319226901",
+      "owner": "ALLTEL COMMUNICATIONS OF NE",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.01
+    },
+    {
+      "letter": "BY",
+      "pin": "754319227001",
+      "owner": "TINDALL, JASON C",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "BW",
+      "pin": "754319227002",
+      "owner": "AMBROSE, DONALD H-LINDA K",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "BU",
+      "pin": "754319227003",
+      "owner": "SLOBODNY, ZACHARY-TAYLOR",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "BS",
+      "pin": "754319227004",
+      "owner": "ARNETT, TIMOTHY A-SHERRY K",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.14
+    },
+    {
+      "letter": "BP",
+      "pin": "754319227005",
+      "owner": "FOX, THOMAS J",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.14
+    },
+    {
+      "letter": "BM",
+      "pin": "754319227006",
+      "owner": "SMITH, TONY-VICKI",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.14
+    },
+    {
+      "letter": "BI",
+      "pin": "754319227007",
+      "owner": "KOLESAR, CHELSEA M",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "BE",
+      "pin": "754319227008",
+      "owner": "ROCCO RENTALS LLC",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "AZ",
+      "pin": "754319227009",
+      "owner": "POWERS, JOSEPH T-STACEY L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.21
+    },
+    {
+      "letter": "BV",
+      "pin": "754319227010",
+      "owner": "KNUDSON, RICHARD R SR TRUST",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "BR",
+      "pin": "754319227011",
+      "owner": "THOMAS, HOWARD J-ANITA G",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "BO",
+      "pin": "754319227012",
+      "owner": "WINEY, MICHAEL P",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "BK",
+      "pin": "754319227013",
+      "owner": "DEFAZIO, CONNIE",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "BF",
+      "pin": "754319227014",
+      "owner": "OKERBLOOM INVESTMENTS LLC",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "BB",
+      "pin": "754319227015",
+      "owner": "RAGLAND, RONALD H-SHELLEY M",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.24
+    },
+    {
+      "letter": "AV",
+      "pin": "754319227016",
+      "owner": "OLDEROG, TYLER D",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "AW",
+      "pin": "754319227017",
+      "owner": "SENGCHAN, PEG PONESAVANH",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "AX",
+      "pin": "754319227018",
+      "owner": "HUNTLEY, JEREMY M-RONDA J",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.33
+    },
+    {
+      "letter": "AE",
+      "pin": "754319228002",
+      "owner": "MANHART, LINDA M",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "AA",
+      "pin": "754319228003",
+      "owner": "FREDERIKSEN, GERI L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "X",
+      "pin": "754319228004",
+      "owner": "VASARKOVY, ALBERTA L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "U",
+      "pin": "754319228005",
+      "owner": "MORAN, SUE ELLEN",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "S",
+      "pin": "754319228006",
+      "owner": "BUCK, BRIDGET L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "R",
+      "pin": "754319228007",
+      "owner": "MCCAULEY, KATHLEEN A",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "Q",
+      "pin": "754319228009",
+      "owner": "WOLFORD, THERESA M",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "P",
+      "pin": "754319228010",
+      "owner": "POOLE, ANDREW W-ROBIN R",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "O",
+      "pin": "754319228011",
+      "owner": "DEW, JACOB R",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "M",
+      "pin": "754319228012",
+      "owner": "KOZISEK, AARON-KEELEY",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "N",
+      "pin": "754319228013",
+      "owner": "ACKERMAN, TEDD-DEANNA",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "H",
+      "pin": "754319228014",
+      "owner": "MCKEE, DIANE S.",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 6.67
+    },
+    {
+      "letter": "AL",
+      "pin": "754319229001",
+      "owner": "PETERSEN, KENNETH J-ALESSANDRA",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.69
+    },
+    {
+      "letter": "AN",
+      "pin": "754319229002",
+      "owner": "SMELSER, JEANELLE JOYNER",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.4
+    },
+    {
+      "letter": "AM",
+      "pin": "754319229007",
+      "owner": "BURK, ARLO E JR-SANDRA D",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 2.07
+    },
+    {
+      "letter": "W",
+      "pin": "754319229008",
+      "owner": "WIMMER, SCOTT A TRUST",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.24
+    },
+    {
+      "letter": "Z",
+      "pin": "754319229009",
+      "owner": "BARRETT, CARMEN",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "AC",
+      "pin": "754319229010",
+      "owner": "DENEKAS, DAVID L-DAWN",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.25
+    },
+    {
+      "letter": "AG",
+      "pin": "754319229011",
+      "owner": "BAGSHAW, JOHN L-LEIGH A",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.26
+    },
+    {
+      "letter": "AH",
+      "pin": "754319229012",
+      "owner": "KYTE, MARY H LIFE ESTATE",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.26
+    },
+    {
+      "letter": "AJ",
+      "pin": "754319229013",
+      "owner": "MCDOWELL, CLINT JR",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "AK",
+      "pin": "754319229014",
+      "owner": "STEGER, DANIEL J-CHRISTI T",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.11
+    },
+    {
+      "letter": "AI",
+      "pin": "754319229016",
+      "owner": "JONES, SHAWN D-AMANDA N",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 2.71
+    },
+    {
+      "letter": "AF",
+      "pin": "754319229017",
+      "owner": "MCCAULEY, CRAIG-KELLY",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.87
+    },
+    {
+      "letter": "BL",
+      "pin": "754319276004",
+      "owner": "CERNY, DENNIS",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.0
+    },
+    {
+      "letter": "BJ",
+      "pin": "754319276005",
+      "owner": "RUELAS, JOSEPH MICHAEL",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.02
+    },
+    {
+      "letter": "BG",
+      "pin": "754319276006",
+      "owner": "GARRETT, BRANDON MARCUS-AMANDA LEIGH TRUST",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.04
+    },
+    {
+      "letter": "BD",
+      "pin": "754319276007",
+      "owner": "FENDER, JAMES M TRUST",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.06
+    },
+    {
+      "letter": "BA",
+      "pin": "754319276008",
+      "owner": "SHAVER, MAXINE FRANCES TRUST",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.06
+    },
+    {
+      "letter": "AY",
+      "pin": "754319276009",
+      "owner": "FRAMPTON, ERIK P-JILL R",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.07
+    },
+    {
+      "letter": "AU",
+      "pin": "754319276010",
+      "owner": "CROUSE, CHARLES F",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.07
+    },
+    {
+      "letter": "AQ",
+      "pin": "754319279001",
+      "owner": "BATES, MARY ANN TRUST",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "AP",
+      "pin": "754319279005",
+      "owner": "HARVEY, JAMES G-TRACIE C",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.02
+    },
+    {
+      "letter": "AO",
+      "pin": "754319279006",
+      "owner": "FOOTE, SHANE M-JULIA A",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.0
+    },
+    {
+      "letter": "D",
+      "pin": "754320101001",
+      "owner": "JENSEN, TAMMY L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.41
+    },
+    {
+      "letter": "E",
+      "pin": "754320101002",
+      "owner": "JOHNSON, ROBERT P-KATHLEEN J",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.11
+    },
+    {
+      "letter": "F",
+      "pin": "754320102001",
+      "owner": "REINEKE, JEFFREY R-MELANIE",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.45
+    },
+    {
+      "letter": "G",
+      "pin": "754320102002",
+      "owner": "STEENBOCK, PATRICK H-JULIE ANN",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "CL",
+      "pin": "754320102003",
+      "owner": "COUNCIL BLUFFS, CITY OF",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 0.94
+    },
+    {
+      "letter": "I",
+      "pin": "754320102006",
+      "owner": "WISE, JOSHUA A",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.06
+    },
+    {
+      "letter": "L",
+      "pin": "754320102008",
+      "owner": "KLIEGL, DAVID J-STACEY L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.24
+    },
+    {
+      "letter": "K",
+      "pin": "754320102009",
+      "owner": "JONES, KEVIN B",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "J",
+      "pin": "754320102010",
+      "owner": "WOOLERY, BRETT-JODI",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.14
+    },
+    {
+      "letter": "T",
+      "pin": "754320104001",
+      "owner": "LONGNECKER, KATELYN R",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.24
+    },
+    {
+      "letter": "V",
+      "pin": "754320104002",
+      "owner": "THOMAS, RYAN A-ANGEL L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "Y",
+      "pin": "754320104003",
+      "owner": "GROSS, PATRICK M-MARGARET M",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.12
+    },
+    {
+      "letter": "AB",
+      "pin": "754320104004",
+      "owner": "RAVLIN, RICHARD L-MICHELLE D",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.06
+    },
+    {
+      "letter": "AD",
+      "pin": "754320104005",
+      "owner": "JOHNSON, MARC A-REBECCA F",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.0
+    }
+  ],
+  "towers_2mi": 15,
+  "towers_half_mi": 2,
+  "relo": {
+    "reg": "1228914",
+    "owner": "Alltel Corporation",
+    "type": "MAST",
+    "overall_agl_ft": 199,
+    "dist_ft": 0
+  },
+  "filled_inputs": {},
+  "warnings": []
+}

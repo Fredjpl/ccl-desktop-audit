@@ -1,0 +1,3110 @@
+{
+  "opp_id": "TI-OPP-43986",
+  "tower_h_ft": 225.0,
+  "radius_ft": 3281.0,
+  "rad_ft": 215.0,
+  "airport_flags": [
+    {
+      "airport": "-",
+      "text": "Tower height 225 ft > 200 ft AGL: FAA Form 7460-1 notice required (14 CFR 77.9(a)) regardless of airports."
+    }
+  ],
+  "proceed": true,
+  "reason": "",
+  "level": 4,
+  "jurisdictions": [
+    {
+      "key": "pottawattamie_county",
+      "label": "Pottawattamie County (unincorporated)",
+      "share": 58.55709578481246,
+      "n_parcels": 35,
+      "n_pursue": 25,
+      "level": 4,
+      "district_source": "county zoning GIS",
+      "districts": {
+        "R-2": 96.06335459548318,
+        "A-2": 3.9366365579145604
+      }
+    },
+    {
+      "key": "oakland",
+      "label": "City of Oakland, IA",
+      "share": 41.442904215187575,
+      "n_parcels": 270,
+      "n_pursue": 0,
+      "level": 4,
+      "district_source": "not published",
+      "districts": {}
+    }
+  ],
+  "dispositions": {
+    "Pursue": 25,
+    "Do not pursue": 188,
+    "Unresolved": 92
+  },
+  "parcels": [
+    {
+      "letter": "E",
+      "pin": "753907151003",
+      "owner": "HERING, KENNETH D TRUST 2024",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 12.02
+    },
+    {
+      "letter": "H",
+      "pin": "753907176001",
+      "owner": "KNISLEY, MICHELLE A ALVARADO",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 1.07
+    },
+    {
+      "letter": "G",
+      "pin": "753907176002",
+      "owner": "R-L CLEAVELAND LLC",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 3.38
+    },
+    {
+      "letter": "L",
+      "pin": "753907300001",
+      "owner": "ADAMS, RONALD L-SUSAN E",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.35
+    },
+    {
+      "letter": "L",
+      "pin": "753907300002",
+      "owner": "ADAMS, RONALD L-SUSAN E",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 11.9
+    },
+    {
+      "letter": "L",
+      "pin": "753907300003",
+      "owner": "ADAMS, RONALD L-SUSAN E",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 2.01
+    },
+    {
+      "letter": "D",
+      "pin": "753907300004",
+      "owner": "J P PIERCE LLC",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 7.56
+    },
+    {
+      "letter": "I",
+      "pin": "753907300005",
+      "owner": "HYDE, JOSHUA B-TONI M",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 6.36
+    },
+    {
+      "letter": "D",
+      "pin": "753907300006",
+      "owner": "J P PIERCE LLC",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 8.76
+    },
+    {
+      "letter": "N",
+      "pin": "753907300007",
+      "owner": "LOESS TRAILS FARMS INC",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 18.26
+    },
+    {
+      "letter": "M",
+      "pin": "753907300008",
+      "owner": "CLEAVELAND, RICHARD A",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 14.65
+    },
+    {
+      "letter": "K",
+      "pin": "753907300009",
+      "owner": "MILLS, JOLAINE K",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 1.42
+    },
+    {
+      "letter": "L",
+      "pin": "753907300010",
+      "owner": "ADAMS, RONALD L-SUSAN E",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 18.7
+    },
+    {
+      "letter": "N",
+      "pin": "753907300011",
+      "owner": "LOESS TRAILS FARMS INC",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 38.55
+    },
+    {
+      "letter": "M",
+      "pin": "753907400001",
+      "owner": "CLEAVELAND, RICHARD A",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 3.89
+    },
+    {
+      "letter": "N",
+      "pin": "753907400007",
+      "owner": "LOESS TRAILS FARMS INC",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 18.31
+    },
+    {
+      "letter": "P",
+      "pin": "753918100001",
+      "owner": "WHITE, LISA CHRISTINE",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 28.72
+    },
+    {
+      "letter": "P",
+      "pin": "753918100002",
+      "owner": "WHITE, LISA CHRISTINE",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 39.69
+    },
+    {
+      "letter": "U",
+      "pin": "753918100003",
+      "owner": "NORTHWESTERN BELL TELEPHONE CO",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.52
+    },
+    {
+      "letter": "Q",
+      "pin": "753918100004",
+      "owner": "HERITAGE FOX LTD",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 27.76
+    },
+    {
+      "letter": "Q",
+      "pin": "753918100005",
+      "owner": "HERITAGE FOX LTD",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 26.23
+    },
+    {
+      "letter": "P",
+      "pin": "753918100006",
+      "owner": "WHITE, LISA CHRISTINE",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 9.38
+    },
+    {
+      "letter": "P",
+      "pin": "753918200001",
+      "owner": "WHITE, LISA CHRISTINE",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 18.69
+    },
+    {
+      "letter": "P",
+      "pin": "753918200003",
+      "owner": "WHITE, LISA CHRISTINE",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 3.92
+    },
+    {
+      "letter": "S",
+      "pin": "753918300001",
+      "owner": "PARRIS, ANTHONY D-ABBY",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 2.81
+    },
+    {
+      "letter": "R",
+      "pin": "753918300002",
+      "owner": "DAVIS LAND CORP",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 6.71
+    },
+    {
+      "letter": "R",
+      "pin": "753918300003",
+      "owner": "DAVIS LAND CORP",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 2.62
+    },
+    {
+      "letter": "S",
+      "pin": "753918300006",
+      "owner": "PARRIS, ANTHONY D-ABBY",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 1.06
+    },
+    {
+      "letter": "HV",
+      "pin": "754012255006",
+      "owner": "MOSS, AUSTIN D AND BRITTNEE M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.03
+    },
+    {
+      "letter": "HW",
+      "pin": "754012255007",
+      "owner": "MOSS, AUSTIN D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.12
+    },
+    {
+      "letter": "GK",
+      "pin": "754012257005",
+      "owner": "HEBING, ADAM T-JENNA R",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.0
+    },
+    {
+      "letter": "GR",
+      "pin": "754012257006",
+      "owner": "BOURRETTE, TYLER D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.06
+    },
+    {
+      "letter": "HD",
+      "pin": "754012258001",
+      "owner": "PIERSON, KENT R-LISA M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "GY",
+      "pin": "754012258003",
+      "owner": "PILLING, ROCKY",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.23
+    },
+    {
+      "letter": "HM",
+      "pin": "754012258004",
+      "owner": "MACE, SHERRY ANN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 5.69
+    },
+    {
+      "letter": "IA",
+      "pin": "754012276010",
+      "owner": "CASSON, CHRISTIAN W-CHERYL J",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.88
+    },
+    {
+      "letter": "B",
+      "pin": "754012276011",
+      "owner": "ROSE, WILLIAM",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 5.21
+    },
+    {
+      "letter": "HX",
+      "pin": "754012276012",
+      "owner": "SARGENT, VAN R",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 4.33
+    },
+    {
+      "letter": "HZ",
+      "pin": "754012276013",
+      "owner": "STROUF, TRENTEN LEE-KATELYN ANN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 4.85
+    },
+    {
+      "letter": "HZ",
+      "pin": "754012276014",
+      "owner": "STROUF, TRENTEN LEE-KATELYN ANN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 3.31
+    },
+    {
+      "letter": "EM",
+      "pin": "754012332001",
+      "owner": "VALHALLA PROPERTIES LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.01
+    },
+    {
+      "letter": "EQ",
+      "pin": "754012332002",
+      "owner": "FORD, TANNER",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.05
+    },
+    {
+      "letter": "ER",
+      "pin": "754012332003",
+      "owner": "NEEDHAM, JULIE JUNE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.14
+    },
+    {
+      "letter": "EN",
+      "pin": "754012332004",
+      "owner": "MCKEE, JACE RYAN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "EI",
+      "pin": "754012336001",
+      "owner": "IMPACT HILL",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.95
+    },
+    {
+      "letter": "EJ",
+      "pin": "754012337001",
+      "owner": "PIERCE INVESTMENT PROPERTIES LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.55
+    },
+    {
+      "letter": "D",
+      "pin": "754012337002",
+      "owner": "J P PIERCE LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.36
+    },
+    {
+      "letter": "ED",
+      "pin": "754012341001",
+      "owner": "WALKER, SHANNA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.04
+    },
+    {
+      "letter": "EB",
+      "pin": "754012341002",
+      "owner": "SCHULER, LEE P",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.09
+    },
+    {
+      "letter": "DX",
+      "pin": "754012341003",
+      "owner": "TURNER, BRIAN D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.14
+    },
+    {
+      "letter": "DX",
+      "pin": "754012341004",
+      "owner": "TURNER, BRIAN D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "DV",
+      "pin": "754012341005",
+      "owner": "SEIFERT, ALBERT JR-SHAELYN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "EI",
+      "pin": "754012341006",
+      "owner": "IMPACT HILL",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.45
+    },
+    {
+      "letter": "DZ",
+      "pin": "754012341007",
+      "owner": "WAGGONER, WILLIAM J-MARY",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.45
+    },
+    {
+      "letter": "GS",
+      "pin": "754012341008",
+      "owner": "MODA PROPERTIES 3 LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "EE",
+      "pin": "754012341009",
+      "owner": "CLARK, SHELLEY A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "EC",
+      "pin": "754012341012",
+      "owner": "COLVIN, MARY LOU",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.58
+    },
+    {
+      "letter": "D",
+      "pin": "754012342001",
+      "owner": "J P PIERCE LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.39
+    },
+    {
+      "letter": "EJ",
+      "pin": "754012342002",
+      "owner": "PIERCE INVESTMENT PROPERTIES LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "EF",
+      "pin": "754012342003",
+      "owner": "PIERCE, JORDAN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.39
+    },
+    {
+      "letter": "DH",
+      "pin": "754012377021",
+      "owner": "BRANDES, DELMAR R-STEPHANIE L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.0
+    },
+    {
+      "letter": "DG",
+      "pin": "754012377022",
+      "owner": "SALVO CONTRACTING LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.02
+    },
+    {
+      "letter": "DC",
+      "pin": "754012377023",
+      "owner": "FRITZ, WILLARD G",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.02
+    },
+    {
+      "letter": "DA",
+      "pin": "754012377024",
+      "owner": "BAILEY, DANIEL",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.09
+    },
+    {
+      "letter": "CY",
+      "pin": "754012377025",
+      "owner": "HENRY, MIRANDA K",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.09
+    },
+    {
+      "letter": "DR",
+      "pin": "754012378001",
+      "owner": "WAX, BRADLEY E-CHRISTOPHER",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.08
+    },
+    {
+      "letter": "DR",
+      "pin": "754012378002",
+      "owner": "WAX, BRADLEY E-CHRISTOPHER",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.3
+    },
+    {
+      "letter": "DQ",
+      "pin": "754012378003",
+      "owner": "KELLER, MICHAEL D-BONNIE S",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.23
+    },
+    {
+      "letter": "DM",
+      "pin": "754012378005",
+      "owner": "SINGLETON, SABRINA C",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.55
+    },
+    {
+      "letter": "DD",
+      "pin": "754012378006",
+      "owner": "EMMANUEL, ANGELO",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.67
+    },
+    {
+      "letter": "L",
+      "pin": "754012378007",
+      "owner": "ADAMS, RONALD L-SUSAN E",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.21
+    },
+    {
+      "letter": "DT",
+      "pin": "754012378008",
+      "owner": "REYNOLDS, JENNIFER ADINA LIFE ESTATE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.21
+    },
+    {
+      "letter": "EJ",
+      "pin": "754012378009",
+      "owner": "PIERCE INVESTMENT PROPERTIES LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "GG",
+      "pin": "754012378010",
+      "owner": "NOBLE PROPERTIES LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "DO",
+      "pin": "754012378011",
+      "owner": "DONALDSON, MICHAEL TODD",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.15
+    },
+    {
+      "letter": "DN",
+      "pin": "754012378012",
+      "owner": "DODSON PARTNERS LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.23
+    },
+    {
+      "letter": "DL",
+      "pin": "754012378013",
+      "owner": "DEMPSEY, AARON R JR-COURTNEY S",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.15
+    },
+    {
+      "letter": "DF",
+      "pin": "754012378014",
+      "owner": "NEEDHAM, DALE PAUL-VERNALYN SUE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "CZ",
+      "pin": "754012378015",
+      "owner": "LEE, ALBERT ROBERT OLIVA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.31
+    },
+    {
+      "letter": "DF",
+      "pin": "754012378016",
+      "owner": "NEEDHAM, DALE PAUL-VERNALYN SUE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "DF",
+      "pin": "754012378017",
+      "owner": "NEEDHAM, DALE PAUL-VERNALYN SUE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "DM",
+      "pin": "754012378018",
+      "owner": "SINGLETON, SABRINA C",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.44
+    },
+    {
+      "letter": "DM",
+      "pin": "754012378019",
+      "owner": "SINGLETON, SABRINA C",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "EA",
+      "pin": "754012379003",
+      "owner": "SORENSEN, DAVID L-PATRICIA A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.31
+    },
+    {
+      "letter": "DS",
+      "pin": "754012379004",
+      "owner": "HARTMAN, RICHARD A-JULIE A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 2.54
+    },
+    {
+      "letter": "DP",
+      "pin": "754012379005",
+      "owner": "YOUNG, D WARD-NANCY H",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.95
+    },
+    {
+      "letter": "DK",
+      "pin": "754012379006",
+      "owner": "BEEDLE, PERRY H III-MARSHA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.57
+    },
+    {
+      "letter": "DB",
+      "pin": "754012379007",
+      "owner": "HOPPING, JOHN-NIKI",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.44
+    },
+    {
+      "letter": "DE",
+      "pin": "754012379008",
+      "owner": "HENRY, FRED-GAYLA TRUST",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.4
+    },
+    {
+      "letter": "DU",
+      "pin": "754012379011",
+      "owner": "HEBING, MICHAEL D-MARILYN N",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.87
+    },
+    {
+      "letter": "DJ",
+      "pin": "754012379012",
+      "owner": "HAY, ADAM L-LORI L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.54
+    },
+    {
+      "letter": "CR",
+      "pin": "754012381009",
+      "owner": "HUMMEL, LISA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "CN",
+      "pin": "754012381010",
+      "owner": "SHANNO, NICHOLAS E-ANGELA A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "CJ",
+      "pin": "754012381011",
+      "owner": "ECKERT, MONICA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "CF",
+      "pin": "754012381012",
+      "owner": "FENDER, SONYA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.14
+    },
+    {
+      "letter": "CD",
+      "pin": "754012381013",
+      "owner": "MANSFIELD, KAEDEN W",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.12
+    },
+    {
+      "letter": "DN",
+      "pin": "754012381014",
+      "owner": "DODSON PARTNERS LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.1
+    },
+    {
+      "letter": "BU",
+      "pin": "754012381015",
+      "owner": "FULTON, DEBRA K",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.23
+    },
+    {
+      "letter": "CS",
+      "pin": "754012382001",
+      "owner": "JOHNSON, JONATHAN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.23
+    },
+    {
+      "letter": "CV",
+      "pin": "754012382002",
+      "owner": "MORRIS, ALLEN RAY-RHONDA LEE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "CQ",
+      "pin": "754012382003",
+      "owner": "HAUKOOS, MERLIN C",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.43
+    },
+    {
+      "letter": "CO",
+      "pin": "754012382004",
+      "owner": "MORAIN, EDDIE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.34
+    },
+    {
+      "letter": "CL",
+      "pin": "754012382005",
+      "owner": "RAPP, LAUREL M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.3
+    },
+    {
+      "letter": "CG",
+      "pin": "754012382006",
+      "owner": "COTTONWOOD SQUARE TRUST",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.64
+    },
+    {
+      "letter": "CB",
+      "pin": "754012382007",
+      "owner": "RATTENBORG, CHRIS A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.23
+    },
+    {
+      "letter": "BX",
+      "pin": "754012382008",
+      "owner": "KNOWLES, DYLAN-SAMANTHA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.26
+    },
+    {
+      "letter": "BT",
+      "pin": "754012382009",
+      "owner": "HUMBERT, TRAVIS-JESSICA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.34
+    },
+    {
+      "letter": "CC",
+      "pin": "754012382010",
+      "owner": "NEEDHAM, DALE P-VERNALYN S",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "BY",
+      "pin": "754012382011",
+      "owner": "FERGUSON, ASHLEY N",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "BS",
+      "pin": "754012382012",
+      "owner": "WILKE, JOSHUA E",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.09
+    },
+    {
+      "letter": "CU",
+      "pin": "754012383001",
+      "owner": "HACKETT, GARY W-ARLENE K",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "CM",
+      "pin": "754012383002",
+      "owner": "STEMPEL, MARY E",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.26
+    },
+    {
+      "letter": "CW",
+      "pin": "754012383003",
+      "owner": "CARTER, JAMI",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "CX",
+      "pin": "754012383004",
+      "owner": "CAIN, STEVEN P-BEVERLY A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.21
+    },
+    {
+      "letter": "CM",
+      "pin": "754012383005",
+      "owner": "STEMPEL, MARY E",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 2.45
+    },
+    {
+      "letter": "X",
+      "pin": "754012383006",
+      "owner": "VANCE, CHARLES-PATRICE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "CK",
+      "pin": "754012383007",
+      "owner": "MCINTYRE PROPERTIES LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.34
+    },
+    {
+      "letter": "CE",
+      "pin": "754012383008",
+      "owner": "MEEKER, KEVIN S-REBECCA L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.21
+    },
+    {
+      "letter": "BZ",
+      "pin": "754012383009",
+      "owner": "KRUEGER, JOHN R-BEVERLY J",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.46
+    },
+    {
+      "letter": "BW",
+      "pin": "754012383010",
+      "owner": "DEGROAT, KEN D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.93
+    },
+    {
+      "letter": "FW",
+      "pin": "754012401004",
+      "owner": "B-H LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "FE",
+      "pin": "754012401005",
+      "owner": "ROLLER, HARRY F JR",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.11
+    },
+    {
+      "letter": "FH",
+      "pin": "754012401006",
+      "owner": "HORGDAL, WILFRED J-DEBRA A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.25
+    },
+    {
+      "letter": "FO",
+      "pin": "754012401007",
+      "owner": "ZUCH, CHARLES E-BEVERLY G",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.26
+    },
+    {
+      "letter": "FR",
+      "pin": "754012401008",
+      "owner": "BLUML, TUCKER-MALLORY",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.02
+    },
+    {
+      "letter": "GG",
+      "pin": "754012402001",
+      "owner": "NOBLE PROPERTIES LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.39
+    },
+    {
+      "letter": "GS",
+      "pin": "754012402002",
+      "owner": "MODA PROPERTIES 3 LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "GS",
+      "pin": "754012402003",
+      "owner": "MODA PROPERTIES 3 LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "GS",
+      "pin": "754012402004",
+      "owner": "MODA PROPERTIES 3 LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "FX",
+      "pin": "754012402005",
+      "owner": "APPLEGATE, DAVID LEE-SHEILA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "GB",
+      "pin": "754012402006",
+      "owner": "ZIMMERMAN, PAULA Z TRUST",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.15
+    },
+    {
+      "letter": "GE",
+      "pin": "754012402007",
+      "owner": "CANTU, RANDY J-JENNIFER L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "GJ",
+      "pin": "754012402008",
+      "owner": "SIEFKEN, KEITH L-SUSAN D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.26
+    },
+    {
+      "letter": "EV",
+      "pin": "754012403001",
+      "owner": "CARMAN, DANA J JR",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.26
+    },
+    {
+      "letter": "FA",
+      "pin": "754012403002",
+      "owner": "BOYLE, MICHAEL",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.26
+    },
+    {
+      "letter": "FD",
+      "pin": "754012403003",
+      "owner": "SEIFERT, ALBERT J-DIANA M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.27
+    },
+    {
+      "letter": "EP",
+      "pin": "754012403004",
+      "owner": "GREGG, MARVIN L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "A",
+      "pin": "754012403005",
+      "owner": "BANE, MICHAEL D-KRISTY S",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "EU",
+      "pin": "754012403006",
+      "owner": "HIGGINBOTHAM, NICKOLAS W",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "EZ",
+      "pin": "754012403007",
+      "owner": "SHANNO, SHIRLEY L TRUST",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "EW",
+      "pin": "754012403008",
+      "owner": "BOYSEN, CODY JAY-SABRINA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "FS",
+      "pin": "754012404001",
+      "owner": "WOLFF, LESTER A-JENNIFER L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "FL",
+      "pin": "754012404002",
+      "owner": "JOHANNSEN, TYLER RUSSELL",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "FF",
+      "pin": "754012404003",
+      "owner": "CARTER, MONTY LAVELL",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "FC",
+      "pin": "754012404004",
+      "owner": "WEST, MILDRED A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "GB",
+      "pin": "754012404005",
+      "owner": "ZIMMERMAN, PAULA Z TRUST",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.02
+    },
+    {
+      "letter": "FU",
+      "pin": "754012404006",
+      "owner": "GUTIERREZ, DANIELA BORRERO",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "FZ",
+      "pin": "754012404007",
+      "owner": "HECTOR, SHANNON",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "FG",
+      "pin": "754012404008",
+      "owner": "CARTER, MONTY",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "FM",
+      "pin": "754012404009",
+      "owner": "JOHNSON, EMILY",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "FT",
+      "pin": "754012404010",
+      "owner": "BARSTOW, MICHAEL-MARIAH LYNN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "HE",
+      "pin": "754012405001",
+      "owner": "BORUFF, MICHAEL-JUDITH",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.24
+    },
+    {
+      "letter": "HA",
+      "pin": "754012405003",
+      "owner": "PIERCE, JERRY R-SUZANNE M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.14
+    },
+    {
+      "letter": "GO",
+      "pin": "754012405005",
+      "owner": "CLEVENGER, MICHAEL D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "GH",
+      "pin": "754012405006",
+      "owner": "MOORE, KENNETH L-LAURA L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.29
+    },
+    {
+      "letter": "GC",
+      "pin": "754012405007",
+      "owner": "MCALPINE, RILEY JAMES-MCKENZIE LEE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.27
+    },
+    {
+      "letter": "GP",
+      "pin": "754012405008",
+      "owner": "SCHWARZ, SETH A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.3
+    },
+    {
+      "letter": "HB",
+      "pin": "754012405009",
+      "owner": "CHARLESON, SCOTT K",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.8
+    },
+    {
+      "letter": "HK",
+      "pin": "754012405010",
+      "owner": "KIMSEY, PHILLIP L-MICALAH E",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.35
+    },
+    {
+      "letter": "GZ",
+      "pin": "754012405011",
+      "owner": "DEAKINS, MELISSA D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "HC",
+      "pin": "754012405012",
+      "owner": "COONCE, THOMAS R",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.27
+    },
+    {
+      "letter": "HK",
+      "pin": "754012405013",
+      "owner": "KIMSEY, PHILLIP L-MICALAH E",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.3
+    },
+    {
+      "letter": "HU",
+      "pin": "754012405014",
+      "owner": "SHELLBERG, TODD-KAREN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.32
+    },
+    {
+      "letter": "HF",
+      "pin": "754012405015",
+      "owner": "PIITTMANN, JUSTIN MAX",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.25
+    },
+    {
+      "letter": "GW",
+      "pin": "754012405016",
+      "owner": "PIERCE, JERRY R-SUZANNE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "GV",
+      "pin": "754012405017",
+      "owner": "SCHLEGEL, MATTHEW-TRICIA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.39
+    },
+    {
+      "letter": "D",
+      "pin": "754012405018",
+      "owner": "J P PIERCE LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 3.85
+    },
+    {
+      "letter": "D",
+      "pin": "754012405019",
+      "owner": "J P PIERCE LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.53
+    },
+    {
+      "letter": "HA",
+      "pin": "754012405020",
+      "owner": "PIERCE, JERRY R-SUZANNE M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.21
+    },
+    {
+      "letter": "GV",
+      "pin": "754012405021",
+      "owner": "SCHLEGEL, MATTHEW-TRICIA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.1
+    },
+    {
+      "letter": "D",
+      "pin": "754012406001",
+      "owner": "J P PIERCE LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.52
+    },
+    {
+      "letter": "EK",
+      "pin": "754012406002",
+      "owner": "SMITH, CAROL A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.23
+    },
+    {
+      "letter": "EO",
+      "pin": "754012406003",
+      "owner": "STUHR, ERIC M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.32
+    },
+    {
+      "letter": "EO",
+      "pin": "754012406004",
+      "owner": "STUHR, ERIC M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.43
+    },
+    {
+      "letter": "ET",
+      "pin": "754012406005",
+      "owner": "HACKETT, DANIEL R",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.45
+    },
+    {
+      "letter": "EY",
+      "pin": "754012406006",
+      "owner": "LEMASTER, CHRISTOPHER S",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.26
+    },
+    {
+      "letter": "EX",
+      "pin": "754012406007",
+      "owner": "ERICKSON, STEVEN L-JENNIFER L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.53
+    },
+    {
+      "letter": "EJ",
+      "pin": "754012406008",
+      "owner": "PIERCE INVESTMENT PROPERTIES LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.48
+    },
+    {
+      "letter": "FQ",
+      "pin": "754012406009",
+      "owner": "MCALPINE, LARRY J-APRIL D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "FK",
+      "pin": "754012406010",
+      "owner": "WILSON, JOHN T",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.73
+    },
+    {
+      "letter": "FY",
+      "pin": "754012406011",
+      "owner": "CHAPIN, COLE J-JORDAN C",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.35
+    },
+    {
+      "letter": "GF",
+      "pin": "754012406012",
+      "owner": "MIKUCKI, MARK CROKIN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.21
+    },
+    {
+      "letter": "D",
+      "pin": "754012406013",
+      "owner": "J P PIERCE LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.35
+    },
+    {
+      "letter": "EF",
+      "pin": "754012406014",
+      "owner": "PIERCE, JORDAN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.24
+    },
+    {
+      "letter": "EJ",
+      "pin": "754012406016",
+      "owner": "PIERCE INVESTMENT PROPERTIES LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 3.55
+    },
+    {
+      "letter": "GL",
+      "pin": "754012406017",
+      "owner": "GUERDET, LACINDA L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "GI",
+      "pin": "754012406018",
+      "owner": "CHRISTENSEN, HEATHER",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.23
+    },
+    {
+      "letter": "GD",
+      "pin": "754012406019",
+      "owner": "PHILLIPS, JACOB",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.77
+    },
+    {
+      "letter": "FN",
+      "pin": "754012406021",
+      "owner": "WILLIAMS, TODD J TRUST",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 2.77
+    },
+    {
+      "letter": "HX",
+      "pin": "754012426001",
+      "owner": "SARGENT, VAN R",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.24
+    },
+    {
+      "letter": "HT",
+      "pin": "754012426002",
+      "owner": "T F 04-C C S B",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.24
+    },
+    {
+      "letter": "HU",
+      "pin": "754012426003",
+      "owner": "SHELLBERG, TODD-KAREN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 3.02
+    },
+    {
+      "letter": "HG",
+      "pin": "754012426004",
+      "owner": "BROWNSBERGER, DAN M-DOROTHY",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "HH",
+      "pin": "754012426006",
+      "owner": "JEPPESEN, CLARK L-BONNI L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "HI",
+      "pin": "754012426007",
+      "owner": "JEPPESEN, CLARK L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.24
+    },
+    {
+      "letter": "HJ",
+      "pin": "754012426008",
+      "owner": "NEWBERG, GREGORY P-LOIS D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "HL",
+      "pin": "754012426009",
+      "owner": "BRATT, RACHEL ELIZABETH",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "HN",
+      "pin": "754012426010",
+      "owner": "SCHOENBECK, MICHAEL K",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.91
+    },
+    {
+      "letter": "HU",
+      "pin": "754012426011",
+      "owner": "SHELLBERG, TODD-KAREN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 7.12
+    },
+    {
+      "letter": "HP",
+      "pin": "754012426014",
+      "owner": "HARKER, JACOB W",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.56
+    },
+    {
+      "letter": "GN",
+      "pin": "754012427001",
+      "owner": "TODD, ALAN L-JULIE A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.57
+    },
+    {
+      "letter": "DW",
+      "pin": "754012451001",
+      "owner": "GARDNER, ALAN E-CONSTANCE D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 2.98
+    },
+    {
+      "letter": "EH",
+      "pin": "754012451002",
+      "owner": "KRUEGER, PAUL-CANDACE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.09
+    },
+    {
+      "letter": "DY",
+      "pin": "754012451003",
+      "owner": "OAKLAND, CITY OF",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 4.02
+    },
+    {
+      "letter": "DW",
+      "pin": "754012451004",
+      "owner": "GARDNER, ALAN E-CONSTANCE D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.67
+    },
+    {
+      "letter": "DW",
+      "pin": "754012451006",
+      "owner": "GARDNER, ALAN E-CONSTANCE D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 8.74
+    },
+    {
+      "letter": "DY",
+      "pin": "754012451008",
+      "owner": "OAKLAND, CITY OF",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 8.65
+    },
+    {
+      "letter": "CM",
+      "pin": "754012452001",
+      "owner": "STEMPEL, MARY E",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.31
+    },
+    {
+      "letter": "CT",
+      "pin": "754012452002",
+      "owner": "MYERS, KYLE-KAJSA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.28
+    },
+    {
+      "letter": "CP",
+      "pin": "754012452003",
+      "owner": "HOPPING, RUSSELL W-CANDY J",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.28
+    },
+    {
+      "letter": "CI",
+      "pin": "754012452004",
+      "owner": "MAASS, CARL-EMILY L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.28
+    },
+    {
+      "letter": "CA",
+      "pin": "754012452005",
+      "owner": "BEES, RICHARD L-MARY H",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.28
+    },
+    {
+      "letter": "BV",
+      "pin": "754012452006",
+      "owner": "GODDEN, MARVIN D-BARBARA L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.29
+    },
+    {
+      "letter": "DY",
+      "pin": "754012476002",
+      "owner": "OAKLAND, CITY OF",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.79
+    },
+    {
+      "letter": "DY",
+      "pin": "754012476003",
+      "owner": "OAKLAND, CITY OF",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.32
+    },
+    {
+      "letter": "GQ",
+      "pin": "754012476004",
+      "owner": "HAUGER, LLOYD-MERLE M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.12
+    },
+    {
+      "letter": "GM",
+      "pin": "754012476005",
+      "owner": "LUND, DALE A-MELISSA J",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "GT",
+      "pin": "754012476006",
+      "owner": "KINNISON, LARRY J-LUCIA K",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.23
+    },
+    {
+      "letter": "GU",
+      "pin": "754012476007",
+      "owner": "FEIGENBUTZ, TODD A-JILL K",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "GA",
+      "pin": "754012476008",
+      "owner": "LYTLE, EVONNE J",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.81
+    },
+    {
+      "letter": "DI",
+      "pin": "754012476017",
+      "owner": "KEAST, HAROLD T-MARY E",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 9.11
+    },
+    {
+      "letter": "J",
+      "pin": "754012476018",
+      "owner": "COHRS, KENNETH D-SALLY D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.61
+    },
+    {
+      "letter": "A",
+      "pin": "754012476019",
+      "owner": "BANE, MICHAEL D-KRISTY S",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.2
+    },
+    {
+      "letter": "F",
+      "pin": "754012476020",
+      "owner": "CARTER, MARVIN G-DONNA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.44
+    },
+    {
+      "letter": "DY",
+      "pin": "754012476021",
+      "owner": "OAKLAND, CITY OF",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.33
+    },
+    {
+      "letter": "HQ",
+      "pin": "754012476023",
+      "owner": "LUNDY, JUSTIN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.28
+    },
+    {
+      "letter": "FI",
+      "pin": "754012476025",
+      "owner": "ACHENBACH, WILLIAM CHAD-BRANDY RAE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 4.04
+    },
+    {
+      "letter": "EG",
+      "pin": "754012476026",
+      "owner": "MILLER, BRANT A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 3.84
+    },
+    {
+      "letter": "GX",
+      "pin": "754012476028",
+      "owner": "FORSYTHE, DAVID E",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.89
+    },
+    {
+      "letter": "O",
+      "pin": "754012476901",
+      "owner": "US CELLULAR",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.01
+    },
+    {
+      "letter": "HO",
+      "pin": "754012477002",
+      "owner": "CLEVENGER, RUSSELL D-KAREN D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.71
+    },
+    {
+      "letter": "HR",
+      "pin": "754012477003",
+      "owner": "DREYER, GARY L-ROJEAN K",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.52
+    },
+    {
+      "letter": "HS",
+      "pin": "754012477004",
+      "owner": "WIESE, DANIEL E",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.39
+    },
+    {
+      "letter": "HY",
+      "pin": "754012477005",
+      "owner": "SHELLBERG, TAMI A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 4.34
+    },
+    {
+      "letter": "IB",
+      "pin": "754012477006",
+      "owner": "HOLLESEN, CLINT M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.46
+    },
+    {
+      "letter": "C",
+      "pin": "754012477007",
+      "owner": "SCHNECKLOTH, TROY W-HEATHER F",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.94
+    },
+    {
+      "letter": "D",
+      "pin": "754012477008",
+      "owner": "J P PIERCE LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 26.57
+    },
+    {
+      "letter": "FB",
+      "pin": "754012478004",
+      "owner": "L-W DEVELOPMENT LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "FB",
+      "pin": "754012478005",
+      "owner": "L-W DEVELOPMENT LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "FB",
+      "pin": "754012478006",
+      "owner": "L-W DEVELOPMENT LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "FJ",
+      "pin": "754012478007",
+      "owner": "MURRAY, DAVID G-RUTH L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "FP",
+      "pin": "754012478008",
+      "owner": "INDEPENDENT INVESTMENT REAL ESTATE GROUP LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "FV",
+      "pin": "754012478009",
+      "owner": "MCCOWEN, BARBARA A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "FB",
+      "pin": "754012478010",
+      "owner": "L-W DEVELOPMENT LLC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "EL",
+      "pin": "754012478011",
+      "owner": "HUSZ, ZACKARY E-CARLEY J",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.57
+    },
+    {
+      "letter": "ES",
+      "pin": "754012478012",
+      "owner": "HAMILTON, CHRISTOPHER LEE-ALYSSA J",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.27
+    },
+    {
+      "letter": "BR",
+      "pin": "754013127005",
+      "owner": "MEEK, JAMIE J-JAMIE E",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.14
+    },
+    {
+      "letter": "BO",
+      "pin": "754013127006",
+      "owner": "BINGHAM, NELSON-ANN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "BL",
+      "pin": "754013127007",
+      "owner": "JOHNSON, ALLEN R",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.14
+    },
+    {
+      "letter": "BF",
+      "pin": "754013127010",
+      "owner": "TOWNE, DANIEL C-KELLY D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.04
+    },
+    {
+      "letter": "BE",
+      "pin": "754013127011",
+      "owner": "OLIVER, ALEXANDER R-SUSAN M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "AX",
+      "pin": "754013128004",
+      "owner": "CROSS, THOMAS NEAL-MARGARET PATRICIA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.01
+    },
+    {
+      "letter": "AY",
+      "pin": "754013128005",
+      "owner": "FORRESTER, JEFFREY M-BRENDA L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.15
+    },
+    {
+      "letter": "AN",
+      "pin": "754013128008",
+      "owner": "HARTMAN, SHIRLEY",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "BP",
+      "pin": "754013129001",
+      "owner": "HUNZIKER, TEEGAN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.15
+    },
+    {
+      "letter": "BH",
+      "pin": "754013129002",
+      "owner": "FREEMYER, WESLEY R JR-CYNTHIA L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.17
+    },
+    {
+      "letter": "BH",
+      "pin": "754013129003",
+      "owner": "FREEMYER, WESLEY R JR-CYNTHIA L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.26
+    },
+    {
+      "letter": "BJ",
+      "pin": "754013129004",
+      "owner": "FEAUTO, STEVEN D-NANCY B",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.22
+    },
+    {
+      "letter": "BI",
+      "pin": "754013129005",
+      "owner": "SCHUSTER, SCOTT A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "BW",
+      "pin": "754013130001",
+      "owner": "DEGROAT, KEN D",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.25
+    },
+    {
+      "letter": "BM",
+      "pin": "754013130003",
+      "owner": "HOUSER, LUKE LEWIS-JONI KAY",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.08
+    },
+    {
+      "letter": "BD",
+      "pin": "754013130004",
+      "owner": "HILDEBRAND, REANN L TRUST",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.48
+    },
+    {
+      "letter": "BC",
+      "pin": "754013130005",
+      "owner": "CLARK TRUST",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "BB",
+      "pin": "754013130006",
+      "owner": "PETERSEN, ELIJAH",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "BA",
+      "pin": "754013130007",
+      "owner": "SLOSS, GLEN G",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "BG",
+      "pin": "754013130008",
+      "owner": "FINICAL, JOHN FREDERICK IV",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "BN",
+      "pin": "754013130009",
+      "owner": "FRY, DYLAN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.52
+    },
+    {
+      "letter": "AW",
+      "pin": "754013131001",
+      "owner": "LUNDY, MARY ELIZABETH",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.13
+    },
+    {
+      "letter": "AV",
+      "pin": "754013131002",
+      "owner": "SMITH, JOHN P-LINDSAY V",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "AU",
+      "pin": "754013131003",
+      "owner": "SANNY, AMANDA K",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.16
+    },
+    {
+      "letter": "AT",
+      "pin": "754013131004",
+      "owner": "NICHOLS, JESSE-GABRIELLE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.18
+    },
+    {
+      "letter": "AS",
+      "pin": "754013131005",
+      "owner": "OLIVO, DORA M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.11
+    },
+    {
+      "letter": "AS",
+      "pin": "754013131006",
+      "owner": "OLIVO, DORA M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "AR",
+      "pin": "754013131007",
+      "owner": "PIERSON, RICHARD-PEGGY TRUST II",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.27
+    },
+    {
+      "letter": "AQ",
+      "pin": "754013131008",
+      "owner": "SCHORSCH, KIM A-BARBARA L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.32
+    },
+    {
+      "letter": "AP",
+      "pin": "754013131009",
+      "owner": "MAYHEW, WILLIAM-MARY TRUST",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.38
+    },
+    {
+      "letter": "AC",
+      "pin": "754013131010",
+      "owner": "EASTON, DANIEL-DARLA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 12.31
+    },
+    {
+      "letter": "AB",
+      "pin": "754013131011",
+      "owner": "PRICE, DANIEL AND SUSAN",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.83
+    },
+    {
+      "letter": "AA",
+      "pin": "754013176001",
+      "owner": "HEISTAND FARM 343 LLC",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 6.81
+    },
+    {
+      "letter": "BQ",
+      "pin": "754013201001",
+      "owner": "HOUSER, LUKE L-JONI K",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.27
+    },
+    {
+      "letter": "BK",
+      "pin": "754013201002",
+      "owner": "COTTONWOOD CREEK FARM INC",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.31
+    },
+    {
+      "letter": "AZ",
+      "pin": "754013201003",
+      "owner": "SALAIS, KRISTINE LYNNE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.38
+    },
+    {
+      "letter": "CH",
+      "pin": "754013202001",
+      "owner": "RIVERSIDE COMM SCHOOL DIST",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 15.02
+    },
+    {
+      "letter": "AP",
+      "pin": "754013203001",
+      "owner": "MAYHEW, WILLIAM-MARY TRUST",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.11
+    },
+    {
+      "letter": "AO",
+      "pin": "754013203002",
+      "owner": "AKERS, TROY",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.27
+    },
+    {
+      "letter": "AM",
+      "pin": "754013203003",
+      "owner": "WIESE, DANIEL",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.31
+    },
+    {
+      "letter": "AL",
+      "pin": "754013203004",
+      "owner": "VLCEK, EDWARD-MICHAELA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.24
+    },
+    {
+      "letter": "AK",
+      "pin": "754013203005",
+      "owner": "MITCHELL, JEFFREY",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.21
+    },
+    {
+      "letter": "AJ",
+      "pin": "754013203006",
+      "owner": "SCHNACK, RANDY L-TERESA J",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.21
+    },
+    {
+      "letter": "AI",
+      "pin": "754013203007",
+      "owner": "MARSHALL, JAMES H-DIANNA M",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "AH",
+      "pin": "754013203008",
+      "owner": "MARSHALL, JAMES H-DIANNA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.21
+    },
+    {
+      "letter": "AG",
+      "pin": "754013203009",
+      "owner": "DAVIS, TRAVIS B-SHANNON",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "AF",
+      "pin": "754013203010",
+      "owner": "THA, KYAW TAN HLAING",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.19
+    },
+    {
+      "letter": "AE",
+      "pin": "754013203011",
+      "owner": "HARDISON, HILARY A",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.2
+    },
+    {
+      "letter": "AC",
+      "pin": "754013203012",
+      "owner": "EASTON, DANIEL-DARLA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 12.09
+    },
+    {
+      "letter": "AD",
+      "pin": "754013204001",
+      "owner": "KRENZER, KAREN R",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.3
+    },
+    {
+      "letter": "AC",
+      "pin": "754013204002",
+      "owner": "EASTON, DANIEL-DARLA",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 15.9
+    },
+    {
+      "letter": "W",
+      "pin": "754013226006",
+      "owner": "CHILSON, ROGER L",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 32.79
+    },
+    {
+      "letter": "X",
+      "pin": "754013226008",
+      "owner": "VANCE, CHARLES-PATRICE",
+      "district": "",
+      "jurisdiction": "oakland",
+      "permission": "unknown",
+      "disposition": "Unresolved",
+      "in_ring_acres": 4.11
+    },
+    {
+      "letter": "AA",
+      "pin": "754013251001",
+      "owner": "HEISTAND FARM 343 LLC",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 37.69
+    },
+    {
+      "letter": "W",
+      "pin": "754013276001",
+      "owner": "CHILSON, ROGER L",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 38.37
+    },
+    {
+      "letter": "T",
+      "pin": "754013276002",
+      "owner": "NORTHERN NATURAL GAS",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.08
+    },
+    {
+      "letter": "V",
+      "pin": "754013400003",
+      "owner": "RIBELIN, ROBERT ELLIS",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 13.77
+    },
+    {
+      "letter": "Z",
+      "pin": "754013400009",
+      "owner": "WILD ROSE PROPERTIES LLC",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.01
+    },
+    {
+      "letter": "Y",
+      "pin": "754013400010",
+      "owner": "KEARNEY HERITAGE FARMS LLC",
+      "district": "R-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 7.4
+    }
+  ],
+  "towers_2mi": 2,
+  "towers_half_mi": 1,
+  "relo": {
+    "reg": "1257292",
+    "owner": "ARRAY DIGITAL INFRASTRUCTURE, INC.",
+    "type": "LTOWER",
+    "overall_agl_ft": 260,
+    "dist_ft": 10
+  },
+  "filled_inputs": {
+    "radius_ft": "TI-OPP-43986 Desktop Audit-with zoning_5.02.26 - MOST RECENT DA DOCUMENT.docx (client Drive, Desktop Audit folder)"
+  },
+  "warnings": []
+}

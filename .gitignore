@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+data/cache/
+data/tiles/
+data/ordinances/*.pages.json
+output/*/maps/
+output/*.log
+inputs/archive/
+.claude/
+*.tmp
+~$*

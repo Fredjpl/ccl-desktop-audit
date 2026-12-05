@@ -1,0 +1,93 @@
+# City of Council Bluffs, IA - zoning rules for new wireless towers (CBMC Chapter 15.31).
+jurisdiction: council_bluffs
+name: City of Council Bluffs, IA
+kind: city
+municipal_name: Council Bluffs
+source:
+  title: Council Bluffs Municipal Code, Title 15 Zoning, Chapter 15.31 Communication Towers
+  url: https://councilbluffs.municipalcodeonline.com/book?type=ordinances#name=Chapter_15.31_-_COMMUNICATION_TOWERS
+  local_file: data/ordinances/council_bluffs_ch15_31.txt
+  note: >-
+    The code host blocks scripted requests, so the chapter text was captured manually from the rendered page
+    (see header of the local file for date). Re-capture when the chapter is amended.
+contacts:
+  - role: Zoning
+    text: Community Development - Planning & Zoning Division, 209 Pearl Street, Council Bluffs, IA 51503, 712-890-5350
+    status: "from the client's TI-OPP-37954 DA (2024-11-26); not independently verified"
+  - role: Building
+    text: Building Division, 712-890-5276
+    status: "from the client's TI-OPP-37954 DA (2024-11-26); not independently verified"
+general:
+  - id: cb_020_applicability
+    section: "15.31.020"
+    topic: use permission and height cap
+    anchor: >-
+      Communication towers exceeding the maximum height allowed in the underlying zoning district to a maximum
+      height of two hundred (200) feet are permitted in all zoning districts, subject to approval of a conditional
+      use permit as set forth in CBMC 15.02 and the additional minimum standards in this chapter.
+  - id: cb_050_boa
+    section: "15.31.050(A)"
+    topic: approval body
+    anchor: >-
+      authorizing the zoning board of adjustment to make final decisions on applications for conditional uses
+  - id: cb_050_res_setback
+    section: "15.31.050(D)(1)"
+    topic: setback
+    anchor: >-
+      One hundred percent (100%) of the tower height from the base of the tower to any adjoining residential
+      dwelling, whether located upon residentially zoned property or not.
+  - id: cb_050_lot_setback
+    section: "15.31.050(D)(2)"
+    topic: setback
+    anchor: >-
+      Twenty (20) feet from the base of the tower to any adjoining lot which is not zoned for residential use.
+  - id: cb_050_reduce
+    section: "15.31.050(D)"
+    topic: setback relief
+    anchor: >-
+      The zoning board of adjustment may reduce the required setbacks on a finding that such reduction will not
+      adversely affect adjacent properties
+  - id: cb_050_colo
+    section: "15.31.050(I)"
+    topic: collocation
+    anchor: >-
+      Proximity to other towers and documentation of incompatibility with those towers, attempts to co-located
+      and/or accommodate other providers on the proposed tower.
+  - id: cb_020_sheriff
+    section: "15.31.020"
+    topic: emergency communications
+    anchor: >-
+      The applicant shall request documentation from the county sheriff to verify that said tower will not create
+      such interference.
+  - id: cb_040_siteplan
+    section: "15.31.040"
+    topic: application package
+    anchor: >-
+      A site plan showing all existing and proposed structures located within the property, total acreage of the
+      parcel, dimensions and distances of all structures within the property and two hundred (200) feet beyond
+      the property line;
+  - id: cb_060_void
+    section: "15.31.060"
+    topic: permit expiry
+    anchor: >-
+      A conditional use permit shall become void two years after the date of approval unless the applicant has
+      obtained a building permit
+max_height_ft: 200
+process:
+  conditional:
+    level: 4
+    label: Conditional use permit - Zoning Board of Adjustment (CBMC 15.02 / 15.31)
+    timeframe: Iowa Code 8C.4 caps review of a complete new-tower application at 150 days.
+not_reviewed:
+  - item: CBMC Chapter 15.30 Airport Hazard Zone
+    why: May add height limits near Council Bluffs Municipal Airport (CBF); not captured in this knowledge base.
+  - item: CBMC Chapter 15.02 conditional use procedure details (notice, hearing schedule, fees)
+    why: Governs the CUP hearing; not captured in this knowledge base.
+permitting:
+  overlays: "Not reviewed: CBMC 15.30 Airport Hazard Zone and any other overlay chapters (see Unresolved)."
+  height_eval: "Yes - 200 ft maximum for towers in every district (CBMC 15.31.020)."
+  setbacks_eval: "Yes - 100% of tower height to any residential dwelling; 20 ft to non-residential lots; the Board of Adjustment may reduce (CBMC 15.31.050(D))."
+  building_permit: "Building permit through the Building Division after the CUP (CDs, tower and foundation drawings, structural analysis, licensed contractors)."
+  ancillary: "Driveway permit and E-911 address may be required through the Building Division (per client DA TI-OPP-37954)."
+  timeframe: "CUP before the Zoning Board of Adjustment: client DAs estimate 60-90 days for zoning plus ~30 days for the building permit (3-4 months). Iowa Code 8C.4 caps review of a complete new-tower application at 150 days."
+  zoning_map: "City of Council Bluffs zoning districts GIS layer (queried by this tool; see evidence)."

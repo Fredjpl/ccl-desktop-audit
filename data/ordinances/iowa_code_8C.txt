@@ -1,0 +1,707 @@
+1 IOWA CELL SITING ACT, §8C.2
+CHAPTER 8C
+IOWACELLSITINGACT
+ChapterrepealedJuly1,2035;see§8C.9
+8C.1 Shorttitle. 8C.7 Utilitypoles.
+8C.2 Definitions.
+8C.7A Uniformrulesforsmallwireless
+8C.3 Uniformrulesandlimitations—
+facilities—permitapproval.
+applications.
+8C.4 Uniform rules — new tower 8C.7B Small wireless facilities —
+applications. violationandremoval.
+8C.5 Uniform rules for certain 8C.7C Heightlimitations.
+changes.
+8C.8 Applicationandconstruction.
+8C.6 Useofpubliclandsfortowers
+andtransmissionequipment. 8C.9 Repeal.
+8C.1 Short title.
+Thischaptershallbeknownandmaybecitedasthe“IowaCellSitingAct”.
+2015 Acts, ch 120, §1, 10
+8C.2 Definitions.
+Forthepurposesofthischapter,unlessthecontextotherwiserequires:
+1. “Applicant” means any person engaged in the business of providing wireless
+telecommunicationsservicesorthewirelesstelecommunicationsinfrastructurerequiredfor
+wirelesstelecommunicationsservicesandwhosubmitsanapplication.
+2. “Application” means a request submitted by an applicant to an authority to construct
+a new tower, for the initial placement of transmission equipment on a wireless support
+structure, for the modification of an existing tower or existing base station that constitutes
+a substantial change to an existing tower or existing base station, or any other request to
+construct or place transmission equipment that does not meet the definition of an eligible
+facilities request.
+3. “Authority”, used as a noun, means a state, county, or city governing body, board,
+agency, office, or commission authorized by law to make legislative, quasi-judicial, or
+administrative decisions relative to an application. “Authority” does not include any of the
+following:
+a. Statecourtshavingjurisdictionoverlanduse,planning,orzoningdecisionsmadeby
+an authority.
+b. Theutilitiescommission.
+c. Any entities, including municipally owned utilities established under or governed by
+TitleIX,subtitle4oftheCode,thatdonothavezoningorpermittingjurisdiction.
+4. a. “Base station” means a structure or equipment at a fixed location that enables
+wirelesscommunicationslicensedbythefederalcommunicationscommissionorauthorized
+wirelesscommunicationsbetweenuserequipmentandacommunicationsnetwork.
+b. “Basestation”doesnotmeanatowerorequipmentassociatedwithatower.
+c. “Base station” includes but is not limited to equipment associated with wireless
+communications services such as private, broadcast, and public safety services and
+unlicensedwirelessservicesandfixedwirelessservicessuchasmicrowavebackhaul.
+d. “Base station” includes but is not limited to radio transceivers, antennas, coaxial or
+fiberopticcable,regularandbackuppowersupplies,andcomparableequipment,regardless
+oftechnologicalconfiguration.
+e. “Base station” includes a structure other than a tower that, at the time the relevant
+application is filed with the state or local government, supports or houses equipment
+described in this subsection that has been reviewed and approved under the applicable
+zoning or siting process, or under another state or local regulatory review process, even if
+thestructurewasnotbuiltforthesoleorprimarypurposeofprovidingsuchsupport.
+f. “Base station” does not include any structure that at the time the relevant application
+isfiledwiththestateorlocalgovernmentdoesnotsupportorhouseequipmentdescribedin
+this subsection.
+TueDec0922:34:102025 Iowa Code 2026, Chapter 8C (34, 0)
+§8C.2,IOWACELLSITINGACT 2
+5. “Collocation”meansthemountingorinstallationofadditionaltransmissionequipment
+on a support structure already in use for the purpose of transmitting or receiving radio
+frequencysignalsforcommunicationspurposes.
+6. “Electric utility” means any owner or operator of electric transmission or distribution
+facilitiessubjecttotheregulationandenforcementactivitiesoftheIowautilitiescommission
+relatingtosafetystandards.
+7. “Eligible facilities request” means a request for modification of an existing tower or
+basestationthatdoesnotsubstantiallychangethephysicaldimensionsofthetowerorbase
+stationandinvolvescollocationofnewtransmissionequipment,theremovaloftransmission
+equipment,orthereplacementoftransmissionequipment.
+8. “Existingtower”or“existingbasestation”meansatowerorbasestationthathasbeen
+reviewedandapprovedundertheapplicablezoningorsitingprocess,orunderanotherstate
+orlocalregulatoryreviewprocess. “Existingtower”includesatowerthatwasnotreviewed
+andapprovedbecauseitwasnotinazonedareawhenitwasbuiltandlawfullyconstructed.
+9. “Initialplacementorinstallation”meansthefirsttimetransmissionequipmentisplaced
+orinstalledonawirelesssupportstructure.
+10. “Microwirelessfacility”meansasmallwirelessfacilitywithdimensionsnolargerthan
+twenty-fourinchesinlength,fifteeninchesinwidth,andtwelveinchesinheightandthathas
+anexteriorantenna,ifany,thatisnomorethaneleveninchesinlength.
+11. a. “Site”,inrelationtoatowerthatisnotinthepublicright-of-way,meansthecurrent
+boundariesoftheleasedorownedpropertysurroundingthetowerandanyaccessorutility
+easementscurrentlyrelatedtothesite.
+b. “Site”,inrelationtosupportstructuresotherthantowers,meansanareainproximity
+tothestructureandtoothertransmissionequipmentalreadydeployedontheground.
+12. a. “Small wireless facility” means a wireless facility that meets the following
+requirements:
+(1) Eachantennaisnomorethansixcubicfeetinvolume.
+(2) (a) Allotherequipmentassociatedwiththesmallwirelessfacilityiscumulativelyno
+morethantwenty-eightcubicfeetinvolume.
+(b) For purposes of this subparagraph, volume shall be measured by the external
+displacement of the primary equipment enclosure, not the internal volume of such
+enclosure. An associated electric meter, concealment, telecommunications demarcation
+box,ground-basedenclosures,batterybackuppowersystems,groundingequipment,power
+transfer switch, cutoff switch, cable, conduit, and any equipment that is concealed from
+public view within or behind an existing structure or concealment may be located outside
+of the primary equipment enclosure and shall not be included in the calculation of the
+equipment volume.
+b. “Smallwirelessfacility”includesamicrowirelessfacilityasdefinedinsubsection10.
+c. “Small wireless facility” does not include any structure that supports or houses
+equipmentdescribedinthissubsection.
+13. “Substantialchange”meansachangeintheexistingsupportstructurewhichresults
+inoneormoreofthefollowing:
+a. (1) Increaseintheheightofatower,otherthanatowerinthepublicright-of-way,by
+morethantenpercentorbytheheightofoneadditionalantennaarraywithseparationfrom
+thenearestexistingantennanottoexceedtwentyfeet,whicheverisgreater.
+(2) Increase in the height of existing support structures, other than a tower in
+subparagraph(1),bymorethantenpercentormorethantenfeet,whicheverisgreater.
+(3) Height shall be measured from the original support structure in cases where
+deploymentsareorwillbeseparatedhorizontally,suchasonbuildings’rooftops. Otherwise,
+height shall be measured from the dimensions of the tower or base station, inclusive of
+originally approved appurtenances and any modifications that were approved prior to the
+passageoftheSpectrumAct,Pub.L.No.112-96,Tit.VI.
+b. (1) Addition of an appurtenance to the body of the tower, other than a tower in the
+publicright-of-way, thatwouldprotrudefromtheedgeofthetowermorethantwentyfeet,
+ormorethanthewidthofthetowerstructureattheleveloftheappurtenance,whicheveris
+greater.
+TueDec0922:34:102025 Iowa Code 2026, Chapter 8C (34, 0)
+3 IOWA CELL SITING ACT, §8C.2
+(2) Additionofanappurtenancetoanexistingsupportstructure,otherthanatowerunder
+subparagraph(1),thatwouldprotrudefromtheedgeofthestructurebymorethansixfeet.
+c. (1) Installationofmorethanthestandardnumberofnewequipmentcabinetsforthe
+technologyinvolved,butnottoexceedfourcabinets.
+(2) Installationofanynewequipmentcabinetsonthegroundiftherearenopreexisting
+groundcabinetsassociatedwiththetowerinthepublicright-of-wayorbasestation.
+(3) Installation of ground cabinets that are more than ten percent larger in height
+or overall volume than any other ground cabinets associated with a tower in the public
+right-of-wayorbasestation.
+d. Excavationordeploymentoutsidethecurrentsite.
+e. Defeatofconcealmentelementsoftheexistingsupportstructure.
+f. Noncompliancewithconditionsassociatedwiththesitingapprovaloftheconstruction
+or modification of the existing support structure or base station equipment, except if the
+change is noncompliant only in a manner that does not exceed the thresholds identified in
+paragraphs“a”through“d”.
+14. “Tower” means a structure built for the sole or primary purpose of supporting an
+antenna and the associated facilities authorized or licensed by the federal communications
+commission. “Tower”includesstructuresconstructedforwirelesscommunicationsservices,
+including but not limited to private, broadcast, and public safety services and unlicensed
+wirelessservicesandfixedwirelessservices,suchasmicrowavebackhaul,andtheassociated
+site.
+15. “Transmission equipment” means equipment that facilitates transmission for a
+wireless communications service licensed or authorized by the federal communications
+commission, including but not limited to radio transceivers, antennas, coaxial or fiberoptic
+cable,andregularandbackuppowersupply. “Transmissionequipment”includesequipment
+associated with wireless communications services, including but not limited to private,
+broadcast, and public safety services, such as wireless local area network services and
+servicesutilizingasetofspecificationsdevelopedbytheinstituteofelectricalandelectronics
+engineersforinterfacebetweenawirelessclientandabasestationorbetweentwowireless
+clients,aswellasunlicensedwirelessservicesandfixedwirelessservices,suchasmicrowave
+backhaul.
+16. “Utilitypole”meansapoleorsimilarstructureownedorutilizedinwholeorinpart
+by a public utility, municipality, wireless service provider, or electric utility that is designed
+specificallyforandusedtocarrylines,cable,transmissionequipment,orwiresfortelephone,
+wirelessservice,cabletelevision,orelectricityservice,orforlighting,theverticalportionof
+supportstructuresfortrafficcontrolsignalsordevices,signage,informationkiosks,orother
+similar functions.
+17. “Wirelessfacility”meansequipmentatafixedlocationthatenablesthetransmission
+of wireless communications or information of any kind between user equipment and a
+communicationsnetwork,exceptthat“wirelessfacility”doesnotincludecoaxialorfiberoptic
+cablethatisnotimmediatelyadjacentto,ordirectlyassociatedwith,aparticularantenna.
+18. “Wireless service” means any fixed or mobile service using licensed or unlicensed
+wirelessspectrumandprovidedusingawirelessfacility.
+19. “Wirelessserviceprovider”meansaproviderofwirelessservice.
+20. “Wirelesssupportstructure” means a structure that exists at the time an application
+is submitted and is capable of supporting the attachment or installation of transmission
+equipment in compliance with applicable codes, including but not limited to water towers,
+buildings,andotherstructures,whetherwithinoroutsidethepublicright-of-way. “Wireless
+supportstructure”doesnotincludeatowerorexistingbasestation.
+2015Acts, ch120, §2, 10; 2017Acts, ch112, §1, 2; 2023Acts, ch19, §2657; 2024Acts, ch
+1170, §369
+Referredtoin§427A.1,716.11
+TueDec0922:34:102025 Iowa Code 2026, Chapter 8C (34, 0)
+§8C.3,IOWACELLSITINGACT 4
+8C.3 Uniformrulesandlimitations—applications.
+In order to ensure uniformity across this state with respect to the consideration of every
+application, andnotwithstandinganyotherprovisiontothecontrary, anauthorityshallnot
+do any of the following:
+1. Requireanapplicanttosubmitinformationabout,orevaluateanapplicant’sbusiness
+decisions with respect to, the applicant’s designed service, customer demand for service,
+or quality of the applicant’s service to or from a particular area or site, but may require
+propagationmapssolelyforthepurposeofidentifyingthelocationofthecoverageorcapacity
+gaporneedforapplicationsfornewtowersinanareazonedresidential.
+2. a. Evaluateanapplicationbasedontheavailabilityofotherpotentiallocationsforthe
+placementorconstructionofatowerortransmissionequipment.
+b. Require the applicant to establish other options for collocation instead of the
+constructionofanewtowerormodificationofanexistingtowerorexistingbasestationthat
+constitutesasubstantialchangetoanexistingtowerorexistingbasestation.
+c. Notwithstandingparagraph“b”,anauthorityshallrequireanapplicantapplyingforthe
+constructionofanewtowertoprovideanexplanationregardingthereasonforchoosingthe
+proposedlocationandthereasontheapplicantdidnotchoosecollocation. Theexplanation
+shall include a sworn statement from an individual who has responsibility over placement
+of the tower attesting that collocation within the area determined by the applicant to meet
+theapplicant’sradiofrequencyengineeringrequirementsfortheplacementofasitewould
+not result in the same mobile service functionality, coverage, and capacity, is technically
+infeasible,oriseconomicallyburdensometotheapplicant.
+3. Dictatethetypeoftransmissionequipmentortechnologytobeusedbytheapplicant
+ordiscriminatebetweendifferenttypesofinfrastructureortechnology.
+4. a. Require the removal of existing towers, base stations, or transmission equipment,
+whereverlocated,asaconditiontoapprovalofanapplication.
+b. Notwithstanding paragraph “a”, the authority may adopt reasonable rules regarding
+removalofabandonedtowersortransmissionequipment.
+5. Impose environmental testing, sampling, or monitoring requirements, or other
+compliance measures, for radio frequency emissions from transmission equipment that
+are categorically excluded under the federal communications commission’s rules for radio
+frequencyemissionspursuantto47C.F.R.§1.1307(b)(1).
+6. Establish or enforce regulations or procedures for radio frequency signal strength or
+theadequacyofservicequality.
+7. Rejectanapplication,inwholeorinpart,basedonperceivedorallegedenvironmental
+effectsofradiofrequencyemissions,asprovidedin47U.S.C.§332(c)(7)(B)(iv).
+8. Prohibittheplacementofemergencypowersystemsthatcomplywithfederalandstate
+environmentalrequirements.
+9. Chargeanapplicationfee,consultingfee,orotherfeeassociatedwiththesubmission,
+review, processing, or approval of an application, unless the fee charged is in compliance
+with this section. Fees imposed by an authority or by a third-party entity providing review
+or technical consultation to the authority shall be based on actual, direct, and reasonable
+administrative costs incurred for the review, processing, and approval of an application.
+In no case shall total charges and fees exceed five hundred dollars for an eligible facilities
+request or three thousand dollars for an application for a new tower, for the initial
+placement or installation of transmission equipment on a wireless support structure, for
+a modification of an existing tower or existing base station that constitutes a substantial
+change to an existing tower or base station, or any other application to construct or place
+transmission equipment that does not constitute an eligible facilities request. An authority
+or any third-party entity shall not include within its charges any travel expenses incurred
+in the review of an application for more than one trip to the authority’s jurisdiction, and
+an applicant shall not be required to pay or reimburse an authority for consultant or other
+third-partyfeesbasedonacontingency-basedorresult-basedarrangement.
+10. Impose surety requirements, including bonds, escrow deposits, letters of credit,
+or any other type of financial surety, to ensure that abandoned or unused towers or
+transmission equipment can be removed, unless requirements are competitively neutral,
+TueDec0922:34:112025 Iowa Code 2026, Chapter 8C (34, 0)
+5 IOWA CELL SITING ACT, §8C.4
+nondiscriminatory, reasonable in amount, and commensurate with the historical record for
+localfacilitiesandstructuresthatareabandoned.
+11. Condition the approval of an application on the applicant’s agreement to provide
+spaceonornearthetower,basestation,orwirelesssupportstructureforauthorityorlocal
+governmental or nongovernmental services at less than the market rate for such space or
+to provide other services via the structure or facilities at less than the market rate for such
+services.
+12. Limit the duration of the approval of an application, except that construction of the
+approved structure or facilities shall be commenced within two years of final approval,
+includingthedispositionofanyappeals,anddiligentlypursuedtocompletion.
+13. Discriminateonthebasisoftheownership,includingownershipbytheauthority,of
+anyproperty,structure,ortowerwhenpromulgatingrulesorproceduresforsitingwireless
+facilitiesorforevaluatingapplications.
+2015Acts,ch120,§3,10;2019Acts,ch10,§1,2
+Referredtoin§8C.4,8C.5
+8C.4 Uniformrules—newtowerapplications.
+1. Anauthoritymayexercisezoning,landuse,planning,andpermittingauthoritywithin
+theauthority’sterritorialboundarieswithregardtothesitingofnewtowers, subjecttothe
+provisionsofthischapterandfederallaw.
+2. An applicant that proposes to construct a new tower within the jurisdiction of an
+authority that has adopted planning and zoning regulations shall submit the necessary
+copies and attachments of the application to the appropriate authority and comply with
+applicablelocalordinancesconcerninglanduseandtheappropriatepermittingprocesses.
+3. All records, documents, and electronic data in the possession or custody of authority
+personnel are subject to chapter 22. Disclosure of such records shall be consistent with
+applicable state law.
+4. An authority, within one hundred fifty calendar days of receiving an application to
+constructanewtower, unlessanotherdateisspecifiedinawrittenagreementbetweenthe
+authorityandtheapplicant,shallcomplywiththefollowingprovisions:
+a. Review the application for conformity with applicable local zoning regulations,
+buildingpermitrequirements, andconsistencywiththischapter. Anapplicationisdeemed
+to be complete unless the authority notifies the applicant in writing, within thirty calendar
+days of submission of the application, specifying the deficiencies in the application which,
+if cured, would make the application complete. The authority’s timeframe to review the
+applicationistolledbeginningthedatethenoticeissent. Theauthority’stimeframeofone
+hundred fifty days for review of the application begins running again when the applicant
+cures the specified deficiencies. Following the applicant’s supplemental submission, the
+authority has ten days to notify the applicant that the supplemental submission did not
+provide the information identified in the original notice that specified deficiencies in the
+application. The authority’s timeframe of one hundred fifty days to review the application
+is tolled in the case of second or subsequent notices in conformance with this paragraph.
+The authority shall not include deficiencies in a second or subsequent notice that were not
+delineated in the original notice. The authority’s timeframe for review does not toll if the
+authority requests information regarding any of the considerations an authority may not
+considerasdescribedinsection8C.3.
+b. Makeitsfinaldecisiontoapproveordisapprovetheapplication.
+c. Advisetheapplicantinwritingofitsfinaldecision.
+5. If the authority fails to act on an application to construct a new tower within the
+timeframeforreviewspecifiedundersubsection4,theapplicationshallbedeemedapproved.
+6. Apartyaggrievedbythefinalactionofanauthority,eitherbyitsaffirmativedisapproval
+ofanapplicationundertheprovisionsofthissectionorbyitsinaction,maybringanaction
+forreviewinanycourtofcompetentjurisdiction.
+2015 Acts, ch 120, §4, 10
+TueDec0922:34:112025 Iowa Code 2026, Chapter 8C (34, 0)
+§8C.5,IOWACELLSITINGACT 6
+8C.5 Uniformrulesforcertainchanges.
+1. Anauthoritymayexercisezoning,landuse,planning,andpermittingauthoritywithin
+the authority’s territorial boundaries with regard to an application for initial placement or
+installationoftransmissionequipmentonwirelesssupportstructures,formodificationofan
+existingtowerorexistingbasestationthatconstitutesasubstantialchange,orforarequest
+forconstructionorplacementoftransmissionequipmentthatdoesnotconstituteaneligible
+facilitiesrequest,subjecttotheprovisionsofthischapterandfederallaw.
+2. An applicant that proposes an initial placement or installation of transmission
+equipment on wireless support structures, a modification of an existing tower or existing
+basestationthatconstitutesasubstantialchange,orarequestforconstructionorplacement
+of transmission equipment that does not constitute an eligible facilities request, within the
+jurisdiction of an authority that has adopted planning and zoning ordinances, rules, or
+regulations shall submit the necessary copies and attachments of the application to the
+authorityandcomplywithsuchapplicablelocalordinances,rules,orregulationsconcerning
+landuseandzoningandtheappropriatelocalpermittingprocesses.
+3. All records, including but not limited to documents and electronic data, in the
+possession or custody of authority personnel are subject to chapter 22. Disclosure of such
+recordsshallbeconsistentwithapplicablestatelaw.
+4. An authority, within ninety calendar days of receiving an application pursuant to
+subsection2, unlessanotherdateisspecifiedinawrittenagreementbetweentheauthority
+andtheapplicant,shallcomplywiththefollowingprovisions:
+a. Reviewtheapplicationforconformitywithapplicablelocalzoningordinances,rules,or
+regulations,buildingpermitrequirements,andconsistencywiththischapter. Anapplication
+isdeemedtobecompleteunlesstheauthoritynotifiestheapplicantinwriting,withinthirty
+calendardaysofsubmissionoftheapplication,specifyingthedeficienciesintheapplication
+which,ifcured,wouldmaketheapplicationcomplete. Theauthority’stimeframeforreview
+istolledbeginningthedatethenoticeissent. Theauthority’sninety-daytimeframeforreview
+oftheapplicationbeginsrunningagainwhentheapplicantcuresthespecifieddeficiencies.
+Followingtheapplicant’ssupplementalsubmission, theauthorityhastendaystonotifythe
+applicantthatthesupplementalsubmissiondidnotprovidetheinformationidentifiedinthe
+original notice that specified deficiencies. The authority’s ninety-day timeframe to review
+theapplicationistolledinthecaseofsecondorsubsequentnoticesinconformancewiththis
+paragraph. Theauthorityshallnotincludedeficienciesinasecondorsubsequentnoticethat
+werenotdelineatedintheoriginalnotice. Theauthority’sninety-daytimeframeforreview
+does not toll if the authority requests information regarding any of the considerations an
+authoritymaynotconsiderasdescribedinsection8C.3.
+b. Makeitsfinaldecisiontoapproveordisapprovetheapplication.
+c. Advisetheapplicantinwritingofitsfinaldecision.
+5. If the authority fails to act on an application for an initial placement or installation
+oftransmissionequipmentonwirelesssupportstructures, foramodificationofanexisting
+tower or existing base station that constitutes a substantial change, or for a request for
+construction or placement of transmission equipment that does not constitute an eligible
+facilitiesrequestwithinthereviewperiodspecifiedundersubsection4,theapplicationshall
+be deemed approved.
+6. Apartyaggrievedbythefinalactionofanauthority,eitherbyitsaffirmativedisapproval
+ofanapplicationundertheprovisionsofthissectionorbyitsinaction,maybringanaction
+forreviewinanycourtofcompetentjurisdiction.
+2015 Acts, ch 120, §5, 10
+8C.6 Useofpubliclandsfortowersandtransmissionequipment.
+1. Inaccordancewithotherapplicablelaws,whenenteringintoaleasewithanapplicant
+fortheapplicant’suseofpubliclands,anauthorityshallofferthemarketratevalueforuse
+ofthatland. Thetermoftheleaseshallbeforatleasttwentyyears,butalloraportionofthe
+landmaybesubjecttoreleaseforpublicpurposesafterfifteenyears.
+2. a. If the authority and the applicant cannot agree on the market rate for lease of the
+public land and cannot agree on the process to derive the market rate, the appraisals of a
+TueDec0922:34:112025 Iowa Code 2026, Chapter 8C (34, 0)
+7 IOWA CELL SITING ACT, §8C.7A
+three-person panel of appraisers shall determine the market rate. Each party will appoint
+oneappraiserandthetwoappointedappraisersshallselectathirdappraiser. Eachappraiser
+shallindependentlyappraisetheappropriatemarketrateforleaseoftheland. Themarket
+rateshallbesetatthemedianvaluebetweenthehighestandlowestmarketratesdetermined
+bythethreeindependentappraisers. However, ifthemedianbetweentheappraisalsofthe
+appraisersappointedbyeachpartyisgreaterthanorlessthantenpercentoftheappraisalof
+theappraiserselectedbythetwoappraisers,thentheappraisaloftheappraiserselectedby
+thetwoappraisersshalldeterminetherateforthelease. Eachappraisershallsendacopyof
+theappraisaltotheauthorityandtheapplicant. Theauthorityshallusetheappraisalprocess
+underthisparagraphtodeterminetheleaserateforpurposesofthissubsection.
+b. An authority shall approve or reject the lease rate as determined by the appraisal
+process pursuant to paragraph “a” within fifteen days following completion and receipt of
+theappraisalsobtainedpursuanttoparagraph“a”. Theauthority’sfailuretorejectthelease
+rate as determined by the appraisal process within fifteen days constitutes approval of the
+leaseratedeterminedpursuanttoparagraph“a”asthemarketratevaluefortheuseofthe
+landforpurposesoftheleasebetweentheauthorityandtheapplicant.
+c. The authority and applicant shall conclude the appraisal process within one hundred
+fifty calendar days from the date the applicant first offered a proposed lease rate to the
+authority.
+d. If using the three-person panel, each party shall bear the cost of its own appointed
+appraiserandequallysharethecostofthethirdappraiser.
+2015 Acts, ch 120, §6, 10
+8C.7 Utility poles.
+Notwithstandinganyprovisiontothecontrary,anauthorityshallnotmandate,require,or
+regulatetheinstallation,location,oruseoftransmissionequipmentonautilitypole.
+2015 Acts, ch 120, §7, 10
+8C.7A Uniformrulesforsmallwirelessfacilities—permitapproval.
+1. a. Exceptasprovidedinthissection,anauthorityshallnotprohibitorrestrictthesiting
+of a small wireless facility.
+b. For purposes of this section, “siting” means the mounting, installation, maintenance,
+modification, operation, orreplacementofasmallwirelessfacilityonoradjacenttoanyof
+the following:
+(1) Anexistingtower,utilitypole,wirelesssupportstructure,orotherexistingstructure.
+(2) A new utility pole of a similar height and appearance as an existing utility pole and
+whichislocatedwithinafive-hundred-footradiusoftheexistingutilitypole.
+(3) Areplacementutilitypoleofasimilarheightandappearanceasanexistingutilitypole
+andwhichislocatedwithinafive-hundred-footradiusoftheexistingutilitypole.
+2. a. Anauthoritythathasadoptedplanningandzoningregulationsshallauthorizethe
+sitingofasmallwirelessfacilitywithinitsjurisdictionandshallnotrequireapersontoobtain
+aspecialorconditionallandusepermitforanyofthefollowing:
+(1) For siting the small wireless facility in a public right-of-way or on an authority
+structure located outside of a public right-of-way to the extent that such structure is
+alreadyinuseasawirelesssupportstructurebysupportingnon-authoritycommunications
+equipment that involve external attachments, provided that such structure is not listed on
+thenationalregisterofhistoricplaces.
+(2) For siting the small wireless facility on an existing tower, utility pole, or wireless
+support structure, regardless of the location, except for on property zoned and used
+exclusively for single-family residential use or within a previously designated area of
+historicalsignificancepursuanttosection15.459.
+b. A small wireless facility may be classified as a special or conditional land use where
+suchsmallwirelessfacilityisnotsitedinamannerasprovidedinparagraph“a”.
+c. A person may install a new utility pole or wireless support structure in a public
+right-of-waysubjecttotheprovisionsofthissection. Anauthoritymayreasonablylimitthe
+number of new utility poles or wireless support structures, consistent with the protection
+TueDec0922:34:112025 Iowa Code 2026, Chapter 8C (34, 0)
+§8C.7A,IOWACELLSITINGACT 8
+of public health, safety, and welfare, and provided that such limitation does not have the
+effectofprohibitingorsignificantlyimpairingawirelessserviceprovider’sabilitytoprovide
+wireless service within the area of a proposed new structure. However, an authority may
+require a person to obtain a special or conditional land use permit to install a new utility
+poleorwirelesssupportstructureforthesitingofasmallwirelessfacilityonpropertyzoned
+andusedexclusivelyforsingle-familyresidentialuseorwithinapreviouslydesignatedarea
+ofhistoricalsignificancepursuanttosection15.459.
+3. a. (1) An authority may require a person to obtain a building, electrical, or public
+right-of-wayusepermitforthesitingofasmallwirelessfacilitytotheextentthatsuchpermit
+is of general applicability and does not deny access to site the small wireless facility in a
+publicright-of-way. Notwithstandingthisparagraph,anauthorityshallnotrequireaperson
+to obtain a permit for the routine maintenance of a previously approved small wireless
+facilityorthereplacementofapreviouslyapprovedsmallwirelessfacilitywithafacilityof
+substantially similar height, weight, and wind and structural loading, provided, however,
+thatanauthoritymayrequireapersontoobtainapermittoworkinapublicright-of-wayor
+on an authority structure located outside of a public right-of-way with the same terms and
+conditions provided for other commercial projects or uses in the public right-of-way or on
+the authority structure.
+(2) (a) Except as provided in subparagraph divisions (b) and (c), an authority shall not
+imposeanyfeeorrequireanyapplicationorpermitfortheinstallation,placement,operation,
+maintenance,orreplacementofamicrowirelessfacilitythatissuspendedonoperator-owned
+cablesorlinesthatarestrungbetweenexistingutilitypolesincompliancewithnationalsafety
+codes.
+(b) An authority that has adopted a municipal or county code on or before July 1,
+2017, which requires an application or permit for the installation, placement, operation,
+maintenance, or replacement of a micro wireless facility may continue the application or
+permitrequirementsubsequenttoJuly1,2017.
+(c) (i) An authority may require a single-use right-of-way permit for the installation,
+placement,operation,maintenance,orreplacementofamicrowirelessfacilityifanyofthe
+following conditions apply:
+(A) Theworkiscontainedwithinahighwaylaneorrequirestheclosureofahighwaylane.
+(B) Theworkdisturbsthepavement,shoulder,ditch,oroperationofahighway.
+(C) The work involves placement of a micro wireless facility on a limited access
+right-of-way.
+(D) Theworkrequiresanyspecificprecautionstoensurethesafetyofthetravelingpublic
+ortheprotectionoroperationofpublicinfrastructureandsuchworkwasnotauthorizedin,or
+willnotbeconductedin,thesametime,place,ormannerthatisconsistentwiththeapproved
+termsoftheexistingpermitforthefacilityorstructureuponwhichthemicrowirelessfacility
+is attached.
+(ii) Forpurposesofthissubparagraphdivision,“highway”meansthesameasdefinedin
+section 325A.1.
+b. Anauthorityshallnotrequireapersontoapplyfororenterintoanindividuallicense,
+franchise,orotheragreementwiththeauthorityoranyotherentityforthesitingofasmall
+wirelessfacilityonautilitypolelocatedinapublicright-of-way. However,anauthoritymay,
+throughtheconditionssetforthinapermitobtainedpursuanttothissubsection,doanyof
+the following:
+(1) Establish nondiscriminatory, competitively neutral and commercially reasonable
+rates, terms, and conditions for such siting, which rates, terms, and conditions shall
+comply with the federal pole attachment requirements provided in 47 U.S.C. §224 and any
+regulationspromulgatedthereunder.
+(2) Require compliance with the Iowa electrical safety code, the national electrical
+safety code, applicable fire safety codes, and any building code or similar code of general
+applicabilityfortheprotectionofthepublichealth,safety,orwelfarethatwasadoptedbyan
+authoritypriortothefilingoftheapplication.
+(3) Require that a small wireless facility reasonably match the aesthetics of an existing
+utilitypoleorwirelesssupportstructurethatincorporatesdecorativeelements.
+TueDec0922:34:112025 Iowa Code 2026, Chapter 8C (34, 0)
+9 IOWA CELL SITING ACT, §8C.7A
+(4) Requirecompliancewithsection306.46,subsection1,andsection306.47.
+(5) Require that after the construction of a small wireless facility or new utility pole
+is completed in accordance with all conditions under which the permit is granted, which
+conditionsshallbeconsistentwiththissection,theownerofthesmallwirelessfacilityornew
+utilitypole,ortheowner’ssuccessorininterest,shallmaintainthesmallwirelessfacilityor
+newutilitypoleattheexpenseoftheownerorsuccessorandiftheauthoritysubsequently
+undertakes any maintenance, public improvement project, or reconstruction of authority
+property or equipment which requires the modification, relocation, or reconstruction of
+the small wireless facility or new utility pole, such work and the costs thereof shall be
+the responsibility of the owner or successor. If the project necessitating the modification,
+relocation,orreconstructionofthesmallwirelessfacilityornewutilitypoleisforaprivate
+commercial purpose, the authority may require the owner or successor to modify, relocate,
+orreconstructthesmallwirelessfacilityornewutilitypoleuponprepaymentofthecostsof
+suchworkbytheprivatecommercialentitywhoseprojectfacilitatestheneedforsuchwork.
+For purposes of this subparagraph, “new utility pole” means a new utility pole installed
+by a wireless service provider pursuant to this section solely for use as a wireless support
+structureandthatisownedbythewirelessserviceprovider.
+c. Beginning with applications filed on or after September 1, 2017, an authority shall
+acceptanapplicationfor,process,andissueapermitunderthissubsectionasfollows:
+(1) An applicant shall not be required to provide more information or pay a higher
+application fee, consulting fee, or other fee associated with the processing or issuance of
+a permit than the amount charged to a telecommunications service provider that is not
+a wireless service provider. The total amount of fees for processing or issuing a permit,
+including any fees charged by third parties, shall not exceed five hundred dollars for an
+application addressing no more than five small wireless facilities, and an additional fifty
+dollars for each small wireless facility addressed in an application in excess of five small
+wirelessfacilities. Anapplicantshallnotberequiredtopayanyadditionalfeesorperform
+any services relating to the acceptance, processing, or issuance of a permit, nor provide
+any services unrelated to the siting of the small wireless facility or of a new, replacement,
+or modified utility pole on which a small wireless facility is sited. For purposes of this
+subparagraph,engineeringandstructuralreviewaredeemedtoberelatedtothepermitting
+ofasmallwirelessfacility. Thetotalamountoffeesshallbeadjustedeveryfiveyearstoreflect
+anyincreasesordecreasesintheconsumerpriceindex,roundedtothenearestfivedollars.
+(2) Anauthorityshallapproveordenyapermitapplicationwithinninetydaysfollowing
+the submission of a completed application. Except as provided herein, an application
+shall be deemed approved if the authority fails to approve or deny the application within
+ninety days following the submission of a completed application. This period of time for
+theprocessingofanapplicationmaybeextendeduponmutualwrittenagreementbetween
+the authority and the applicant. An applicant may address up to twenty-five small wireless
+facilities in a single application, provided, however, that a single application may only
+address small wireless facilities within a single two-mile radius consisting of substantially
+similarequipmenttobeplacedonsubstantiallysimilartypesofwirelesssupportstructures
+or utility poles. In rendering a decision on an application addressing more than one small
+wireless facility, an authority may approve the application as to certain individual small
+wirelessfacilitieswhiledenyingitastoothers. Anauthority’sdenialofanindividualsmall
+wireless facility or subset of small wireless facilities within an application is not a basis to
+deny the application as a whole. If an authority receives applications for the approval of
+more than seventy-five small wireless facilities within a single seven-day period, whether
+from a single applicant or from multiple applicants, the authority may notify an applicant
+submittinganyadditionalsitingapplicationsduringthatseven-dayperiodthattheauthority
+isinvokingitsrighttoanautomaticthirty-dayextensionforanyadditionalsitingapplication
+submittedduringthatseven-dayperiod.
+(3) (a) Anauthoritymayonlydenyacompletedapplicationifanyofthefollowingapply:
+(i) Theapplicationfailstoincludereasonableinformationrequiredbytheauthorityand
+inaccordancewiththissubsection.
+(ii) The application does not comply with the Iowa electrical safety code, the national
+TueDec0922:34:112025 Iowa Code 2026, Chapter 8C (34, 0)
+§8C.7A,IOWACELLSITINGACT 10
+electrical safety code, applicable fire safety codes, or any building code or similar code of
+generalapplicabilityfortheprotectionofthepublichealth,safety,orwelfarethatwasadopted
+byanauthoritypriortothefilingoftheapplication.
+(iii) The application would result in the authority being noncompliant with the federal
+AmericansWithDisabilitiesActof1990.
+(iv) (A) A licensed engineer selected by the applicant or the authority certifies that
+siting the small wireless facility as proposed would compromise the structural safety of, or
+precludetheessentialpurposeof,theutilitypoleorwirelesssupportstructureinthepublic
+right-of-wayonwhichitisproposedtobesitedandanyofthefollowingconditionsapply:
+(I) The applicant fails to redesign the small wireless facility in a manner determined
+necessary by the engineer to make the existing utility pole or wireless support structure
+structurallysoundforthesitingofthesmallwirelessfacility.
+(II) Theapplicantfailstomodifytheutilitypoleorwirelesssupportstructuretomakethe
+structurestructurallysoundforthesitingofthesmallwirelessfacility.
+(III) The applicant fails to replace the utility pole or wireless support structure with a
+utilitypoleorwirelesssupportstructurethatisstructurallysoundforthesitingofthesmall
+wireless facility.
+(IV) The applicant fails to propose an alternative location for the siting of the small
+wireless facility.
+(B) Ifanapplicantchoosestomodifyorreplaceautilitypoleorwirelesssupportstructure
+tomakethestructurestructurallysoundforthesitingofasmallwirelessfacility,theapplicant
+shall pay or advance to the authority the costs of modifying or replacing the utility pole or
+wirelesssupportstructurewithautilitypoleorwirelesssupportstructurethatwouldsafely
+support the small wireless facility and preserve the essential purpose of the utility pole or
+wireless support structure.
+(v) Theapplicationseeksapprovalofanewsmallwirelessfacility,utilitypole,orwireless
+supportstructurethatwouldimpair,interferewith,orprecludethesafeandeffectiveuseof
+facilitiesalreadylocatedinthepublicright-of-wayforpedestrian,vehicular,utility,orother
+authoritypublicright-of-waypurposes.
+(vi) The application seeks approval for the siting of a small wireless facility outside the
+publicright-of-waythatwouldimpair, interferewith, orprecludethesafeandeffectiveuse
+ofanauthoritystructureorpropertyforapublicpurpose.
+(vii) Theapplicationseeksapprovalforthesitingofasmallwirelessfacilityonawireless
+supportstructureusedexclusivelyforemergencycommunicationsequipment.
+(viii) Theapplicationseeksapprovalforthesitingofasmallwirelessfacilityonautility
+pole that is the vertical portion of a support structure for a traffic control signal or device,
+and the authority determines that the utility pole lacks sufficient space or load capacity for
+the proposed siting or the small wireless facility cannot be sited on the utility pole without
+impairingthepublichealth,safety,orwelfare.
+(b) Anauthoritydenyinganapplicationshalldocumentthebasisforthedenial,including
+the specific code provisions or standards on which the denial is based, and provide the
+applicantwithsuchdocumentationonorbeforethedatetheapplicationisdenied.
+(c) An applicant whose application is denied shall have an opportunity to cure any
+deficiencies identified by the authority as the basis for the denial and to submit a revised
+application within thirty days following the date of denial without paying an additional
+fee. The authority shall approve or deny a revised application within thirty days following
+submission. The authority shall not identify any deficiencies in a second or subsequent
+denialthatwerenotidentifiedintheoriginaldenial.
+(4) An authority shall not limit the duration of a permit issued for the siting of a small
+wireless facility in a public right-of-way pursuant to this subsection, and shall not limit the
+durationofapermitissuedforthesitingofasmallwirelessfacilityonanauthoritystructure
+locatedoutsideofapublicright-of-waytoanyperiodlessthantenyears,withoneautomatic
+five-year renewal, provided, however, that the owner of the small wireless facility may
+terminate the permit upon providing ninety days’ notice to the authority. The construction
+of a small wireless facility permitted pursuant to this subsection shall commence no later
+TueDec0922:34:112025 Iowa Code 2026, Chapter 8C (34, 0)
+11 IOWA CELL SITING ACT, §8C.7B
+than two years following the date that the permit is issued, or two years after any appeals
+are exhausted.
+(5) Anauthorityshallnotimposeamoratoriumontheprocessingorissuanceofpermits
+under this subsection.
+(6) An authority shall process and issue permits on a nondiscriminatory basis. An
+authorityshallreceiveanapplicationfor,process,andissueapermitforthesitingofasmall
+wireless facility in a manner substantially comparable to the permitting of other applicants
+within the jurisdiction of the authority, and may not impose discriminatory licensing
+standardsforpersonssitingsmallwirelessfacilities.
+4. The annual recurring rate charged by an authority for the siting of a small wireless
+facility on an authority utility pole shall not exceed the rate computed by the federal
+communications commission for telecommunications pole attachments in 47 C.F.R.
+§1.1409(e)(2).
+5. a. An authority shall authorize the siting of a small wireless facility on an authority
+structurelocatedoutsideofapublicright-of-waytothesameextenttheauthorityauthorizes
+access to such structures for other non-authority communications equipment that involve
+externalattachments, andmayauthorizethesitingeveniftheauthorityhasnotpreviously
+permitted such access.
+b. A siting authorized under this subsection shall be subject to reasonable rates, terms,
+andconditionsasprovidedinoneormoreagreementsbetweentheauthorityandthewireless
+serviceprovider. Notwithstandingchapter480A,theannualrecurringrateforsuchsitingas
+chargedbyanauthorityshallnotexceedthelesserofthefollowing:
+(1) Theamountchargedforasimilarcommercialprojectorusetooccupyasimilararea
+ofspaceonsimilarlysituatedproperty.
+(2) Theprojectedcosttotheauthorityresultingfromthesiting.
+6. Apartyaggrievedbythefinalactionofanauthority,eitherbyitsaffirmativeactionon
+a permit, term or condition, or rate under the provisions of this section or by its inaction,
+maybringanactionforreviewinanycourtofcompetentjurisdiction,exceptthatifthefinal
+actionoftheauthoritywasthedenialofaconditionalorspecialusepermitpursuanttothis
+section,thepartymustfirstseekreviewundersection335.13or414.10,asapplicable.
+7. Thissectiononlyaddressesanauthority’sapprovalofzoningandbuildingpermitsand
+theratesfortheuseofpublicrights-of-wayandauthoritystructures. Thissectionshallnot
+modify the rights and obligations of a nonauthority owner of a utility pole or a municipal
+utilitythatownsautilitypole,under47C.F.R.§1.1401etseq.,andtheIowaelectricalsafety
+code.
+2017Acts,ch112,§3;2017Acts,ch170,§22;2018Acts,ch1026,§6;2023Acts,ch64,§4
+Referredtoin§8C.7C
+8C.7B Smallwirelessfacilities—violationandremoval.
+1. A public utility that owns or controls a utility pole on which a small wireless facility
+issitedinallegedviolationofthischapterortheIowaelectricalsafetycodeshallnotifythe
+ownerofthesmallwirelessfacilityoftheallegedviolation,inwritingorbyanyothermethod
+agreeduponbythepartiesinwriting. Thenoticeshallincludethefollowinginformation:
+a. Theaddressandlocationwheretheallegedviolationoccurred.
+b. Adescriptionoftheallegedviolation.
+c. Suggestedcorrectiveaction.
+2. Upon the receipt of notice of an alleged violation, the recipient of such notice shall
+respondtothepublicutilitywithinsixtydaysinwritingorbyanyothermethodagreedupon
+bythepartiesinwriting. Theresponseshallincludethefollowinginformation:
+a. A statement disclosing whether or not the recipient of the notice is the owner of the
+smallwirelessfacilityatissue.
+b. Astatementdisclosingthattheownerdisputesthattheallegedviolationhasoccurred,
+if applicable.
+c. Aplanforcorrectiveactioniftheownerdoesnotdisputethattheviolationhasoccurred.
+d. Astatementdisclosingwhethertheviolationhasbeencorrected,iftheownerdoesnot
+disputethattheviolationhasoccurred.
+TueDec0922:34:112025 Iowa Code 2026, Chapter 8C (34, 0)
+§8C.7B,IOWACELLSITINGACT 12
+3. The owner of a small wireless facility in alleged violation of this chapter or the Iowa
+electricalsafetycodeshallcorrecttheallegedviolationwithinonehundredeightydaysafter
+receivingnoticeoftheviolationunless,forgoodcauseshown,adelayfortakingcorrective
+actionisappropriateorifthepartiesotherwiseagreeinwritingtoextendthetimerequired
+to take corrective action. Good cause for a delay in corrective action shall include but is
+not limited to a dispute over whether the recipient of the notice is the owner of the small
+wirelessfacilityatissue,adisputeoverwhethertheallegedviolationhasoccurred,oriftaking
+correctiveactionwithintherequiredtimeframeisnotpossibleduetocircumstanceswhich
+arebeyondthecontroloftheownerofthesmallwirelessfacility. Thepublicutilityandowner
+of the small wireless facility shall cooperate in determining an efficient and cost-effective
+solutiontocorrectanallegedviolation.
+4. a. Notwithstandingsubsections1through3,intheeventofanemergency,anauthority
+orpublicutilityshallcontacttheownerofthesmallwirelessfacilityatissueandprovidethe
+owner with a reasonable opportunity, given the nature of the emergency, to alleviate such
+emergency or participate with the authority or public utility to make any repairs necessary
+to alleviate such emergency. If the owner of the small wireless facility does not respond
+in a timely manner, as determined by the authority or public utility given the nature of
+the emergency, the authority or public utility may remove or make alterations to the small
+wirelessfacilityasnecessarytoensurepublicsafety.
+b. For purposes of this subsection, “emergency” means exigent and extraordinary
+circumstancesunderwhichthephysicalorelectricalfailureofautilitypole,wirelesssupport
+structure,orsmallwirelessfacilitythreatensimminentphysicalharmtopersonsorthereis
+asubstantiallikelihoodofimminentandsignificantharmtoproperty.
+5. If the parties cannot resolve a dispute after following the procedures providedin this
+section, any party may file an action concerning an alleged violation under this section in
+the district court for the county in which the violation is alleged to have occurred, for any
+appropriateremedy,includingtheremovalofasmallwirelessfacilitydeemedbythecourtto
+beinviolationofthischapterortheIowaelectricalsafetycode. However,thissectionshall
+not preclude a party from bringing an action pursuant to the Iowa electrical safety code or
+47 C.F.R. §1.1401 et seq., or the application of a dispute resolution process set forth in an
+applicablepoleattachmentagreementbetweentheparties.
+6. Nothing in this section shall be deemed to limit the ability of a public utility and the
+ownerofasmallwirelessfacilitytovoluntarilyenterintoapoleattachmentagreementthat
+establishes different terms for the siting of a small wireless facility or the resolution of a
+disputeregardingsuchafacility.
+2017 Acts, ch 112, §4
+8C.7C Height limitations.
+1. Anew, replacement, ormodifiedutilitypoleorwirelesssupportstructureinstalledin
+apublicright-of-waylocatedwithinthecitylimitsofanincorporatedcityforthepurposeof
+sitingawirelessfacility,includingasmallwirelessfacilityundertheprovisionsofthischapter
+shallnotexceedthegreateroftenfeetinheightabovethetallestutilitypoleexistingonor
+before July 1, 2017, located within five hundred feet of the new, replacement, or modified
+utilitypoleinthesamepublicright-of-way,orfortyfeetinheightabovegroundlevel. Except
+as provided in section 8C.7A, subsection 2, paragraph “c”, an authority shall not require
+a special or conditional use permit for the installation of a utility pole or wireless support
+structurethatcomplieswiththeheightlimitationsofthissubsection.
+2. Notwithstanding subsection 1, a person may construct, modify, or maintain a utility
+poleorwirelesssupportstructurealong,across,andunderapublicright-of-wayinexcessof
+thesizelimitsprovidedinsubsection1,totheextentpermittedbytheauthority’sapplicable
+zoning regulations.
+3. A person shall comply with nondiscriminatory undergrounding requirements that
+prohibitwirelessserviceprovidersfrominstallingstructuresinapublicright-of-waywithout
+priorzoningapprovalinareasdesignatedasanundergrounddistrictpursuanttoaresolution
+or ordinance adopted by an authority prior to the date the application is filed or in areas
+TueDec0922:34:112025 Iowa Code 2026, Chapter 8C (34, 0)
+13 IOWA CELL SITING ACT, §8C.9
+zonedandusedforsingle-familyresidentialuse, providedthatsuchrequirementsshallnot
+prohibitthereplacementofexistingstructures.
+4. Nothinginthissectionshallbedeemedtolimittheabilityofapublicutilitytoinstall
+a utility pole for the purposes of electric utility transmission or distribution within a public
+right-of-waysubjecttoanauthority’splanningandzoningregulations.
+2017 Acts, ch 112, §5
+8C.8 Applicationandconstruction.
+Thischaptershallnotbeconstruedas:
+1. Prohibiting an airport, aviation authority, or municipality from administering and
+enforcing airport zoning pursuant to the provisions of chapter 329 for the protection of
+navigable airspace.
+2. Infringing upon the jurisdiction of a commission, as defined in section 15.445, to
+approve or deny applications for proposed alterations to exterior features within an area
+designatedasanareaofhistoricalsignificance.
+3. Infringing upon the jurisdiction of a city or county, or any other entity authorized
+by statute, to approve or deny applications for proposed alterations to exterior features of
+designatedlocalhistoriclandmarks.
+2015 Acts, ch 120, §8, 10
+8C.9 Repeal.
+ThischapterisrepealedJuly1, 2035.
+2015 Acts, ch 120, §9, 10; 2017 Acts, ch 112, §6; 2020 Acts, ch 1026, §1, 2; 2024 Acts, ch
+1102, §1
+TueDec0922:34:112025 Iowa Code 2026, Chapter 8C (34, 0)

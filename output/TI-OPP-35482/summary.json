@@ -1,0 +1,242 @@
+{
+  "opp_id": "TI-OPP-35482",
+  "tower_h_ft": 135.0,
+  "radius_ft": 779.0,
+  "rad_ft": 125.0,
+  "airport_flags": [
+    {
+      "airport": "Council Bluffs Muni (CBF)",
+      "text": "Public-use airport 15,696 ft from ring centre (E); 100:1 notice surface allows ~157 ft at that distance."
+    }
+  ],
+  "proceed": true,
+  "reason": "",
+  "level": 4,
+  "jurisdictions": [
+    {
+      "key": "council_bluffs",
+      "label": "City of Council Bluffs, IA",
+      "share": 100.0,
+      "n_parcels": 20,
+      "n_pursue": 7,
+      "level": 4,
+      "district_source": "Council Bluffs zoning GIS",
+      "districts": {
+        "R-1": 80.53646099457491,
+        "A-2": 19.463539005425293
+      }
+    }
+  ],
+  "dispositions": {
+    "Do not pursue": 4,
+    "Unresolved": 9,
+    "Pursue": 7
+  },
+  "parcels": [
+    {
+      "letter": "P",
+      "pin": "754329177002",
+      "owner": "KUPS, RYAN K",
+      "district": "A-2",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.01
+    },
+    {
+      "letter": "A",
+      "pin": "754329177006",
+      "owner": "SHULL, JOHN M",
+      "district": "A-2",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.87
+    },
+    {
+      "letter": "R",
+      "pin": "754329177010",
+      "owner": "NASH, RANDALL T-CHRISTY L",
+      "district": "A-2",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 6.99
+    },
+    {
+      "letter": "B",
+      "pin": "754329200017",
+      "owner": "CAIN, LYLE EDWARD JR TRUST",
+      "district": "A-2",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.65
+    },
+    {
+      "letter": "J",
+      "pin": "754329326003",
+      "owner": "WOODS, MATTHEW K-ANN J",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.46
+    },
+    {
+      "letter": "Q",
+      "pin": "754329326004",
+      "owner": "ANDERSON, SHARLENE D",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 9.2
+    },
+    {
+      "letter": "B",
+      "pin": "754329326005",
+      "owner": "CAIN, LYLE EDWARD JR TRUST",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 3.25
+    },
+    {
+      "letter": "O",
+      "pin": "754329326006",
+      "owner": "STUBBLEFIELD, DANIEL B-NANCY S",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 4.27
+    },
+    {
+      "letter": "F",
+      "pin": "754329326901",
+      "owner": "VERIZON COMMUNICATIONS",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.01
+    },
+    {
+      "letter": "N",
+      "pin": "754329327001",
+      "owner": "MCLEAN, JOHN E-REBECCA L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 1.13
+    },
+    {
+      "letter": "M",
+      "pin": "754329327002",
+      "owner": "ROUSE, ZACKARY J",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 1.04
+    },
+    {
+      "letter": "L",
+      "pin": "754329327007",
+      "owner": "BRAINARD, PHILIP E-RACHEL L",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.06
+    },
+    {
+      "letter": "G",
+      "pin": "754329327011",
+      "owner": "BUHRMAN, WILLIAM F-LISA LYN",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 2.76
+    },
+    {
+      "letter": "K",
+      "pin": "754329327012",
+      "owner": "LAWLESS, KIMBERLEY K",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.77
+    },
+    {
+      "letter": "H",
+      "pin": "754329327014",
+      "owner": "SMITH, PAUL D",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 3.33
+    },
+    {
+      "letter": "I",
+      "pin": "754329327015",
+      "owner": "BRAINARD RENTALS LLC",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.36
+    },
+    {
+      "letter": "B",
+      "pin": "754329401001",
+      "owner": "CAIN, LYLE EDWARD JR TRUST",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 4.2
+    },
+    {
+      "letter": "D",
+      "pin": "754329401002",
+      "owner": "HAYS LLC",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.4
+    },
+    {
+      "letter": "E",
+      "pin": "754329402001",
+      "owner": "VELASQUEZ, DANIEL J-SANDY R",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.35
+    },
+    {
+      "letter": "C",
+      "pin": "754329403001",
+      "owner": "SCOTT, JOHN J-TAMERA D",
+      "district": "R-1",
+      "jurisdiction": "council_bluffs",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.01
+    }
+  ],
+  "towers_2mi": 20,
+  "towers_half_mi": 1,
+  "relo": null,
+  "filled_inputs": {},
+  "warnings": []
+}

@@ -1,0 +1,183 @@
+# Calibration comparison
+
+Generated audits vs. the client's human audits for the five calibration sites. The human audits are a reference, not ground truth - the client confirmed that the 35820 audit contains human errors. Each difference states which result the evidence supports. Generated facts trace to `output/<site>/summary.json` and the Evidence appendix of each .docx; human facts trace to `calibration/baselines/<site>.yaml`, a transcription of the human .docx.
+
+## Site-level results
+
+| Site | Ring / RAD (sheet) | Tower ht | Jurisdictions (share) | Recommendation | Level | Pursue / Unres. / Do not | Human: rec. / levels |
+|---|---|---|---|---|---|---|---|
+| TI-OPP-35820 | 3,281 / 450 ft | 460 ft | Pottawattamie County (unincorporated) 100% (A-2 100%) | Proceed to SCIP | county 2 | 16 / 12 / 11 | Proceed to SCIP / county none |
+| TI-OPP-34659 | 3,281 / 270 ft | 280 ft | Pottawattamie County (unincorporated) 100% (A-4 52%, A-2 48%) | Proceed to SCIP | county 2 | 30 / 0 / 7 | Proceed to SCIP / county none |
+| TI-OPP-35482 | 779 / 125 ft | 135 ft | City of Council Bluffs, IA 100% (R-1 81%, A-2 19%) | Proceed to SCIP | council bluffs 4 | 7 / 9 / 4 | Proceed to SCIP / council bluffs none |
+| TI-OPP-37954 | 979 / 120 ft | 130 ft | Pottawattamie County (unincorporated) 21% (R-2 100%); City of Council Bluffs, IA 79% (R-1 97%, R-3 3%) | Proceed to SCIP | county 4, council bluffs 4 | 13 / 11 / 69 | Proceed to SCIP / council bluffs 3, county 4 |
+| TI-OPP-43986 | 3,281 * / 215 ft | 225 ft | Pottawattamie County (unincorporated) 59% (R-2 96%, A-2 4%); City of Oakland, IA 41% | Proceed to SCIP | county 4, oakland 4 | 25 / 92 / 188 | Proceed to SCIP / oakland 4, county 3 |
+
+\* ring radius blank in the tranche sheet; filled from the client's DA/SCIP (`inputs/supplements.yaml`).
+
+## TI-OPP-35820 - against the human audit (2024-05-30, `Tinlam_Desktop Audit -TI-OPP-35820 w Zoning.docx`)
+
+| Item | Human audit | Generated audit | Agree? | Which the evidence supports |
+|---|---|---|---|---|
+| Ring / RAD | 3281 / 450 ft | 3,281 / 450 ft | yes | Generated uses the tranche sheet (the input of record). |
+| Recommendation | Proceed to SCIP | Proceed to SCIP | yes | See parcel results below. |
+| Existing relo tower | 480' guyed tower owned by Omaha Cellular Telephone Company (1004578) | 495' tower, Omaha Cellular Telephone Company (ASR 1004578) | check | FCC ASR weekly bulk file; an unregistered tower cannot appear in it. |
+| Share - Pottawattamie County (unincorporated) | 100% | 100% | yes | Generated: area of the ring inside the county municipal-boundary layer (GIS measurement, not an estimate). |
+| Level - Pottawattamie County (unincorporated) | none given | 2 | - | County text: towers are by right up to the district cap (A-2/A-3 500 ft, R 100 ft) - Level 2; conditional use above the cap or in A-4 - Level 4 on the brief's scale (the client template calls a typical CUP Level 3). The level shown is the easiest path for a Pursue parcel. |
+| Registered towers within 2 mi | 1 | 1 | yes | Generated counts current FCC ASR registrations (constructed + granted, dismantled/terminated excluded) on the run date; the human count is from the audit date. |
+
+### Parcels named in the human audit
+
+| Human ltr | Human owner / PIN | Current county record | Generated ltr / disposition | Note |
+|---|---|---|---|---|
+| A | BLUE SPRUCE FEEDLOTS INC / 754124300001 | BLUE SPRUCE FEEDLOTS INC | S / Pursue | + other properties |
+| B | APPLEGATE DONALD-LADONNA TRUST / 754124400001 | APPLEGATE, DONALD-LADONNA TRUST | C / Unresolved | + other properties |
+| C | SKYVIEW FARMS LTD / 754019300003 | SKYVIEW FARMS LTD | D / Pursue | match |
+| D | BIGGS RUSSELL L-KAREN L / 754124400004 | BIGGS, RUSSELL L-KAREN L | B / Do not pursue | match |
+| E | DONALD C ECKMAN / 754124400003 | MERRICK, CHRIS | A / Do not pursue | owner differs (county record read on the run date) |
+| F | DOYLE LAND LLC / 754123400007 | DOYLE LAND LLC | R / Unresolved | match |
+| G | BARBARA L SCHORSCH / 754123400008 | SCHORSCH, BARBARA L | N / Pursue | + other properties |
+| H | ERIC & HEATHER MAUER / 754125100001 | WILLIAMS, AUSTIN BRADLEY-TEEGAN RENEE | O / Do not pursue | owner differs (county record read on the run date) |
+| I | CHRISTOPHER MICHAEL & REBECCA LEANN HANSEN / 754125100003 | WHITE, COLTON F | M / Unresolved | owner differs (county record read on the run date) |
+| J | JERRY B & CAROLYN L DYKE TRUSTS / 754125100002 | DYKE, NICHOLAS B | P / Do not pursue | match |
+| K | M&K FOX RIDGE LLC / 754125200001 | M & K FOX RIDGE LLC | H / Pursue | existing tower on property; + other properties |
+| L | VORTHMANN LEGACY FARMS LLC / 754030100001 | VORTHMANN LEGACY FARMS LLC | E / Pursue | + other properties |
+| M | JOHN S & RAMONA L CROOKHAM TRUST / 754125100005 | SOMERS, WILLIAM C-COLLEEN S TRUST | K / Unresolved | owner differs (county record read on the run date); + other properties |
+| N | SUNNY RIDGE FARMS LTD / 754125300001 | SUNNY RIDGE FARMS LTD | J / Pursue | match |
+| O | NIDA CORP / 754125300002 | NIDA CORP | I / Pursue | + other properties |
+| P | DOUGLAS A & JOYCE C CLARK / 7541254000012 | CLARK, DOUGLAS A-JOYCE C | G / Pursue | human PIN typo (7541254000012 -> 754125400002) |
+
+The generated audit lists every parcel intersecting the ring (39); 24 are not named in the human audit (often further parcels of owners the human grouped as '+ other property', or small residential lots the human did not list).
+
+### Errors visible in the human audit itself
+
+- Client confirmed (e-mail 2026-12-02) that this audit contains human errors and must not be used as a golden set.
+- PIN for parcel P has 13 digits (7541254000012) - likely 754125400002.
+- Wetlands section left 'Pending'.
+- Cites the older ordinance copy zoning_ordinance_39864.pdf.
+
+## TI-OPP-34659 - against the human audit (2024-05-30, `Tinlam_Desktop Audit -TI-OPP-34659 COMPLETE.docx`)
+
+| Item | Human audit | Generated audit | Agree? | Which the evidence supports |
+|---|---|---|---|---|
+| Ring / RAD | 3281 / 270 ft | 3,281 / 270 ft | yes | Generated uses the tranche sheet (the input of record). |
+| Recommendation | Proceed to SCIP | Proceed to SCIP | yes | See parcel results below. |
+| Existing relo tower | 450' guyed tower owned by American Tower (1207232) | 470' tower, SpectraSite Communications, LLC. through American Towers, LLC. (ASR 1207232) | check | FCC ASR weekly bulk file; an unregistered tower cannot appear in it. |
+| Share - Pottawattamie County (unincorporated) | 100% | 100% | yes | Generated: area of the ring inside the county municipal-boundary layer (GIS measurement, not an estimate). |
+| Level - Pottawattamie County (unincorporated) | none given | 2 | - | County text: towers are by right up to the district cap (A-2/A-3 500 ft, R 100 ft) - Level 2; conditional use above the cap or in A-4 - Level 4 on the brief's scale (the client template calls a typical CUP Level 3). The level shown is the easiest path for a Pursue parcel. |
+| Registered towers within 2 mi | 1 | 2 | NO | Generated counts current FCC ASR registrations (constructed + granted, dismantled/terminated excluded) on the run date; the human count is from the audit date. |
+
+### Parcels named in the human audit
+
+| Human ltr | Human owner / PIN | Current county record | Generated ltr / disposition | Note |
+|---|---|---|---|---|
+| A | FREDERICK E & BARBARA M SCHMIDT / 774303400003 | SCHMIDT, BARBARA M | Q / Pursue | existing relo tower; + other property |
+| B | RICHARD & ALICE GOODELL / 774302300003 | not intersecting the ring | - | + other properties |
+| C | JEFFREY L & KATHLEES R MORGAN TRUST / 774303400002 | MORGAN, JEFFREY L-KATHLEEN R TRUST | C / Pursue | + other properties |
+| D | ROGER T MCEVOY / 774310200005 | MCEVOY, ROGER T | M / Pursue | match |
+| E | DAVID & KATHY J DAWSON / 774310200002 | DAWSON, DAVID-KATHY J | J / Pursue | match |
+| F | JEFFERY L & BEVERLY J ROCKWELL / 774311100001 | ROCKWELL, JEFFERY L-BEVERLY J | H / Pursue | match |
+| G | JAMES L & BERNADETTE I EBERT / 774311100002 | EBERT, JAMES L-BERNADETTE I | F / Pursue | match |
+| H | MJG TRUST / 774311100004 | M J G TRUST | L / Pursue | match |
+| I | RBR FARMS LLC / 774310200004 | R B R FARMS LLC | K / Pursue | owner differs (county record read on the run date) |
+| J | JOYCE E SCHMIDT / 774310100006 | SCHMIDT, JOYCE E | O / Pursue | match |
+| K | J-J WITT LLC / 774310100004 | J-J WITT LLC | P / Pursue | match |
+| L | DUANE & SHARON WITT TRUST / 774310100001 | WITT, DUANE-SHARON TRUST | R / Pursue | match |
+| M | DAVID & AMY WOHLERS / 774303200004 | WOHLERS, DAVID G-AMY L | A / Pursue | match |
+
+The generated audit lists every parcel intersecting the ring (37); 25 are not named in the human audit (often further parcels of owners the human grouped as '+ other property', or small residential lots the human did not list).
+
+### Errors visible in the human audit itself
+
+- Cites an older ordinance copy (zoning_ordinance_39864.pdf); the county's GIS links _53666.pdf and the 2026 DA cites _86947.pdf (tower text identical in both).
+- No zoning level label (template predates the level scale).
+- No per-parcel disposition; 13 parcels listed, all implicitly pursuable.
+
+## TI-OPP-35482 - against the human audit (2024-05-30, `Tinlam_Desktop Audit -TI-OPP-35482 with Zoning.docx`)
+
+| Item | Human audit | Generated audit | Agree? | Which the evidence supports |
+|---|---|---|---|---|
+| Ring / RAD | 779 / 125 ft | 779 / 125 ft | yes | Generated uses the tranche sheet (the input of record). |
+| Recommendation | Proceed to SCIP | Proceed to SCIP | yes | See parcel results below. |
+| Existing relo tower | 122' monopole owned by American Towers (unregistered) | no registered structure within 300 ft of ring centre | check | FCC ASR weekly bulk file; an unregistered tower cannot appear in it. |
+| Share - City of Council Bluffs, IA | 100% | 100% | yes | Generated: area of the ring inside the county municipal-boundary layer (GIS measurement, not an estimate). |
+| Level - City of Council Bluffs, IA | none given | 4 | - | CBMC 15.31.020: CUP before the Board of Adjustment in every district. The brief's scale puts CUP at Level 4; the client template calls a 'typical CUP' Level 3 - a labelling difference, not a different path. |
+| Registered towers within 2 mi | 21 | 20 | NO | Generated counts current FCC ASR registrations (constructed + granted, dismantled/terminated excluded) on the run date; the human count is from the audit date. |
+
+### Parcels named in the human audit
+
+| Human ltr | Human owner / PIN | Current county record | Generated ltr / disposition | Note |
+|---|---|---|---|---|
+| A | SHARLENE D ANDERSON / 754329326004 | ANDERSON, SHARLENE D | Q / Pursue | Preclusive zoning (cannot meet setbacks) |
+| B | RANDALL T & CHRISTY L NASH / 754329177010 | NASH, RANDALL T-CHRISTY L | R / Pursue | Primary pursuit in A-1 |
+| C | DANIEL B & NANCY S STUBBLEFIELD / 754329326001 | not intersecting the ring | - |  |
+| D | CAIN LYLE EDWARD JR TRUST / 754329326005 | CAIN, LYLE EDWARD JR TRUST | B / Unresolved | + other property |
+| E | JOHN M SHULL / 754329177006 | SHULL, JOHN M | A / Unresolved | Primary pursuit in A-1 |
+| F | WILLIAM F & LISA LYN BUHRMAN / 754329327011 | BUHRMAN, WILLIAM F-LISA LYN | G / Pursue | match |
+| G | PAUL D SMITH / 754329327014 | SMITH, PAUL D | H / Pursue | match |
+| H | KIMBERLY K LAWLESS / 754329327012 | LAWLESS, KIMBERLEY K | K / Unresolved | match |
+
+The generated audit lists every parcel intersecting the ring (20); 13 are not named in the human audit (often further parcels of owners the human grouped as '+ other property', or small residential lots the human did not list).
+
+### Errors visible in the human audit itself
+
+- Parcels B and E are marked 'Primary pursuit in A-1', but the recommendation text and the city zoning layer give A-2 for the north part of the ring (there is no A-1 here).
+- Only 8 parcels listed; no disposition except parcel A.
+- No zoning level label.
+- Parcel A (Anderson) is marked 'Preclusive zoning (cannot meet setbacks)', but the footprint test finds ~3.3 ac of the parcel at least 135 ft from every mapped dwelling and 20 ft from its lot lines (generated letter Q, Pursue) - the evidence supports pursuing it, subject to field check.
+
+## TI-OPP-37954 - against the human audit (2024-11-26, `TI-OPP-37954_Desktop Audit_11262024 UPDATED.docx`)
+
+| Item | Human audit | Generated audit | Agree? | Which the evidence supports |
+|---|---|---|---|---|
+| Ring / RAD | 979 / 120 ft (979' expanded to 1,076' (expansion not in the tranche sheet)) | 979 / 120 ft | yes | Generated uses the tranche sheet (the input of record). |
+| Recommendation | Proceed to SCIP | Proceed to SCIP | yes | See parcel results below. |
+| Existing relo tower | 180' monopole owned by Alltel Corporation (ASR# 1228914) | 199' mast, Alltel Corporation (ASR 1228914) | check | FCC ASR weekly bulk file; an unregistered tower cannot appear in it. |
+| Share - Pottawattamie County (unincorporated) | 40% | 21% | NO | Generated: area of the ring inside the county municipal-boundary layer (GIS measurement, not an estimate). |
+| Level - Pottawattamie County (unincorporated) | 4 | 4 | yes | County text: towers are by right up to the district cap (A-2/A-3 500 ft, R 100 ft) - Level 2; conditional use above the cap or in A-4 - Level 4 on the brief's scale (the client template calls a typical CUP Level 3). The level shown is the easiest path for a Pursue parcel. |
+| Share - City of Council Bluffs, IA | 60% | 79% | NO | Generated: area of the ring inside the county municipal-boundary layer (GIS measurement, not an estimate). |
+| Level - City of Council Bluffs, IA | 3 | 4 | NO | CBMC 15.31.020: CUP before the Board of Adjustment in every district. The brief's scale puts CUP at Level 4; the client template calls a 'typical CUP' Level 3 - a labelling difference, not a different path. |
+| Registered towers within 2 mi | 18 | 15 | NO | Generated counts current FCC ASR registrations (constructed + granted, dismantled/terminated excluded) on the run date; the human count is from the audit date. |
+
+### Errors visible in the human audit itself
+
+- County section is copied from another county's template: 'Marshall County Emergency Management Office', 641 area-code phone numbers, and 'Special Use Permit in the A1, Agricultural District' while the ring is R-2.
+- Says 'south 60%' in Council Bluffs; the county municipal-boundary layer gives about 79% and the parcel records' Council Bluffs zoning field about 77% (radius 979 or 1,076 ft makes <2 pts difference).
+- Two level lines (3 and 4) are listed without saying which jurisdiction each belongs to; read in order they make Council Bluffs 3 and the county 4.
+- No parcel list or dispositions.
+
+## TI-OPP-43986 - against the human audit (2026-05-02, `TI-OPP-43986 Desktop Audit-with zoning_5.02.26 - MOST RECENT DA DOCUMENT.docx`)
+
+| Item | Human audit | Generated audit | Agree? | Which the evidence supports |
+|---|---|---|---|---|
+| Ring / RAD | 3281 / 215 ft | 3,281 / 215 ft | yes | Generated uses the tranche sheet (the input of record). |
+| Recommendation | Proceed to SCIP | Proceed to SCIP | yes | See parcel results below. |
+| Existing relo tower | 250' registered self-support tower owned by Array Digital Infrastructure (ASR 1257292) | 260' ltower, ARRAY DIGITAL INFRASTRUCTURE, INC. (ASR 1257292) | check | FCC ASR weekly bulk file; an unregistered tower cannot appear in it. |
+| Share - Pottawattamie County (unincorporated) | listed, no share | 59% | - | Generated: area of the ring inside the county municipal-boundary layer (GIS measurement, not an estimate). |
+| Level - Pottawattamie County (unincorporated) | 3 | 4 | NO | County text: towers are by right up to the district cap (A-2/A-3 500 ft, R 100 ft) - Level 2; conditional use above the cap or in A-4 - Level 4 on the brief's scale (the client template calls a typical CUP Level 3). The level shown is the easiest path for a Pursue parcel. |
+| Share - City of Oakland, IA | listed, no share | 41% | - | Generated: area of the ring inside the county municipal-boundary layer (GIS measurement, not an estimate). |
+| Level - City of Oakland, IA | 4 | 4 | yes | Oakland: M-1 by right (2) or Council special use / text amendment (4); district map not public, so Level 4 is reported until the map shows M-1 land. |
+| Registered towers within 2 mi | 3 (2 constructed + 1 granted) | 2 | NO | Generated counts current FCC ASR registrations (constructed + granted, dismantled/terminated excluded) on the run date; the human count is from the audit date. |
+
+### Parcels named in the human audit
+
+| Human ltr | Human owner / PIN | Current county record | Generated ltr / disposition | Note |
+|---|---|---|---|---|
+| A | R-L CLEAVELAND LLC / 753907176002 | R-L CLEAVELAND LLC | G / Pursue | match |
+| B | CLEAVELAND RICHARD / 753907300008 | CLEAVELAND, RICHARD A | M / Pursue | match |
+| C | RONALD & SUSAN ADAMS / 753907300010 | ADAMS, RONALD L-SUSAN E | L / Pursue | match |
+| D | LOESS TRAILS FARMS INC / 753907300011 | LOESS TRAILS FARMS INC | N / Pursue | and 753907400007 |
+| E | WHITE LISA CHRISTINE / 753918100001 | WHITE, LISA CHRISTINE | P / Pursue | and 753918100005, 753918100006, 753918200003 |
+| F | HERITAGE FOX LTD / 753918100005 | HERITAGE FOX LTD | Q / Pursue | match |
+| G | DAVIS LAND CORP / 753918300002 | DAVIS LAND CORP | R / Pursue | match |
+
+The generated audit lists every parcel intersecting the ring (305); 298 are not named in the human audit (often further parcels of owners the human grouped as '+ other property', or small residential lots the human did not list).
+
+### Errors visible in the human audit itself
+
+- PIN 753918100005 is listed under both WHITE LISA CHRISTINE and HERITAGE FOX LTD.
+- Oakland: says towers are only allowed in M-1 so a text amendment is needed, but Oakland Sec. 5.A.7 lists 'Radio tower or broadcasting station' as a City Council special use in any district - a possible path the audit does not mention.
+- County block's Building Permit and Ancillary Permit lines say 'through the City of Oakland' (copied from the city block).
+- Entitlement timeframe given twice with different values (4-5 months and 5-6 months) in each block.
+- 'The entire search ring is partially within the City of Oakland' - self-contradictory; no share given.
+- Header says Customer Region: East; the tranche sheet says WEST.
+- County Level 3 = a typical CUP in the template's wording; the county text agrees a CUP is needed (R-2 caps by-right towers at 100 ft, the tower is ~225 ft) - same path, different scale.

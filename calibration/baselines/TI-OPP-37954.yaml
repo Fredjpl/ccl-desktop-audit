@@ -1,0 +1,24 @@
+# Transcribed from the client's human audit "TI-OPP-37954_Desktop Audit_11262024 UPDATED.docx" (dated 11/26/2024).
+# Used ONLY for comparison after generation - never read by the generator.
+opp_id: TI-OPP-37954
+source_file: "TI-OPP-37954_Desktop Audit_11262024 UPDATED.docx"
+date: 2024-11-26
+radius_ft: 979
+radius_note: "979' expanded to 1,076' (expansion not in the tranche sheet)"
+rad_ft: 120
+recommendation: Proceed to SCIP   # 'The search ring should be fully explored'; no checkbox in this template
+existing_site: "180' monopole owned by Alltel Corporation (ASR# 1228914)"
+jurisdictions:
+  - {name: City of Council Bluffs, share: 60, level: 3, path: "CUP in all districts up to 200 ft"}
+  - {name: Pottawattamie County, share: 40, level: 4, path: "conditional use; R-2"}
+ordinance_url: "Title 15 Zoning, Council Bluffs; Pottawattamie County Chapter 8"
+floodplain: "(map only)"
+wetlands: "(map only)"
+towers_2mi: 18
+towers_half_mi: null
+parcels: {}   # parcel map only, no parcel list in this audit
+human_issues:
+  - "County section is copied from another county's template: 'Marshall County Emergency Management Office', 641 area-code phone numbers, and 'Special Use Permit in the A1, Agricultural District' while the ring is R-2."
+  - "Says 'south 60%' in Council Bluffs; the county municipal-boundary layer gives about 79% and the parcel records' Council Bluffs zoning field about 77% (radius 979 or 1,076 ft makes <2 pts difference)."
+  - "Two level lines (3 and 4) are listed without saying which jurisdiction each belongs to; read in order they make Council Bluffs 3 and the county 4."
+  - "No parcel list or dispositions."

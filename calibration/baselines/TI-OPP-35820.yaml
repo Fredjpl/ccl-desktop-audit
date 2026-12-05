@@ -1,0 +1,44 @@
+# Transcribed from the human audit "Tinlam_Desktop Audit -TI-OPP-35820 w Zoning.docx" (dated 5/30/24).
+# Used ONLY for comparison after generation - never read by the generator.
+opp_id: TI-OPP-35820
+source_file: "Tinlam_Desktop Audit -TI-OPP-35820 w Zoning.docx"
+radius_ft: 3281
+rad_ft: 450
+date: 2024-05-30
+recommendation: Proceed to SCIP
+existing_site: "480' guyed tower owned by Omaha Cellular Telephone Company (1004578)"
+jurisdictions: [Pottawattamie County, IA]
+district: A-2
+zoning_path: "Permitted (principal use) up to 500 ft in A-2 via BP/administrative review"
+zoning_level: null   # human DA has no level label
+ordinance_url: https://www.pottcounty-ia.gov/files/county_code/zoning_ordinance_39864.pdf
+setbacks: "fall zone letters + district setbacks; distance >= tower height from adjacent dwellings or structures"
+floodplain: "not a factor"
+wetlands: "Pending"
+elevation: "varies up to 100 ft within the ring"
+towers_2mi: 1
+towers_half_mi: 1
+parcels:
+  A: {owner: BLUE SPRUCE FEEDLOTS INC, pin: "754124300001", note: "+ other properties"}
+  B: {owner: APPLEGATE DONALD-LADONNA TRUST, pin: "754124400001", note: "+ other properties"}
+  C: {owner: SKYVIEW FARMS LTD, pin: "754019300003"}
+  D: {owner: BIGGS RUSSELL L-KAREN L, pin: "754124400004"}
+  E: {owner: DONALD C ECKMAN, pin: "754124400003"}
+  F: {owner: DOYLE LAND LLC, pin: "754123400007"}
+  G: {owner: BARBARA L SCHORSCH, pin: "754123400008", note: "+ other properties"}
+  H: {owner: ERIC & HEATHER MAUER, pin: "754125100001"}
+  I: {owner: CHRISTOPHER MICHAEL & REBECCA LEANN HANSEN, pin: "754125100003"}
+  J: {owner: JERRY B & CAROLYN L DYKE TRUSTS, pin: "754125100002"}
+  K: {owner: M&K FOX RIDGE LLC, pin: "754125200001", note: "existing tower on property; + other properties"}
+  L: {owner: VORTHMANN LEGACY FARMS LLC, pin: "754030100001", note: "+ other properties"}
+  M: {owner: JOHN S & RAMONA L CROOKHAM TRUST, pin: "754125100005", note: "+ other properties"}
+  N: {owner: SUNNY RIDGE FARMS LTD, pin: "754125300001"}
+  O: {owner: NIDA CORP, pin: "754125300002", note: "+ other properties"}
+  P: {owner: DOUGLAS A & JOYCE C CLARK, pin: "7541254000012", note: "13 digits - likely typo for 754125400002"}
+jurisdictions_detail:
+  - {name: Pottawattamie County, share: 100, level: null, path: "A-2 principal use up to 500 ft"}
+human_issues:
+  - "Client confirmed (e-mail 2026-12-02) that this audit contains human errors and must not be used as a golden set."
+  - "PIN for parcel P has 13 digits (7541254000012) - likely 754125400002."
+  - "Wetlands section left 'Pending'."
+  - "Cites the older ordinance copy zoning_ordinance_39864.pdf."

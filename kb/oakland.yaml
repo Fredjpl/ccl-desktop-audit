@@ -1,0 +1,120 @@
+# City of Oakland, IA (Pottawattamie County) - zoning rules relevant to a new wireless tower.
+# Source: City of Oakland Zoning Ordinances (2018), the PDF linked from the client's TI-OPP-43986 Desktop Audit.
+# The ordinance has no wireless-facility chapter. Towers appear in three places:
+#   * M-1 Industrial: "Telephone and other communication services, including satellite stations and towers" (by right)
+#   * C-1 General Commercial: the same use "except satellite stations and towers" (so towers are excluded)
+#   * Section 5 Special Uses: "Radio tower or broadcasting station" may be granted by the City Council, by ordinance,
+#     "in any district", using the rezoning procedure.
+# The client's 2026 DA concluded "only M-1 -> text amendment". Section 5 offers a second path (special use permit)
+# that the human audit did not mention; whether a cellular tower counts as a "radio tower" is an interpretation the
+# Zoning Official must confirm, so it is reported as Unresolved, not assumed.
+jurisdiction: oakland
+name: City of Oakland, IA
+kind: city
+municipal_name: Oakland            # value of `City` in the county municipal-boundary layer
+district_layer: null               # no public zoning GIS layer (county GIS has only Carter Lake + county zoning)
+source:
+  title: City of Oakland Zoning Ordinances (2018)
+  url: https://www.cityofoaklandiowa.com/sites/default/files/uploads/ordinances/135310758.pdf
+  local_file: data/ordinances/oakland_zoning_135310758.pdf
+  note: Linked from the client's TI-OPP-43986 Desktop Audit (2026-05-02).
+contacts:
+  - role: Zoning and building
+    text: City of Oakland Administration, 712-482-6811
+    status: "taken from the client's TI-OPP-43986 DA (2026-05-02); not independently verified"
+general:
+  - id: oak_m1_towers
+    section: "Sec. 4, M-1 Industrial District, Uses Permitted by Right, item 35"
+    page: 46
+    topic: use permission (M-1, by right)
+    anchor: Telephone and other communication services, including satellite stations and towers.
+  - id: oak_c1_no_towers
+    section: "Sec. 4, C-1 General Commercial District, Uses Permitted by Right, item 52"
+    page: 42
+    topic: use permission (C-1 excludes towers)
+    anchor: Telephone and communication services, except satellite stations and towers.
+  - id: oak_su_council
+    section: "Sec. 5, Special Use Regulations"
+    page: 50
+    topic: special use - approval body
+    anchor: >-
+      The Mayor and City Council by a simple majority vote may, by ordinance, grant a special permit for the
+      following special uses in any district, except as herein qualified, for which they are otherwise prohibited
+      by this ordinance
+  - id: oak_su_procedure
+    section: "Sec. 5, Special Use Regulations"
+    page: 50
+    topic: special use - procedure
+    anchor: subject to the procedures, which are applicable to rezoning, as stated herein.
+  - id: oak_su_radio
+    section: "Sec. 5.A, Permitted Special Uses, item 7"
+    page: 50
+    topic: special use - towers
+    anchor: Radio tower or broadcasting station.
+  - id: oak_su_residential
+    section: "Sec. 5.B, Criteria for Considering Special Uses"
+    page: 51
+    topic: special use in residential districts
+    anchor: >-
+      Where a special use of a commercial or industrial nature is proposed to be located in any residential
+      district, the special use permit shall not be approved unless it is determined that the proposed use would be
+      of limited duration or compatible with the proposed uses in the area as depicted on the Oakland Land Use Plan.
+  - id: oak_su_time
+    section: "Sec. 5.C, Time Limits for Special Uses"
+    page: 51
+    topic: permit expiry
+    anchor: Special uses shall commence within one year from the date of approval, unless extended by action of the City Council.
+  - id: oak_height_exempt
+    section: "Sec. 6.A.1, Height"
+    page: 53
+    topic: height
+    anchor: >-
+      The height regulations prescribed herein shall not apply to chimneys, cupolas, tanks, church spires, belfries,
+      domes, monuments, fire and hose towers, observation towers, transmission towers, flagpoles, radio and television
+      towers
+  - id: oak_hearing
+    section: "Sec. 3, rezoning - City Council hearing and action"
+    page: 21
+    topic: procedure
+    anchor: the City Council must hold a public hearing on the rezoning request
+  - id: oak_ag_yards
+    section: "Sec. 4, AG Agriculture District, Height and Area Regulations C"
+    page: 28
+    topic: yard setbacks (AG)
+    anchor: "Front: Fifty (50) feet from street right-of-way."
+  - id: oak_m1_yards
+    section: "Sec. 4, M-1 Industrial District, Height and Area Regulations C"
+    page: 46
+    topic: yard setbacks (M-1)
+    anchor: "Front: Twenty-five (25) feet from street right-of-way."
+# District codes in the ordinance (Sec. 4). Which parcel is in which district is NOT knowable from public GIS.
+districts:
+  AG:  {name: Agriculture, listed: false, special_use: true}
+  R-1: {name: Low Density Residential, listed: false, special_use: true, residential: true}
+  R-2: {name: Medium Density Residential, listed: false, special_use: true, residential: true}
+  R-3: {name: High Density Residential, listed: false, special_use: true, residential: true}
+  R-1M: {name: Mobile/Manufactured Home Residential, listed: false, special_use: true, residential: true}
+  C-1: {name: General Commercial, listed: false, special_use: true, note: "item 52 expressly excludes towers"}
+  CBD: {name: Central Business District, listed: false, special_use: true}
+  M-1: {name: Industrial, listed: true, by_right_max_ft: 100000, note: "item 35; Sec. 6 exempts towers from height limits"}
+# Conservative yard setback used for the fit test when the district is unknown: the largest yard in the
+# districts captured (AG 50 ft front/side/rear). No tower-specific setback or dwelling separation in the ordinance.
+default_setback_ft: 50
+process:
+  by_right:
+    level: 2
+    label: Permitted use in M-1 - building permit through the city
+  special_use:
+    level: 4
+    label: Special use permit - Planning & Zoning Commission recommendation, City Council public hearing and ordinance (rezoning procedure)
+  text_amendment:
+    level: 4
+    label: Zoning text amendment (if the city does not treat a cellular tower as a 'radio tower')
+permitting:
+  overlays: "Floodplain Overlay District exists in the ordinance (Sec. 4); no public map layer - check the FEMA map in this audit."
+  height_eval: "No - Sec. 6.A.1 exempts radio and television / transmission towers from district height limits."
+  setbacks_eval: "District yard setbacks only (e.g. AG 50 ft; M-1 front 25 ft); no tower-specific setback or fall zone."
+  building_permit: "Building permit through the City of Oakland after zoning approval (stamped CDs, survey, tower and foundation drawings)."
+  ancillary: "Driveway permit through the City of Oakland (per client DA TI-OPP-43986)."
+  timeframe: "Special use follows the rezoning procedure: P&Z Commission meeting plus a published City Council public hearing; client DA estimates 4-6 months in total. Iowa Code 8C.4 caps review of a complete new-tower application at 150 days."
+  zoning_map: "No public GIS layer. The client's DA obtained the map by e-mail from the City Clerk; request it from City Administration."

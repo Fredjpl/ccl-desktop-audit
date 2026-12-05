@@ -1,0 +1,35 @@
+# Transcribed from the client's human audit "Tinlam_Desktop Audit -TI-OPP-34659 COMPLETE.docx" (dated 5/30/24).
+# Used ONLY for comparison after generation - never read by the generator.
+opp_id: TI-OPP-34659
+source_file: "Tinlam_Desktop Audit -TI-OPP-34659 COMPLETE.docx"
+date: 2024-05-30
+radius_ft: 3281
+rad_ft: 270
+recommendation: Proceed to SCIP
+existing_site: "450' guyed tower owned by American Tower (1207232)"
+jurisdictions:
+  - {name: Pottawattamie County, share: 100, level: null, path: "A-2 permitted up to 500 ft; A-4 only by CUP (last resort)"}
+ordinance_url: https://www.pottcounty-ia.gov/files/county_code/zoning_ordinance_39864.pdf
+floodplain: "not a factor"
+wetlands: "not a factor"
+elevation: "not consistent; drops up to 120 ft"
+towers_2mi: 1
+towers_half_mi: 1
+parcels:
+  A: {owner: FREDERICK E & BARBARA M SCHMIDT, pin: "774303400003", note: "existing relo tower; + other property"}
+  B: {owner: RICHARD & ALICE GOODELL, pin: "774302300003", note: "+ other properties"}
+  C: {owner: JEFFREY L & KATHLEES R MORGAN TRUST, pin: "774303400002", note: "+ other properties"}
+  D: {owner: ROGER T MCEVOY, pin: "774310200005"}
+  E: {owner: DAVID & KATHY J DAWSON, pin: "774310200002"}
+  F: {owner: JEFFERY L & BEVERLY J ROCKWELL, pin: "774311100001"}
+  G: {owner: JAMES L & BERNADETTE I EBERT, pin: "774311100002"}
+  H: {owner: MJG TRUST, pin: "774311100004"}
+  I: {owner: RBR FARMS LLC, pin: "774310200004"}
+  J: {owner: JOYCE E SCHMIDT, pin: "774310100006"}
+  K: {owner: J-J WITT LLC, pin: "774310100004"}
+  L: {owner: DUANE & SHARON WITT TRUST, pin: "774310100001"}
+  M: {owner: DAVID & AMY WOHLERS, pin: "774303200004"}
+human_issues:
+  - "Cites an older ordinance copy (zoning_ordinance_39864.pdf); the county's GIS links _53666.pdf and the 2026 DA cites _86947.pdf (tower text identical in both)."
+  - "No zoning level label (template predates the level scale)."
+  - "No per-parcel disposition; 13 parcels listed, all implicitly pursuable."

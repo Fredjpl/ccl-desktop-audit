@@ -1,0 +1,15 @@
+# Values that are blank in the tranche sheet, filled from a client-provided document.
+# Only BLANK cells are filled - a value already in the sheet always wins, and a conflict is reported.
+# Every fill is shown in the report header and listed as an input evidence item with its source.
+TI-OPP-43986:
+  radius_ft:
+    value: 3281
+    source: "TI-OPP-43986 Desktop Audit-with zoning_5.02.26 - MOST RECENT DA DOCUMENT.docx (client Drive, Desktop Audit folder)"
+    quote: "Search Radius: 3,281'"
+    also: "10589537_Tinlam_HYDRA SCIP_Central_MI IN - MOST RECENT SCIP DOCUMENT.xlsx, sheet SCIP: Search Ring Radius 3281.00"
+TI-OPP-34620:
+  lat:
+    value: 42.422199
+    source: "Tinlam_Desktop Audit -TI-OPP-34620 - JW zoning.docx (client Drive, Desktop Audit folder)"
+    quote: "Coordinates: 42.422199, -92.124077"
+    note: "Confirmed by client e-mail (2026-12-02): 'the report has the full data'. Site is in Jesup, IA - outside Pottawattamie County."

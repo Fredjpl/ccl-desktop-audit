@@ -1,0 +1,441 @@
+{
+  "opp_id": "TI-OPP-35820",
+  "tower_h_ft": 460.0,
+  "radius_ft": 3281.0,
+  "rad_ft": 450.0,
+  "airport_flags": [
+    {
+      "airport": "-",
+      "text": "Tower height 460 ft > 200 ft AGL: FAA Form 7460-1 notice required (14 CFR 77.9(a)) regardless of airports."
+    },
+    {
+      "airport": "Volkens Fld (97IA)",
+      "text": "Private-use airfield 10,669 ft away (no Part 77 notice trigger for private fields, but check for local airport zoning)."
+    }
+  ],
+  "proceed": true,
+  "reason": "",
+  "level": 2,
+  "jurisdictions": [
+    {
+      "key": "pottawattamie_county",
+      "label": "Pottawattamie County (unincorporated)",
+      "share": 100.0,
+      "n_parcels": 39,
+      "n_pursue": 16,
+      "level": 2,
+      "district_source": "county zoning GIS",
+      "districts": {
+        "A-2": 100.0000000000001
+      }
+    }
+  ],
+  "dispositions": {
+    "Pursue": 16,
+    "Do not pursue": 11,
+    "Unresolved": 12
+  },
+  "parcels": [
+    {
+      "letter": "D",
+      "pin": "754019300003",
+      "owner": "SKYVIEW FARMS LTD",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 8.13
+    },
+    {
+      "letter": "E",
+      "pin": "754030100001",
+      "owner": "VORTHMANN LEGACY FARMS LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 17.2
+    },
+    {
+      "letter": "E",
+      "pin": "754030100003",
+      "owner": "VORTHMANN LEGACY FARMS LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 10.17
+    },
+    {
+      "letter": "F",
+      "pin": "754030300001",
+      "owner": "FOX 5 FARMS LTD",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.0
+    },
+    {
+      "letter": "R",
+      "pin": "754123400007",
+      "owner": "DOYLE LAND LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 2.47
+    },
+    {
+      "letter": "N",
+      "pin": "754123400008",
+      "owner": "SCHORSCH, BARBARA L",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 7.29
+    },
+    {
+      "letter": "S",
+      "pin": "754124300001",
+      "owner": "BLUE SPRUCE FEEDLOTS INC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 15.57
+    },
+    {
+      "letter": "S",
+      "pin": "754124300002",
+      "owner": "BLUE SPRUCE FEEDLOTS INC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 33.93
+    },
+    {
+      "letter": "S",
+      "pin": "754124300003",
+      "owner": "BLUE SPRUCE FEEDLOTS INC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 39.52
+    },
+    {
+      "letter": "S",
+      "pin": "754124300004",
+      "owner": "BLUE SPRUCE FEEDLOTS INC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 38.91
+    },
+    {
+      "letter": "C",
+      "pin": "754124400001",
+      "owner": "APPLEGATE, DONALD-LADONNA TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 33.89
+    },
+    {
+      "letter": "C",
+      "pin": "754124400002",
+      "owner": "APPLEGATE, DONALD-LADONNA TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 15.46
+    },
+    {
+      "letter": "A",
+      "pin": "754124400003",
+      "owner": "MERRICK, CHRIS",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 4.19
+    },
+    {
+      "letter": "B",
+      "pin": "754124400004",
+      "owner": "BIGGS, RUSSELL L-KAREN L",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 3.31
+    },
+    {
+      "letter": "C",
+      "pin": "754124400005",
+      "owner": "APPLEGATE, DONALD-LADONNA TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 31.17
+    },
+    {
+      "letter": "C",
+      "pin": "754124400006",
+      "owner": "APPLEGATE, DONALD-LADONNA TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 38.04
+    },
+    {
+      "letter": "O",
+      "pin": "754125100001",
+      "owner": "WILLIAMS, AUSTIN BRADLEY-TEEGAN RENEE",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 9.35
+    },
+    {
+      "letter": "P",
+      "pin": "754125100002",
+      "owner": "DYKE, NICHOLAS B",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 3.27
+    },
+    {
+      "letter": "M",
+      "pin": "754125100003",
+      "owner": "WHITE, COLTON F",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 11.23
+    },
+    {
+      "letter": "H",
+      "pin": "754125100004",
+      "owner": "M & K FOX RIDGE LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 13.91
+    },
+    {
+      "letter": "K",
+      "pin": "754125100005",
+      "owner": "SOMERS, WILLIAM C-COLLEEN S TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 15.56
+    },
+    {
+      "letter": "H",
+      "pin": "754125100006",
+      "owner": "M & K FOX RIDGE LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 24.69
+    },
+    {
+      "letter": "H",
+      "pin": "754125100007",
+      "owner": "M & K FOX RIDGE LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 2.31
+    },
+    {
+      "letter": "H",
+      "pin": "754125100008",
+      "owner": "M & K FOX RIDGE LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 39.0
+    },
+    {
+      "letter": "H",
+      "pin": "754125200001",
+      "owner": "M & K FOX RIDGE LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 74.72
+    },
+    {
+      "letter": "H",
+      "pin": "754125200002",
+      "owner": "M & K FOX RIDGE LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 37.51
+    },
+    {
+      "letter": "H",
+      "pin": "754125200003",
+      "owner": "M & K FOX RIDGE LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 39.61
+    },
+    {
+      "letter": "H",
+      "pin": "754125200004",
+      "owner": "M & K FOX RIDGE LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 38.63
+    },
+    {
+      "letter": "Q",
+      "pin": "754125200901",
+      "owner": "VERIZON COMMUNICATIONS",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.01
+    },
+    {
+      "letter": "J",
+      "pin": "754125300001",
+      "owner": "SUNNY RIDGE FARMS LTD",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 20.66
+    },
+    {
+      "letter": "I",
+      "pin": "754125300002",
+      "owner": "NIDA CORP",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 38.42
+    },
+    {
+      "letter": "I",
+      "pin": "754125300004",
+      "owner": "NIDA CORP",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.59
+    },
+    {
+      "letter": "I",
+      "pin": "754125400001",
+      "owner": "NIDA CORP",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 37.92
+    },
+    {
+      "letter": "G",
+      "pin": "754125400002",
+      "owner": "CLARK, DOUGLAS A-JOYCE C",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 19.94
+    },
+    {
+      "letter": "I",
+      "pin": "754125400003",
+      "owner": "NIDA CORP",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.55
+    },
+    {
+      "letter": "N",
+      "pin": "754126200008",
+      "owner": "SCHORSCH, BARBARA L",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 17.89
+    },
+    {
+      "letter": "L",
+      "pin": "754126200009",
+      "owner": "RUPIPER, CONSTANCE",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 1.46
+    },
+    {
+      "letter": "K",
+      "pin": "754126200011",
+      "owner": "SOMERS, WILLIAM C-COLLEEN S TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Unresolved",
+      "in_ring_acres": 11.94
+    },
+    {
+      "letter": "J",
+      "pin": "754126400002",
+      "owner": "SUNNY RIDGE FARMS LTD",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.06
+    }
+  ],
+  "towers_2mi": 1,
+  "towers_half_mi": 1,
+  "relo": {
+    "reg": "1004578",
+    "owner": "Omaha Cellular Telephone Company",
+    "type": "TOWER",
+    "overall_agl_ft": 495,
+    "dist_ft": 3
+  },
+  "filled_inputs": {},
+  "warnings": []
+}

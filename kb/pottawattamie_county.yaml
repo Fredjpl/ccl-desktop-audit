@@ -1,0 +1,188 @@
+# Pottawattamie County, IA (unincorporated) - zoning rules for new wireless towers.
+# Every rule carries an `anchor`: a verbatim passage that the loader re-finds in the source text
+# (whitespace/punctuation-insensitive). A rule whose anchor is not found is marked UNVERIFIED in the report.
+jurisdiction: pottawattamie_county
+name: Pottawattamie County, IA (unincorporated)
+kind: county
+source:
+  title: Pottawattamie County Code, Title 8 Zoning Ordinance
+  url: https://www.pottcounty-ia.gov/files/county_code/_53666.pdf
+  local_file: data/ordinances/pottawattamie_zoning_53666.pdf
+  also_verified:
+    - url: https://www.pottcounty-ia.gov/files/county_code/_86947.pdf
+      local_file: data/ordinances/pottawattamie_zoning_86947.pdf
+  note: >-
+    This is the ordinance PDF linked from the county's own zoning GIS layer (field zoningdescriptionlink).
+    The 2024 human audits cited an older copy (zoning_ordinance_39864.pdf); the 2026 audit (TI-OPP-43986) cites
+    _86947.pdf. Every anchor below was also re-found in _86947.pdf (pages shifted by +1) - see `also_verified`.
+contacts:
+  - role: Zoning
+    text: Pottawattamie County Planning and Development Department, 712-328-5792
+    status: "from the client's TI-OPP-43986 DA (2026-05-02); not independently verified"
+  - role: Building
+    text: Pottawattamie County Building Inspection Department, 712-328-5847
+    status: "from the client's TI-OPP-43986 DA (2026-05-02); not independently verified"
+general:
+  - id: county_220_intro
+    section: "8.004.220"
+    page: 54
+    topic: approval documents
+    anchor: >-
+      The applicant for construction of a tower or placement of a commercial telecommunications antenna on an
+      existing structure other than a tower previously permitted shall when submitting an application for a
+      conditional use permit and/or a building permit file an application which includes the following documents.
+  - id: county_220_06
+    section: "8.004.220.06"
+    page: 54
+    topic: collocation
+    anchor: >-
+      Written evidence by the applicant in regards to the reasoning for choosing the proposed location and the
+      reason the applicant did not choose collocation.
+  - id: county_220_10
+    section: "8.004.220.10"
+    page: 55
+    topic: airport
+    anchor: >-
+      Documentation that the proposed tower site and height have been approved by the appropriate Airport authority.
+  - id: county_220_11
+    section: "8.004.220.11"
+    page: 55
+    topic: camouflage
+    anchor: All towers and telecommunication facilities shall be of camouflage design standards.
+  - id: county_220_12
+    section: "8.004.220.12"
+    page: 55
+    topic: setback
+    anchor: >-
+      Towers in excess of fifty (50) feet in height shall be set back a distance equal to the manufacturer's
+      designed fall distance.
+  - id: county_220_13
+    section: "8.004.220.13"
+    page: 55
+    topic: separation
+    anchor: >-
+      All towers shall be located a minimum distance of equal to or greater than the height of the tower from
+      adjacent dwellings or structures other than those associated with the tower facility.
+  - id: county_220_14
+    section: "8.004.220.14"
+    page: 55
+    topic: fencing
+    anchor: >-
+      To limit climbing access to the tower, a fence six (6) feet in height with a locking portal or an
+      anti-climbing device is required around the tower base.
+  - id: county_220_15
+    section: "8.004.220.15"
+    page: 55
+    topic: emergency communications
+    anchor: >-
+      No tower shall be constructed in a manner which will interfere with emergency communication transmissions
+      of the County.
+# Per-district rules. by_right_max_ft: towers up to this height are a listed PRINCIPAL use (building permit +
+# 8.004.220 package). conditional: towers above that height (or all towers) are a CONDITIONAL use (Board of
+# Adjustment). listed: false means the district's use lists do not mention towers at all.
+districts:
+  A-1:
+    name: Agricultural Conservation (A-1)
+    listed: false
+    note: >-
+      No principal or conditional use in 8.005.020-.030 mentions towers (full-text scan of the PDF). A tower would
+      need a rezoning or a use interpretation from the county.
+    setbacks: {front: 50, side: 25, rear: 50, section: "8.005.070", page: 69}
+  A-2:
+    name: Agricultural (A-2)
+    listed: true
+    by_right_max_ft: 500
+    by_right: {section: "8.010.020.06", page: 70, anchor: "Tower with a height not exceeding five hundred (500) feet, subject to the requirements of Section 8.004.220."}
+    conditional: {section: "8.010.030.20", page: 72, anchor: "Towers with a height exceeding five hundred (500) feet, subject to the requirements of Section 8.004.220."}
+    setbacks: {front: 50, side: 25, rear: 50, road: 75, section: "8.010.070", page: 73,
+               anchor: "The minimum setback for any yard which abuts a highway or county road shall be seventy-five (75) feet."}
+  A-3:
+    name: Agricultural (A-3)
+    listed: true
+    by_right_max_ft: 500
+    by_right: {section: "8.012.020.03", page: 74, anchor: "Towers with a height not exceeding five hundred (500) feet, subject to the requirements of Section 8.004.220."}
+    conditional: {section: "8.012.030.07", page: 75, anchor: "Towers with a height exceeding five hundred (500) feet, subject to the requirements of Section 8.004.220."}
+    setbacks: {front: 50, side: 25, rear: 50, section: "8.012.070", page: 76}
+  A-4:
+    name: Agricultural (A-4)
+    listed: true
+    by_right_max_ft: 0
+    conditional: {section: "8.014.030.15", page: 79, anchor: "Towers, subject to the requirements of Section 8.004.220."}
+    setbacks: {front: 50, side: 25, rear: 50, section: "8.014.070", page: 80}
+  R-1:
+    name: Residential (R-1)
+    listed: true
+    by_right_max_ft: 100
+    by_right: {section: "8.015.020.09", page: 81, anchor: "Towers with a height not exceeding one hundred (100) feet, subject to the requirements of Section 8.004.220."}
+    conditional: {section: "8.015.030.10", page: 82, anchor: "Towers with a height exceeding one hundred (100) feet, subject to the requirements of Section 8.004.220."}
+    setbacks: {front: 50, side: 25, rear: 50, section: "8.015.070", page: 83}
+  R-2:
+    name: Residential (R-2)
+    listed: true
+    by_right_max_ft: 100
+    by_right: {section: "8.020.020.09", page: 84, anchor: "Towers with height not exceeding one hundred (100) feet, subject to the requirements of Section 8.004.220."}
+    conditional: {section: "8.020.030.10", page: 85, anchor: "Towers with a height exceeding one hundred (100) feet, subject to the requirements of Section 8.004.220."}
+    setbacks: {front: 50, side: 25, rear: 50, section: "8.020.070", page: 86}
+  R-3:
+    name: Residential (R-3)
+    listed: true
+    by_right_max_ft: 100
+    by_right: {section: "8.025.020.08", page: 88, anchor: "Towers with a height not exceeding one hundred (100) feet, subject to the requirements of Section 8.004.220."}
+    conditional: {section: "8.025.030.04", page: 89, anchor: "Towers with a height exceeding one hundred (100) feet, subject to the requirements of Section 8.004.220."}
+    setbacks: {front: 25, side: 10, rear: 25, section: "8.025.070", page: 89}
+  R-5:
+    name: Residential (R-5)
+    listed: false
+    note: No tower use found in the R-5 district text (full-text scan of the PDF). Confirm with county staff.
+  C-1:
+    name: Commercial (C-1)
+    listed: true
+    by_right_max_ft: 150
+    by_right: {section: "8.045.020.09", page: 106, anchor: "Towers with a height not exceeding one hundred fifty (150) feet, subject to the requirements of Section 8.004.220."}
+    conditional: {section: "8.045.030.03", page: 107, anchor: "Transmitting stations and towers with a height exceeding one hundred fifty (150) feet, subject to the requirements of Section 8.004.220."}
+    setbacks: {front: 25, side: 25, rear: 25, section: "8.045.070", page: 108}
+  C-2:
+    name: Commercial (C-2)
+    listed: true
+    by_right_max_ft: 150
+    by_right: {section: "8.050.020.I", page: 114, anchor: "Towers with a height not exceeding one hundred fifty (150) feet, subject to the requirements of Section 8.004.220."}
+    conditional: {section: "8.050.030.07", page: 115, anchor: "Transmitting stations and towers with a height exceeding one hundred fifty (150) feet, subject to the requirements of Section 8.004.220."}
+    setbacks: {front: 25, side: 25, rear: 25, section: "8.050.070", page: 116}
+  C-3:
+    name: Commercial (C-3)
+    listed: true
+    by_right_max_ft: 150
+    by_right: {section: "8.051.020.07", page: 117, anchor: "Towers with a height not exceeding one hundred fifty (150) feet, subject to the requirements of Section 8.004.220."}
+    conditional: {section: "8.051.030.06", page: 118, anchor: "Towers with a height exceeding one hundred fifty (150) feet, subject to the requirements of Section 8.004.220."}
+    setbacks: {front: 50, side: 25, rear: 50, section: "8.051.070", page: 119}
+  I-1:
+    name: Industrial (I-1)
+    listed: true
+    by_right_max_ft: 200
+    by_right: {section: "8.055.020.E", page: 125, anchor: "Towers with a height not exceeding two hundred (200) feet, subject to the requirements of Section 8.004.220."}
+    conditional: {section: "8.055.030.07", page: 126, anchor: "Transmitting stations and towers exceeding two hundred (200) feet, subject to the requirements of Section 8.004.220."}
+    setbacks: {front: 25, side: 50, rear: 50, section: "8.055.070", page: 127}
+  I-2:
+    name: Industrial (I-2)
+    listed: true
+    by_right_max_ft: 200
+    by_right: {section: "8.060.020.A", page: 133, anchor: "Towers with a height not exceeding two hundred (200) feet, subject to the requirements of Section 8.004.220."}
+    conditional: {section: "8.060.030.B", page: 135, anchor: "Transmitting stations and towers, exceeding two hundred (200) feet, subject to the requirements of Section 8.004.220."}
+    setbacks: {front: 25, side: 50, rear: 50, section: "8.060.070", page: 136}
+process:
+  by_right:
+    level: 2
+    label: Admin review (building permit + 8.004.220 package)
+    timeframe: Building permit review; county states no fixed period in the ordinance - confirm with staff.
+  conditional:
+    level: 4
+    label: Conditional use permit - Board of Adjustment hearing
+    timeframe: Iowa Code 8C.4 caps review of a complete new-tower application at 150 days.
+permitting:
+  overlays: "None identified in the tower provisions; the county zoning layer carries base districts only."
+  height_eval: "No fixed maximum - towers are by right up to the district threshold (e.g. A-2 500 ft, R 100 ft) and conditional above it."
+  setbacks_eval: "Yes - setback equal to the manufacturer's designed fall distance for towers over 50 ft (8.004.220.12) and separation of at least the tower height from dwellings or structures (8.004.220.13)."
+  building_permit: "Building permit through Planning and Development with the 8.004.220 package (site plan, structural report, FCC licence, airport approval, sheriff interference letter)."
+  ancillary: "Driveway/entrance permit through the County Engineer and an E-911 address (per client DAs)."
+  timeframe: "By right: building permit review, typically 2-4 weeks. Conditional use: Board of Adjustment hearing, client DAs estimate 3-4 months. Iowa Code 8C.4 caps review of a complete new-tower application at 150 days."
+  zoning_map: "Pottawattamie County zoning GIS layer (queried by this tool; see evidence)."

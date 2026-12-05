@@ -1,0 +1,417 @@
+{
+  "opp_id": "TI-OPP-34659",
+  "tower_h_ft": 280.0,
+  "radius_ft": 3281.0,
+  "rad_ft": 270.0,
+  "airport_flags": [
+    {
+      "airport": "-",
+      "text": "Tower height 280 ft > 200 ft AGL: FAA Form 7460-1 notice required (14 CFR 77.9(a)) regardless of airports."
+    }
+  ],
+  "proceed": true,
+  "reason": "",
+  "level": 2,
+  "jurisdictions": [
+    {
+      "key": "pottawattamie_county",
+      "label": "Pottawattamie County (unincorporated)",
+      "share": 100.0,
+      "n_parcels": 37,
+      "n_pursue": 30,
+      "level": 2,
+      "district_source": "county zoning GIS",
+      "districts": {
+        "A-4": 52.49740806474795,
+        "A-2": 47.50259193525209
+      }
+    }
+  ],
+  "dispositions": {
+    "Pursue": 30,
+    "Do not pursue": 7
+  },
+  "parcels": [
+    {
+      "letter": "A",
+      "pin": "774302100005",
+      "owner": "WOHLERS, DAVID G-AMY L",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 5.97
+    },
+    {
+      "letter": "D",
+      "pin": "774302300001",
+      "owner": "J J WITT LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 27.35
+    },
+    {
+      "letter": "D",
+      "pin": "774302300002",
+      "owner": "J J WITT LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 1.87
+    },
+    {
+      "letter": "E",
+      "pin": "774302300005",
+      "owner": "GOODELL, RICHARD-ALICE TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 2.03
+    },
+    {
+      "letter": "E",
+      "pin": "774302300008",
+      "owner": "GOODELL, RICHARD-ALICE TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 2.18
+    },
+    {
+      "letter": "D",
+      "pin": "774302300009",
+      "owner": "J J WITT LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 42.52
+    },
+    {
+      "letter": "R",
+      "pin": "774303100005",
+      "owner": "WITT, DUANE-SHARON TRUST",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 12.82
+    },
+    {
+      "letter": "A",
+      "pin": "774303200004",
+      "owner": "WOHLERS, DAVID G-AMY L",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 27.57
+    },
+    {
+      "letter": "A",
+      "pin": "774303200006",
+      "owner": "WOHLERS, DAVID G-AMY L",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 26.42
+    },
+    {
+      "letter": "B",
+      "pin": "774303200007",
+      "owner": "BROWN TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 4.02
+    },
+    {
+      "letter": "C",
+      "pin": "774303300002",
+      "owner": "MORGAN, JEFFREY L-KATHLEEN R TRUST",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 16.37
+    },
+    {
+      "letter": "C",
+      "pin": "774303300003",
+      "owner": "MORGAN, JEFFREY L-KATHLEEN R TRUST",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 33.05
+    },
+    {
+      "letter": "C",
+      "pin": "774303300004",
+      "owner": "MORGAN, JEFFREY L-KATHLEEN R TRUST",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 27.55
+    },
+    {
+      "letter": "Q",
+      "pin": "774303300005",
+      "owner": "SCHMIDT, BARBARA M",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 38.78
+    },
+    {
+      "letter": "C",
+      "pin": "774303400001",
+      "owner": "MORGAN, JEFFREY L-KATHLEEN R TRUST",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 32.25
+    },
+    {
+      "letter": "C",
+      "pin": "774303400002",
+      "owner": "MORGAN, JEFFREY L-KATHLEEN R TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 30.62
+    },
+    {
+      "letter": "Q",
+      "pin": "774303400003",
+      "owner": "SCHMIDT, BARBARA M",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 38.91
+    },
+    {
+      "letter": "Q",
+      "pin": "774303400004",
+      "owner": "SCHMIDT, BARBARA M",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 36.49
+    },
+    {
+      "letter": "G",
+      "pin": "774303400901",
+      "owner": "AMERICAN TOWER",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.01
+    },
+    {
+      "letter": "R",
+      "pin": "774310100001",
+      "owner": "WITT, DUANE-SHARON TRUST",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 20.86
+    },
+    {
+      "letter": "O",
+      "pin": "774310100002",
+      "owner": "SCHMIDT, JOYCE E",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 37.61
+    },
+    {
+      "letter": "P",
+      "pin": "774310100004",
+      "owner": "J-J WITT LLC",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 2.42
+    },
+    {
+      "letter": "M",
+      "pin": "774310100005",
+      "owner": "MCEVOY, ROGER T",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 0.97
+    },
+    {
+      "letter": "O",
+      "pin": "774310100006",
+      "owner": "SCHMIDT, JOYCE E",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 27.5
+    },
+    {
+      "letter": "J",
+      "pin": "774310200002",
+      "owner": "DAWSON, DAVID-KATHY J",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 38.51
+    },
+    {
+      "letter": "K",
+      "pin": "774310200004",
+      "owner": "R B R FARMS LLC",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 37.19
+    },
+    {
+      "letter": "M",
+      "pin": "774310200005",
+      "owner": "MCEVOY, ROGER T",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 36.57
+    },
+    {
+      "letter": "N",
+      "pin": "774310200006",
+      "owner": "DAWSON, DANIEL J-CHRYSTAL M",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 2.37
+    },
+    {
+      "letter": "K",
+      "pin": "774310200007",
+      "owner": "R B R FARMS LLC",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 38.25
+    },
+    {
+      "letter": "L",
+      "pin": "774310400001",
+      "owner": "M J G TRUST",
+      "district": "A-4",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "conditional",
+      "disposition": "Pursue",
+      "in_ring_acres": 2.07
+    },
+    {
+      "letter": "L",
+      "pin": "774310400002",
+      "owner": "M J G TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 0.55
+    },
+    {
+      "letter": "H",
+      "pin": "774311100001",
+      "owner": "ROCKWELL, JEFFERY L-BEVERLY J",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 11.4
+    },
+    {
+      "letter": "F",
+      "pin": "774311100002",
+      "owner": "EBERT, JAMES L-BERNADETTE I",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 25.35
+    },
+    {
+      "letter": "I",
+      "pin": "774311100003",
+      "owner": "WILLIAMS, V DENNIS-CHERYL A",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.39
+    },
+    {
+      "letter": "L",
+      "pin": "774311100004",
+      "owner": "M J G TRUST",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 12.73
+    },
+    {
+      "letter": "F",
+      "pin": "774311100005",
+      "owner": "EBERT, JAMES L-BERNADETTE I",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Do not pursue",
+      "in_ring_acres": 0.29
+    },
+    {
+      "letter": "F",
+      "pin": "774311100006",
+      "owner": "EBERT, JAMES L-BERNADETTE I",
+      "district": "A-2",
+      "jurisdiction": "pottawattamie_county",
+      "permission": "by_right",
+      "disposition": "Pursue",
+      "in_ring_acres": 2.41
+    }
+  ],
+  "towers_2mi": 2,
+  "towers_half_mi": 2,
+  "relo": {
+    "reg": "1207232",
+    "owner": "SpectraSite Communications, LLC. through American Towers, LLC.",
+    "type": "TOWER",
+    "overall_agl_ft": 470,
+    "dist_ft": 13
+  },
+  "filled_inputs": {},
+  "warnings": []
+}

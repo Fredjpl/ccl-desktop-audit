@@ -1,0 +1,31 @@
+# Iowa Code Chapter 8C (Iowa Cell Siting Act) - applies to every Iowa authority reviewing a new tower.
+jurisdiction: iowa_8c
+name: State of Iowa - Iowa Code Chapter 8C (Cell Siting Act)
+kind: state
+source:
+  title: Iowa Code Chapter 8C
+  url: https://www.legis.iowa.gov/docs/code/8C.pdf
+  local_file: data/ordinances/iowa_code_8C.pdf
+general:
+  - id: ia_8c3_no_alt_sites
+    section: "8C.3(2)(a)"
+    topic: limits on review
+    anchor: >-
+      Evaluate an application based on the availability of other potential locations for the placement or
+      construction of a tower or transmission equipment.
+  - id: ia_8c3_no_colo_options
+    section: "8C.3(2)(b)"
+    topic: limits on review
+    anchor: >-
+      Require the applicant to establish other options for collocation instead of the construction of a new tower
+  - id: ia_8c3_explanation
+    section: "8C.3(2)(c)"
+    topic: collocation statement
+    anchor: >-
+      an authority shall require an applicant applying for the construction of a new tower to provide an
+      explanation regarding the reason for choosing the proposed location and the reason the applicant did not
+      choose collocation.
+  - id: ia_8c4_150
+    section: "8C.4"
+    topic: shot clock
+    anchor: The authority's timeframe of one hundred fifty days for review of the application begins running again
