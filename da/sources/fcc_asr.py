@@ -77,15 +77,28 @@ def _build_state_index(zpath: Path, state: str) -> list[dict]:
     return recs
 
 
-def towers_near(lat: float, lon: float, radius_ft: float, state: str = "IA"):
+GONE = ("D", "T", "I", "R", "W")       # dismantled, terminated, dismissed, cancelled, withdrawn
+BUILT, GRANTED = ("C",), ("G", "A")    # the DA counts "constructed/granted" towers; pending (P) is listed apart
+
+
+def towers_near(lat: float, lon: float, radius_ft: float, state: str = "IA", include_gone: bool = False):
+    """Registrations within radius_ft of the point, nearest first. Gone registrations are skipped unless
+    include_gone (used to explain count differences with human audits)."""
     zpath, retrieved = download(URL, CACHE_DIR / "r_tower.zip")
     recs = _build_state_index(zpath, state)
     hits = []
     for r in recs:
-        if r["status_code"] in ("D", "T", "I", "R", "W"):   # gone or never built
+        if r["status_code"] in GONE and not include_gone:
             continue
         d = haversine_ft(lat, lon, r["lat"], r["lon"])
         if d <= radius_ft:
             hits.append({**r, "dist_ft": round(d)})
     hits.sort(key=lambda r: r["dist_ft"])
     return hits, retrieved
+
+
+def split_counts(towers: list[dict]) -> dict:
+    return {"constructed": sum(t["status_code"] in BUILT for t in towers),
+            "granted": sum(t["status_code"] in GRANTED for t in towers),
+            "pending": sum(t["status_code"] == "P" for t in towers),
+            "other": sum(t["status_code"] not in BUILT + GRANTED + ("P",) for t in towers)}

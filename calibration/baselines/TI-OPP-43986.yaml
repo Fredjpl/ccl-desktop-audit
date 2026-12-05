@@ -23,6 +23,13 @@ parcels:
   E: {owner: WHITE LISA CHRISTINE, pin: "753918100001", note: "and 753918100005, 753918100006, 753918200003"}
   F: {owner: HERITAGE FOX LTD, pin: "753918100005"}
   G: {owner: DAVIS LAND CORP, pin: "753918300002"}
+scip:   # the client's later SCIP for this ring (10589537_..._MOST RECENT SCIP DOCUMENT.xlsx, entered 2026-06-09)
+  existing_ground_ft: 1268
+  requested_rad_ft: 215
+  target_amsl: 1483
+  candidates:
+    - {owner: Lisa White, county_owner: WHITE LISA CHRISTINE, lat: 41.29676, lon: -95.37127, in_ring: false, ground_ft: 1244, rad_ft: 240, tower_h: 245, level: 3, process: Conditional Use Permit}
+    - {owner: Loess Trails Farm Inc., county_owner: LOESS TRAILS FARMS INC, lat: 41.30674, lon: -95.38013, in_ring: true, ground_ft: 1250, rad_ft: 235, tower_h: 240, level: 3, process: Conditional Use Permit}
 scip_followup: "SCIP (2026-06-11) recommends Candidate A (Lisa White, Hemlock Ave, 'In Search Ring: no') and Candidate B (Loess Trails Farm Inc., in ring); both county, CUP."
 human_issues:
   - "PIN 753918100005 is listed under both WHITE LISA CHRISTINE and HERITAGE FOX LTD."
@@ -31,4 +38,4 @@ human_issues:
   - "Entitlement timeframe given twice with different values (4-5 months and 5-6 months) in each block."
   - "'The entire search ring is partially within the City of Oakland' - self-contradictory; no share given."
   - "Header says Customer Region: East; the tranche sheet says WEST."
-  - "County Level 3 = a typical CUP in the template's wording; the county text agrees a CUP is needed (R-2 caps by-right towers at 100 ft, the tower is ~225 ft) - same path, different scale."
+  - "County Level 3 = a typical CUP in the template's wording; the county text agrees a CUP is needed (R-2 caps by-right towers at 100 ft, the tower is 220-250 ft) - same path, different scale."

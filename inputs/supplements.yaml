@@ -7,6 +7,11 @@ TI-OPP-43986:
     source: "TI-OPP-43986 Desktop Audit-with zoning_5.02.26 - MOST RECENT DA DOCUMENT.docx (client Drive, Desktop Audit folder)"
     quote: "Search Radius: 3,281'"
     also: "10589537_Tinlam_HYDRA SCIP_Central_MI IN - MOST RECENT SCIP DOCUMENT.xlsx, sheet SCIP: Search Ring Radius 3281.00"
+  ground_ft:
+    value: 1268
+    source: "10589537_Tinlam_HYDRA SCIP_Central_MI IN - MOST RECENT SCIP DOCUMENT.xlsx (client Drive, SCIP folder)"
+    quote: "Existing Ground Elevation: (AMSL) 1268"
+    note: "Same SCIP: Requested Rad Center 215, Target AMSL 1483 (= 1268 + 215)."
 TI-OPP-34620:
   lat:
     value: 42.422199

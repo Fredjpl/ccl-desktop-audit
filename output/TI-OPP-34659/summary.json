@@ -1,12 +1,12 @@
 {
   "opp_id": "TI-OPP-34659",
-  "tower_h_ft": 280.0,
+  "tower_h_ft": 275,
   "radius_ft": 3281.0,
   "rad_ft": 270.0,
   "airport_flags": [
     {
       "airport": "-",
-      "text": "Tower height 280 ft > 200 ft AGL: FAA Form 7460-1 notice required (14 CFR 77.9(a)) regardless of airports."
+      "text": "Tower height 275 ft > 200 ft AGL: FAA Form 7460-1 notice required (14 CFR 77.9(a)) regardless of airports."
     }
   ],
   "proceed": true,
@@ -18,7 +18,7 @@
       "label": "Pottawattamie County (unincorporated)",
       "share": 100.0,
       "n_parcels": 37,
-      "n_pursue": 30,
+      "n_pursue": 27,
       "level": 2,
       "district_source": "county zoning GIS",
       "districts": {
@@ -28,8 +28,9 @@
     }
   ],
   "dispositions": {
-    "Pursue": 30,
-    "Do not pursue": 7
+    "Pursue": 27,
+    "Do not pursue": 7,
+    "Unresolved": 3
   },
   "parcels": [
     {
@@ -40,7 +41,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 5.97
+      "in_ring_acres": 5.97,
+      "tower_h": 290,
+      "ground_ft": 1293
     },
     {
       "letter": "D",
@@ -50,7 +53,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 27.35
+      "in_ring_acres": 27.35,
+      "tower_h": 310,
+      "ground_ft": 1280
     },
     {
       "letter": "D",
@@ -60,7 +65,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 1.87
+      "in_ring_acres": 1.87,
+      "tower_h": 335,
+      "ground_ft": 1252
     },
     {
       "letter": "E",
@@ -70,7 +77,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Do not pursue",
-      "in_ring_acres": 2.03
+      "in_ring_acres": 2.03,
+      "tower_h": 275,
+      "ground_ft": null
     },
     {
       "letter": "E",
@@ -80,7 +89,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Do not pursue",
-      "in_ring_acres": 2.18
+      "in_ring_acres": 2.18,
+      "tower_h": 275,
+      "ground_ft": null
     },
     {
       "letter": "D",
@@ -90,7 +101,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 42.52
+      "in_ring_acres": 42.52,
+      "tower_h": 380,
+      "ground_ft": 1209
     },
     {
       "letter": "R",
@@ -100,7 +113,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 12.82
+      "in_ring_acres": 12.82,
+      "tower_h": 370,
+      "ground_ft": 1217
     },
     {
       "letter": "A",
@@ -110,7 +125,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 27.57
+      "in_ring_acres": 27.57,
+      "tower_h": 325,
+      "ground_ft": 1258
     },
     {
       "letter": "A",
@@ -120,7 +137,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 26.42
+      "in_ring_acres": 26.42,
+      "tower_h": 360,
+      "ground_ft": 1227
     },
     {
       "letter": "B",
@@ -130,7 +149,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Do not pursue",
-      "in_ring_acres": 4.02
+      "in_ring_acres": 4.02,
+      "tower_h": 275,
+      "ground_ft": null
     },
     {
       "letter": "C",
@@ -140,7 +161,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 16.37
+      "in_ring_acres": 16.37,
+      "tower_h": 325,
+      "ground_ft": 1258
     },
     {
       "letter": "C",
@@ -150,7 +173,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 33.05
+      "in_ring_acres": 33.05,
+      "tower_h": 340,
+      "ground_ft": 1252
     },
     {
       "letter": "C",
@@ -160,7 +185,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 27.55
+      "in_ring_acres": 27.55,
+      "tower_h": 340,
+      "ground_ft": 1243
     },
     {
       "letter": "Q",
@@ -170,7 +197,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 38.78
+      "in_ring_acres": 38.78,
+      "tower_h": 320,
+      "ground_ft": 1273
     },
     {
       "letter": "C",
@@ -180,7 +209,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 32.25
+      "in_ring_acres": 32.25,
+      "tower_h": 285,
+      "ground_ft": 1302
     },
     {
       "letter": "C",
@@ -190,7 +221,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 30.62
+      "in_ring_acres": 30.62,
+      "tower_h": 320,
+      "ground_ft": 1268
     },
     {
       "letter": "Q",
@@ -200,7 +233,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 38.91
+      "in_ring_acres": 38.91,
+      "tower_h": 275,
+      "ground_ft": 1312
     },
     {
       "letter": "Q",
@@ -210,7 +245,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 36.49
+      "in_ring_acres": 36.49,
+      "tower_h": 280,
+      "ground_ft": 1306
     },
     {
       "letter": "G",
@@ -220,7 +257,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.01
+      "in_ring_acres": 0.01,
+      "tower_h": 275,
+      "ground_ft": null
     },
     {
       "letter": "R",
@@ -230,7 +269,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 20.86
+      "in_ring_acres": 20.86,
+      "tower_h": 365,
+      "ground_ft": 1226
     },
     {
       "letter": "O",
@@ -240,7 +281,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 37.61
+      "in_ring_acres": 37.61,
+      "tower_h": 290,
+      "ground_ft": 1293
     },
     {
       "letter": "P",
@@ -250,7 +293,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 2.42
+      "in_ring_acres": 2.42,
+      "tower_h": 290,
+      "ground_ft": 1295
     },
     {
       "letter": "M",
@@ -259,8 +304,10 @@
       "district": "A-4",
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
-      "disposition": "Pursue",
-      "in_ring_acres": 0.97
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.97,
+      "tower_h": 335,
+      "ground_ft": 1251
     },
     {
       "letter": "O",
@@ -270,7 +317,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 27.5
+      "in_ring_acres": 27.5,
+      "tower_h": 310,
+      "ground_ft": 1277
     },
     {
       "letter": "J",
@@ -280,7 +329,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 38.51
+      "in_ring_acres": 38.51,
+      "tower_h": 285,
+      "ground_ft": 1301
     },
     {
       "letter": "K",
@@ -290,7 +341,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 37.19
+      "in_ring_acres": 37.19,
+      "tower_h": 320,
+      "ground_ft": 1264
     },
     {
       "letter": "M",
@@ -300,7 +353,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 36.57
+      "in_ring_acres": 36.57,
+      "tower_h": 285,
+      "ground_ft": 1298
     },
     {
       "letter": "N",
@@ -310,7 +365,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 2.37
+      "in_ring_acres": 2.37,
+      "tower_h": 275,
+      "ground_ft": null
     },
     {
       "letter": "K",
@@ -320,7 +377,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 38.25
+      "in_ring_acres": 38.25,
+      "tower_h": 295,
+      "ground_ft": 1289
     },
     {
       "letter": "L",
@@ -330,7 +389,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 2.07
+      "in_ring_acres": 2.07,
+      "tower_h": 285,
+      "ground_ft": 1302
     },
     {
       "letter": "L",
@@ -339,8 +400,10 @@
       "district": "A-2",
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
-      "disposition": "Pursue",
-      "in_ring_acres": 0.55
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.55,
+      "tower_h": 315,
+      "ground_ft": 1271
     },
     {
       "letter": "H",
@@ -349,8 +412,10 @@
       "district": "A-2",
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
-      "disposition": "Pursue",
-      "in_ring_acres": 11.4
+      "disposition": "Unresolved",
+      "in_ring_acres": 11.4,
+      "tower_h": 375,
+      "ground_ft": 1219
     },
     {
       "letter": "F",
@@ -360,7 +425,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 25.35
+      "in_ring_acres": 25.35,
+      "tower_h": 355,
+      "ground_ft": 1231
     },
     {
       "letter": "I",
@@ -370,7 +437,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.39
+      "in_ring_acres": 0.39,
+      "tower_h": 275,
+      "ground_ft": null
     },
     {
       "letter": "L",
@@ -380,7 +449,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 12.73
+      "in_ring_acres": 12.73,
+      "tower_h": 325,
+      "ground_ft": 1258
     },
     {
       "letter": "F",
@@ -390,7 +461,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.29
+      "in_ring_acres": 0.29,
+      "tower_h": 275,
+      "ground_ft": null
     },
     {
       "letter": "F",
@@ -400,10 +473,314 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "by_right",
       "disposition": "Pursue",
-      "in_ring_acres": 2.41
+      "in_ring_acres": 2.41,
+      "tower_h": 370,
+      "ground_ft": 1242
     }
   ],
   "towers_2mi": 2,
+  "towers_2mi_split": {
+    "constructed": 1,
+    "granted": 1,
+    "pending": 0,
+    "other": 0
+  },
+  "towers_gone_2mi": [],
+  "towers_edge": [],
+  "base_ground_ft": 1308,
+  "base_ground_src": "usgs",
+  "target_amsl": 1578.0,
+  "n_landlords_pursue": 12,
+  "ranking": [
+    {
+      "letter": "Q",
+      "owner": "SCHMIDT, BARBARA M",
+      "pin": "774303400004",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "level": 2,
+      "tower_h": 280,
+      "score": 88,
+      "parts": {
+        "proximity": 0.82,
+        "zoning": 1.0,
+        "elevation": 0.97,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 1.0
+      },
+      "dist_ft": 604,
+      "ground_diff_ft": -2,
+      "acres": 11.75,
+      "n_pursue_parcels": 3,
+      "why": "11.7 ac buildable; borders the relo-tower parcel; no situs address - check access",
+      "rank": 1
+    },
+    {
+      "letter": "J",
+      "owner": "DAWSON, DAVID-KATHY J",
+      "pin": "774310200002",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "level": 2,
+      "tower_h": 285,
+      "score": 83,
+      "parts": {
+        "proximity": 0.68,
+        "zoning": 1.0,
+        "elevation": 0.88,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 1.0
+      },
+      "dist_ft": 1045,
+      "ground_diff_ft": -7,
+      "acres": 12.07,
+      "n_pursue_parcels": 1,
+      "why": "12.1 ac buildable; no situs address - check access",
+      "rank": 2
+    },
+    {
+      "letter": "C",
+      "owner": "MORGAN, JEFFREY L-KATHLEEN R TRUST",
+      "pin": "774303400001",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "level": 4,
+      "tower_h": 285,
+      "score": 71,
+      "parts": {
+        "proximity": 0.67,
+        "zoning": 0.4,
+        "elevation": 0.9,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 1.0
+      },
+      "dist_ft": 1073,
+      "ground_diff_ft": -6,
+      "acres": 7.94,
+      "n_pursue_parcels": 5,
+      "why": "7.9 ac buildable; borders the relo-tower parcel; no situs address - check access",
+      "rank": 3
+    },
+    {
+      "letter": "M",
+      "owner": "MCEVOY, ROGER T",
+      "pin": "774310200005",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "level": 4,
+      "tower_h": 285,
+      "score": 68,
+      "parts": {
+        "proximity": 0.74,
+        "zoning": 0.4,
+        "elevation": 0.83,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.66
+      },
+      "dist_ft": 847,
+      "ground_diff_ft": -10,
+      "acres": 11.05,
+      "n_pursue_parcels": 1,
+      "why": "11.1 ac buildable; no situs address - check access; 1 condition(s)",
+      "rank": 4
+    },
+    {
+      "letter": "O",
+      "owner": "SCHMIDT, JOYCE E",
+      "pin": "774310100002",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "level": 4,
+      "tower_h": 290,
+      "score": 64,
+      "parts": {
+        "proximity": 0.52,
+        "zoning": 0.4,
+        "elevation": 0.75,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 1.0
+      },
+      "dist_ft": 1567,
+      "ground_diff_ft": -15,
+      "acres": 11.24,
+      "n_pursue_parcels": 2,
+      "why": "11.2 ac buildable; no situs address - check access",
+      "rank": 5
+    },
+    {
+      "letter": "D",
+      "owner": "J J WITT LLC",
+      "pin": "774302300001",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "level": 2,
+      "tower_h": 310,
+      "score": 63,
+      "parts": {
+        "proximity": 0.31,
+        "zoning": 1.0,
+        "elevation": 0.53,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.66
+      },
+      "dist_ft": 2268,
+      "ground_diff_ft": -28,
+      "acres": 4.98,
+      "n_pursue_parcels": 3,
+      "why": "5.0 ac buildable; no situs address - check access; 1 condition(s)",
+      "rank": 6
+    },
+    {
+      "letter": "A",
+      "owner": "WOHLERS, DAVID G-AMY L",
+      "pin": "774303200006",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "level": 2,
+      "tower_h": 360,
+      "score": 57,
+      "parts": {
+        "proximity": 0.18,
+        "zoning": 1.0,
+        "elevation": 0.0,
+        "room": 1.0,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 2707,
+      "ground_diff_ft": -81,
+      "acres": 4.38,
+      "n_pursue_parcels": 3,
+      "why": "4.4 ac buildable; 1 condition(s)",
+      "rank": 7
+    },
+    {
+      "letter": "K",
+      "owner": "R B R FARMS LLC",
+      "pin": "774310200004",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "level": 2,
+      "tower_h": 320,
+      "score": 56,
+      "parts": {
+        "proximity": 0.31,
+        "zoning": 1.0,
+        "elevation": 0.27,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.32
+      },
+      "dist_ft": 2262,
+      "ground_diff_ft": -44,
+      "acres": 10.62,
+      "n_pursue_parcels": 2,
+      "why": "10.6 ac buildable; no situs address - check access; 2 condition(s)",
+      "rank": 8
+    },
+    {
+      "letter": "L",
+      "owner": "M J G TRUST",
+      "pin": "774311100004",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "level": 2,
+      "tower_h": 325,
+      "score": 51,
+      "parts": {
+        "proximity": 0.1,
+        "zoning": 1.0,
+        "elevation": 0.17,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.66
+      },
+      "dist_ft": 2967,
+      "ground_diff_ft": -50,
+      "acres": 2.15,
+      "n_pursue_parcels": 2,
+      "why": "2.1 ac buildable; no situs address - check access; 1 condition(s)",
+      "rank": 9
+    },
+    {
+      "letter": "F",
+      "owner": "EBERT, JAMES L-BERNADETTE I",
+      "pin": "774311100002",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "level": 2,
+      "tower_h": 355,
+      "score": 48,
+      "parts": {
+        "proximity": 0.19,
+        "zoning": 1.0,
+        "elevation": 0.0,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.32
+      },
+      "dist_ft": 2643,
+      "ground_diff_ft": -77,
+      "acres": 5.17,
+      "n_pursue_parcels": 2,
+      "why": "5.2 ac buildable; no situs address - check access; 2 condition(s)",
+      "rank": 10
+    },
+    {
+      "letter": "P",
+      "owner": "J-J WITT LLC",
+      "pin": "774310100004",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "level": 4,
+      "tower_h": 290,
+      "score": 48,
+      "parts": {
+        "proximity": 0.08,
+        "zoning": 0.4,
+        "elevation": 0.78,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.66
+      },
+      "dist_ft": 3025,
+      "ground_diff_ft": -13,
+      "acres": 1.5,
+      "n_pursue_parcels": 1,
+      "why": "1.5 ac buildable; no situs address - check access; 1 condition(s)",
+      "rank": 11
+    },
+    {
+      "letter": "R",
+      "owner": "WITT, DUANE-SHARON TRUST",
+      "pin": "774303100005",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "level": 4,
+      "tower_h": 370,
+      "score": 33,
+      "parts": {
+        "proximity": 0.07,
+        "zoning": 0.4,
+        "elevation": 0.0,
+        "room": 0.82,
+        "access": 0.4,
+        "clean": 0.66
+      },
+      "dist_ft": 3044,
+      "ground_diff_ft": -91,
+      "acres": 0.82,
+      "n_pursue_parcels": 2,
+      "why": "0.8 ac buildable; no situs address - check access; 1 condition(s)",
+      "rank": 12
+    }
+  ],
   "towers_half_mi": 2,
   "relo": {
     "reg": "1207232",

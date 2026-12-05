@@ -6,6 +6,7 @@ wetlands. Added for the assignment: Application to the proposal (CONSTRAINT/PROH
 per-parcel dispositions and the Evidence appendix. Citations [E#] resolve to the Evidence appendix."""
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -18,6 +19,7 @@ from docx.shared import Pt, Inches, RGBColor
 
 from . import analysis
 from .pipeline import LEVEL_LABEL
+from .ranking import WEIGHTS as RANK_WEIGHTS
 
 PROP_CLASS = {"A": "agricultural", "R": "residential", "C": "commercial", "I": "industrial", "E": "exempt/public",
               "M": "multi-residential", "X": "exempt"}
@@ -44,27 +46,138 @@ def _shade(cell, hexcolor):
     tcPr.append(shd)
 
 
-def _table(doc, header, rows, widths=None, font=8, fills=None):
+USABLE_IN = 7.1   # page width 8.5 in minus 0.7 in margins
+
+
+def _fix_widths(t, widths):
+    """Fixed table layout: Word otherwise auto-fits columns to their longest word and squeezes text columns."""
+    t.autofit = False
+    tblPr = t._tbl.tblPr
+    lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); tblPr.append(lay)
+    grid = t._tbl.tblGrid
+    for gc, w in zip(grid.findall(qn("w:gridCol")), widths):
+        gc.set(qn("w:w"), str(int(w * 1440)))
+    for row in t.rows:
+        for i, w in enumerate(widths):
+            row.cells[i].width = Inches(w)
+
+
+# ------------------------------------------------------------------ internal links
+# Every evidence ID (E#) and common-note code (N#) written anywhere in the report becomes a link to its row in the
+# Evidence appendix / Common notes table (Word: Ctrl+Click, then Alt+Left to return; links survive PDF export).
+_LINKS = {"next_id": 1}
+_REF = re.compile(r"(?<![A-Za-z0-9])([EN]\d+)(?![0-9])")
+LINK_RGB = RGBColor(0x1F, 0x4E, 0x9A)
+
+
+def _anchor(code):
+    return ("ev_" if code.startswith("E") else "note_") + code
+
+
+def _runs(para, text, size, bold=False, italic=False, link=True):
+    """Add text to a paragraph; known E#/N# references become internal hyperlinks."""
+    text = "" if text is None else str(text)
+    pos, last = 0, None
+    for m_ in (_REF.finditer(text) if link else ()):
+        code = m_.group(1)
+        # ordinance-passage evidence is registered while the report is written (ctx.cite_prov), so the target list
+        # is not complete yet here: link every code, and _resolve_links() unwraps any without a target at save time
+        if m_.start() > pos:
+            last = _plain(para, text[pos:m_.start()], size, bold, italic)
+        last = _hyperlink(para, code, size, bold, italic)
+        pos = m_.end()
+    if pos < len(text) or last is None:
+        last = _plain(para, text[pos:], size, bold, italic)
+    return last
+
+
+def _plain(para, text, size, bold, italic):
+    r = para.add_run(text); r.font.size = Pt(size); r.bold = bold; r.italic = italic
+    return r
+
+
+def _hyperlink(para, code, size, bold, italic):
+    r = _plain(para, code, size, bold, italic)
+    r.font.color.rgb = LINK_RGB; r.font.underline = True
+    h = OxmlElement("w:hyperlink"); h.set(qn("w:anchor"), _anchor(code)); h.set(qn("w:history"), "1")
+    r._r.addprevious(h); h.append(r._r)
+    return r
+
+
+def _bookmark(para, code):
+    i = str(_LINKS["next_id"]); _LINKS["next_id"] += 1
+    start = OxmlElement("w:bookmarkStart"); start.set(qn("w:id"), i); start.set(qn("w:name"), _anchor(code))
+    end = OxmlElement("w:bookmarkEnd"); end.set(qn("w:id"), i)
+    para._p.insert(1 if para._p.pPr is not None else 0, start)
+    para._p.append(end)
+
+
+def _resolve_links(doc):
+    """Keep links whose bookmark exists; unwrap the rest to plain text. Returns (links kept, unwrapped codes)."""
+    body = doc.element.body
+    marks = {e.get(qn("w:name")) for e in body.iter(qn("w:bookmarkStart"))}
+    kept, dropped = 0, []
+    for h in list(body.iter(qn("w:hyperlink"))):
+        a = h.get(qn("w:anchor"))
+        if a is None:
+            continue
+        if a in marks:
+            kept += 1
+            continue
+        for r in list(h):
+            rPr = r.find(qn("w:rPr"))
+            if rPr is not None:
+                for tag in ("w:color", "w:u"):
+                    el = rPr.find(qn(tag))
+                    if el is not None:
+                        rPr.remove(el)
+            h.addprevious(r)
+        h.getparent().remove(h)
+        dropped.append(a)
+    return kept, dropped
+
+
+def _cell_para(cell, text, font, bold=False, bookmark=False):
+    para = cell.paragraphs[0]
+    para.paragraph_format.space_after = Pt(0); para.paragraph_format.space_before = Pt(0)
+    para.paragraph_format.line_spacing = 1.0
+    if bookmark and _REF.fullmatch(str(text or "")):
+        run = _plain(para, str(text), font, True, False)
+        _bookmark(para, str(text))
+        return run
+    return _runs(para, text, font, bold=bold)
+
+
+def _table(doc, header, rows, widths=None, font=8, fills=None, bookmark_col0=False):
+    """widths: inches per column (scaled to the usable width); None = even split. bookmark_col0: the first column
+    holds E#/N# codes that links elsewhere in the report jump to."""
     t = doc.add_table(rows=1, cols=len(header))
     t.style = "Table Grid"
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     for i, h in enumerate(header):
         c = t.rows[0].cells[i]
         c.text = ""
-        run = c.paragraphs[0].add_run(h); run.bold = True; run.font.size = Pt(font)
+        _cell_para(c, h, font, bold=True)
         _shade(c, "D9E2F3")
+    _repeat_header(t.rows[0])
     for ri, r in enumerate(rows):
         cells = t.add_row().cells
         for i, v in enumerate(r):
             cells[i].text = ""
-            run = cells[i].paragraphs[0].add_run("" if v is None else str(v)); run.font.size = Pt(font)
+            _cell_para(cells[i], v, font, bookmark=bookmark_col0 and i == 0)
             if fills and fills[ri]:
                 _shade(cells[i], fills[ri])
-    if widths:
-        for row in t.rows:
-            for i, w in enumerate(widths):
-                row.cells[i].width = Inches(w)
+    widths = widths or [1] * len(header)
+    k = USABLE_IN / sum(widths)
+    _fix_widths(t, [w * k for w in widths])
+    gap = doc.add_paragraph().paragraph_format   # breathing room after a table
+    gap.space_after = Pt(0); gap.space_before = Pt(0); gap.line_spacing = Pt(6)
     return t
+
+
+def _repeat_header(row):
+    trPr = row._tr.get_or_add_trPr()
+    el = OxmlElement("w:tblHeader"); el.set(qn("w:val"), "true"); trPr.append(el)
 
 
 def _h(doc, text, level=1):
@@ -76,13 +189,13 @@ def _p(doc, text="", bold_prefix=None, size=10, italic=False):
     p = doc.add_paragraph()
     if bold_prefix:
         r = p.add_run(bold_prefix); r.bold = True; r.font.size = Pt(size)
-    r = p.add_run(text); r.font.size = Pt(size); r.italic = italic
+    _runs(p, text, size, italic=italic)
     return p
 
 
 def _bullet(doc, text, size=9):
     p = doc.add_paragraph(style="List Bullet")
-    r = p.add_run(text); r.font.size = Pt(size)
+    _runs(p, text, size)
     return p
 
 
@@ -138,17 +251,34 @@ def _group_by_letter(rs):
     return sorted(g.items(), key=lambda kv: (len(kv[0]), kv[0]))
 
 
+def _styles(doc):
+    """Compact, even spacing: python-docx's default template leaves 8-10 pt after every paragraph and large gaps
+    above headings, which made the text-heavy sections look crowded and the short ones look sparse."""
+    st = doc.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(10)
+    pf = st.paragraph_format; pf.space_after = Pt(3); pf.space_before = Pt(0); pf.line_spacing = 1.08
+    lb = doc.styles["List Bullet"].paragraph_format
+    lb.space_after = Pt(2); lb.line_spacing = 1.05
+    for name, before, after, size in (("Heading 1", 14, 4, 14), ("Heading 2", 10, 3, 12), ("Heading 3", 6, 2, 10.5)):
+        h = doc.styles[name]
+        h.paragraph_format.space_before = Pt(before); h.paragraph_format.space_after = Pt(after)
+        h.paragraph_format.keep_with_next = True
+        h.font.size = Pt(size)
+
+
 def build(ctx, maps: dict, out_path: Path) -> Path:
     row, H = ctx.row, ctx.tower_h
     doc = Document()
-    st = doc.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(10)
+    _styles(doc)
+    _LINKS["next_id"] = 1
     for s in doc.sections:
         s.left_margin = s.right_margin = Inches(0.7); s.top_margin = s.bottom_margin = Inches(0.6)
 
     t = doc.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = t.add_run("TINLAM INFRASTRUCTURE\nDESKTOP AUDIT"); r.bold = True; r.font.size = Pt(16)
     _p(doc, "Generated by the desktop-audit prototype. Bracketed tags such as [E3] point to the Evidence appendix. "
-            "Statements marked 'Interpretation' are conclusions drawn from the cited evidence, not facts in the sources.",
+            "Statements marked 'Interpretation' are conclusions drawn from the cited evidence, not facts in the sources. "
+            "Blue E#/N# references are links to the Evidence appendix / Common notes table (in Word: Ctrl+Click to "
+            "jump, Alt+Left arrow to come back; in the PDF: click).",
        size=8, italic=True)
 
     centre_parcel = next((x for x in ctx.results if x.geom.contains(ctx.center_utm)), None)
@@ -161,12 +291,14 @@ def build(ctx, maps: dict, out_path: Path) -> Path:
            ("Address:", addr, "Tinlam Region:", row.tinlam_region),
            ("Customer Market:", row.customer_market, "Customer Region:", row.customer_region.title()),
            ("Search Radius:", f"{row.radius_ft:,.0f}'{fill('radius_ft')}", "Requested Rad:", f"{row.rad_ft:,.0f}'{fill('rad_ft')}"),
-           ("Assumed tower height:", f"{H:,.0f}' ({analysis.tower_type(H)}) [{ctx.ev_assumptions.id}]", "", "")]
+           ("Tower height at existing-site ground:", f"{H:,.0f}' ({analysis.tower_type(H)}) [{ctx.ev_assumptions.id}]",
+            "Existing ground (AMSL):", _ground_txt(ctx))]
     tb = doc.add_table(rows=0, cols=4); tb.style = "Table Grid"
     for a, b, c, d in hdr:
         cells = tb.add_row().cells
         for i, v in enumerate((a, b, c, d)):
-            cells[i].text = ""; rr = cells[i].paragraphs[0].add_run(str(v)); rr.font.size = Pt(9); rr.bold = i in (0, 2)
+            cells[i].text = ""; _cell_para(cells[i], v, 9, bold=i in (0, 2))
+    _fix_widths(tb, [1.35, 2.25, 1.25, 2.25])
     _p(doc, f"Header values come from the tranche input [{ctx.ev_input.id}]; address from the county parcel record "
             f"[{ctx.ev_parcels.id}].", size=7, italic=True)
 
@@ -174,13 +306,15 @@ def build(ctx, maps: dict, out_path: Path) -> Path:
     _h(doc, "Recommendation", 1)
     rec = ctx.recommendation
     box = lambda on: "__X__" if on else "_____"  # noqa: E731
-    _p(doc, f"{box(rec['proceed'])} Proceed to SCIP", size=10)
-    _p(doc, f"{box(not rec['proceed'])} Do not proceed to SCIP because:", size=10)
+    _p(doc, f"{box(rec['proceed'])} Proceed to SCIP", size=10).paragraph_format.space_after = Pt(1)
+    _p(doc, f"{box(not rec['proceed'])} Do not proceed to SCIP because:", size=10).paragraph_format.space_after = Pt(1)
     for reason in ("Preclusive Zoning", "No parcels that meet zoning requirements", "No parcels with space available for a tower",
                    "Terrain in the search area unsuitable for towers (e.g., mountainous areas or wetlands)", "Other"):
         on = (not rec["proceed"]) and rec["reason"] == reason
-        _p(doc, f"      {box(on)} {reason}" + (f": {rec['summary']}" if on and reason == "Other" else ""), size=9)
+        q = _p(doc, f"{box(on)} {reason}" + (f": {rec['summary']}" if on and reason == "Other" else ""), size=9)
+        q.paragraph_format.left_indent = Inches(0.35); q.paragraph_format.space_after = Pt(0)
     _p(doc, rec["summary"] + ".", bold_prefix="Basis: ", size=9)
+    _primary_block(doc, ctx)
 
     # ---------------------------------------------------------- summary
     _h(doc, "Summary Area Review", 1)
@@ -198,8 +332,9 @@ def build(ctx, maps: dict, out_path: Path) -> Path:
     if ctx.elev:
         lo = min(e[2] for e in ctx.elev); hi = max(e[2] for e in ctx.elev)
         _p(doc, f"USGS 3DEP point samples ({len(ctx.elev)} points) range from {lo:,.0f} to {hi:,.0f} ft "
-                f"[{ctx.ev_elev.id}]. Where a Pursue parcel's closest buildable point sits well below ring centre, "
-                f"the parcel notes give the taller tower needed to keep the antenna elevation (training guidance).",
+                f"[{ctx.ev_elev.id}]. Each candidate's tower height is set from its own ground so the antenna stays at the "
+                f"target AMSL (existing ground + requested RAD); ground more than {analysis.ELEV_CONCERN_FT} ft below the "
+                f"existing site is flagged as an elevation concern.",
            size=9)
 
     # ---------------------------------------------------------- parcels
@@ -210,12 +345,19 @@ def build(ctx, maps: dict, out_path: Path) -> Path:
     _h(doc, "Search Ring and 2-Mile Radius Map with existing ASR Towers", 1); _img(doc, maps.get("towers_2mi"))
     _h(doc, "Existing Towers", 2)
     half = [t for t in ctx.towers if t["dist_ft"] <= 2640]
-    _p(doc, f"There are currently {len(ctx.towers)} registered structure(s) within a 2-mile (3.2 km) radius and "
-            f"{len(half)} within 0.5 mile, excluding dismantled/terminated registrations [{ctx.ev_asr.id}].", size=9)
+    from .sources.fcc_asr import split_counts
+    c2, ch = split_counts(ctx.towers), split_counts(half)
+    pend = f" and {c2['pending']} pending" if c2["pending"] else ""
+    _p(doc, f"There are currently {c2['constructed'] + c2['granted']} constructed/granted registered towers within a "
+            f"2-mile (3.2 km) radius ({c2['constructed']} constructed, {c2['granted']} granted but not built{pend}) and "
+            f"{ch['constructed'] + ch['granted']} within 0.5 mile [{ctx.ev_asr.id}]. Dismantled, terminated, cancelled "
+            f"and withdrawn registrations are not counted"
+            + (f" ({len(ctx.towers_gone)} such registration(s) lie within 2 miles)" if ctx.towers_gone else "") + ".", size=9)
     if ctx.towers:
         _table(doc, ["ASR #", "Owner", "Type", "Overall AGL (ft)", "Status", "Distance (ft)", "Address"],
                [[t["reg"], t["owner"], t["type"], t["overall_agl_ft"], t["status"], f"{t['dist_ft']:,}",
-                 f"{t['address']}, {t['city']}"] for t in ctx.towers], font=7)
+                 f"{t['address']}, {t['city']}"] for t in ctx.towers],
+               widths=[0.7, 1.6, 0.8, 0.6, 0.9, 0.7, 1.8], font=7)
     _p(doc, "Collocation note: Iowa Code 8C.3(2)(c) and the local ordinances require a sworn explanation of why "
             "collocation on these structures was not chosen (see Zoning).", size=8, italic=True)
 
@@ -233,8 +375,16 @@ def build(ctx, maps: dict, out_path: Path) -> Path:
     # ---------------------------------------------------------- assumptions + evidence
     _h(doc, "Assumptions", 1)
     for a in [
-        f"Tower height = Requested RAD + {analysis.TOWER_ADD_FT} ft = {H:.0f} ft; lightning rod not included. Type assumed "
-        f"{analysis.tower_type(H)} (monopole <200 ft, self-support 200-299 ft, guyed >=300 ft).",
+        f"Tower height follows the client's SCIP form: Target AMSL = existing ground + requested RAD; for each "
+        f"candidate, Proposed RAD = Target AMSL - candidate ground, rounded up to 5 ft; tower = RAD + "
+        f"{analysis.TOWER_ADD_FT} ft. At the existing site's own ground that is {H:.0f} ft. Lightning rod not included.",
+        "Tower type by height (Tinlam standard per the 2026 SCIP training): monopole up to 150 ft, self-support up to "
+        "274 ft, guyed from 275 ft; client SCIPs also show self-support at 295-300 ft, so 275-300 ft is 'either'. "
+        "Guy-anchor room is tested only above 300 ft.",
+        "Primary pursuit ranking orders outreach only; it does not change any disposition. Weights: "
+        + ", ".join(f"{k} {int(v * 100)}%" for k, v in RANK_WEIGHTS.items())
+        + "; the score is multiplied by 0.6 when a registered tower already stands on the parcel (SCIP training: "
+          "Tinlam stays away from parcels that already carry a tower).",
         f"Compound: {analysis.COMPOUND_FT} x {analysis.COMPOUND_FT} ft lease area centred on the tower; the tower base must "
         f"lie inside the ring; the compound must lie inside the parcel.",
         "County setback (§8.004.220.12) is measured to the manufacturer's designed fall distance. Without a design, the "
@@ -248,9 +398,15 @@ def build(ctx, maps: dict, out_path: Path) -> Path:
     ]:
         _bullet(doc, a)
     _h(doc, "Evidence", 1)
-    _table(doc, ["ID", "Kind", "Title", "Source", "Locator", "Quote / values", "Retrieved", "Quote verified"],
+    _table(doc, ["ID", "Kind", "Title", "Source", "Locator", "Quote / values", "Retrieved", "Verified"],
            [[e.id, e.kind, e.title, e.source, e.locator, e.quote, e.retrieved,
-             "" if e.verified is None else ("yes" if e.verified else "NO")] for e in ctx.ev.items], font=6)
+             "" if e.verified is None else ("yes" if e.verified else "NO")] for e in ctx.ev.items],
+           widths=[0.32, 0.7, 1.05, 1.5, 0.85, 1.95, 0.6, 0.48], font=6.5, bookmark_col0=True)
+    kept, dropped = _resolve_links(doc)
+    if dropped:
+        import logging
+        logging.getLogger("da").warning("%d reference(s) with no target left as plain text: %s", len(dropped),
+                                        sorted(set(dropped))[:10])
     doc.save(out_path)
     return out_path
 
@@ -270,7 +426,7 @@ def _zoning_section(doc, ctx, maps):
         rows.append([j["label"], f"{j['share']:.0f}%", dist, f"{j['n_parcels']} / {j['n_pursue']}",
                      f"Level {j['level']}" if j["level"] else "Unknown"])
     _table(doc, ["Jurisdiction", "Share of ring", "Districts (share of that jurisdiction's part)",
-                 "Parcels / Pursue", "Zoning level"], rows, font=8)
+                 "Parcels / Pursue", "Zoning level"], rows, widths=[1.6, 0.7, 2.8, 0.9, 1.0], font=8)
     cites = f"[{ctx.ev_municipal.id}, {ctx.ev_county_zoning.id}, {ctx.ev_cb_zoning.id}]"
     _p(doc, f"Jurisdiction from the county municipal-boundary layer; districts from the county and Council Bluffs zoning "
             f"layers, cross-checked against the zoning fields on each parcel record {cites}. The zoning level per "
@@ -289,7 +445,13 @@ def _zoning_section(doc, ctx, maps):
             jname = kb[jk].name if jk in kb else jk
             path = "by right (building permit + application package)" if perm == "by_right" else "conditional use permit"
             lines.append(f"{jname}, {dcode}: {path} - parcels {', '.join(sorted(set(letters), key=lambda x: (len(x), x)))}")
-        _p(doc, f"The search ring should be explored for a {H:.0f} ft tower. " + "; ".join(lines) + ".", size=9)
+        _p(doc, f"The search ring should be explored for a tower of {_hr(pursue)} (each candidate's height holds the "
+                f"existing antenna AMSL from its own ground). " + "; ".join(lines) + ".", size=9)
+        if ctx.ranking:
+            top = ctx.ranking[:3]
+            _p(doc, "; ".join(f"{x['letter']} - {x['owner']} ({_jname(ctx, x['jurisdiction'])} {x['district']}, "
+                              f"Level {x['level']}, {x['tower_h']:.0f} ft)" for x in top) + ".",
+               bold_prefix="Primary pursuit candidates: ", size=9)
         focus = sorted({(r.level or 9, r.jurisdiction) for r in pursue})
         if len({jk for _, jk in focus}) < len(ctx.jurisdictions):
             others = [j["label"] for j in ctx.jurisdictions if j["key"] not in {jk for _, jk in focus}]
@@ -297,7 +459,7 @@ def _zoning_section(doc, ctx, maps):
                     f"{', '.join(others)} clears every test (see that jurisdiction's section and Unresolved Issues).",
                size=9, italic=True)
     else:
-        _p(doc, f"No parcel clears every test for a {H:.0f} ft tower. {ctx.recommendation['summary']}.", size=9)
+        _p(doc, f"No parcel clears every test for a tower of about {H:.0f} ft. {ctx.recommendation['summary']}.", size=9)
     if any(r.permission == "by_right" for r in pursue) and any(r.permission == "conditional" for r in ctx.results):
         _p(doc, "Interpretation: prefer by-right parcels - they avoid a public hearing.", size=9, italic=True)
 
@@ -317,12 +479,13 @@ def _zoning_section(doc, ctx, maps):
     _faa_block(doc, ctx)
     _unresolved_block(doc, ctx)
     _h(doc, "Zoning Map", 2); _img(doc, maps.get("zoning"))
-    _p(doc, "Each parcel outline on the zoning map carries the same letter as the parcel table; the district per parcel "
-            "is listed in the parcel table (spatial layer and parcel-record field shown when they differ).", size=8, italic=True)
+    _p(doc, "District codes are printed on the map; letters mark Pursue parcels only (every parcel's letter is on the "
+            "Parcel Map, and its district is in the parcel table, with the parcel-record field shown when it differs).",
+       size=8, italic=True)
 
 
 def _req_table(doc, rows):
-    _table(doc, ["Requirement", "What the source says", "Source"], rows, widths=[1.3, 4.0, 1.4], font=8)
+    _table(doc, ["Requirement", "What the source says", "Source"], rows, widths=[1.25, 4.6, 1.25], font=8)
 
 
 def _jur_intro(doc, ctx, jrow, j, how):
@@ -415,6 +578,7 @@ def _county_block(doc, ctx, jrow):
                      f"fall-zone letter the safe assumption is {H:.0f} ft from every lot line; with an engineered "
                      f"breakpoint design the setback drops toward the district yard setback. Parcels that only work with "
                      f"the letter carry that condition.")
+    _height_note(doc, ctx, "pottawattamie_county")
     _bullet(doc, f"Separation: the base must be at least {H:.0f} ft from dwellings or structures other than the tower's "
                  f"own; tested against 2024 building footprints [{ctx.ev_buildings.id}].")
     _template_tail(doc, ctx, j, jrow["level"], other="The full 8.004.220 application package (site plan, structural "
@@ -450,6 +614,7 @@ def _cb_block(doc, ctx, jrow):
                      f"variance or a tower of 200 ft or less would be required; parcels in the city are marked Do not pursue.")
     _bullet(doc, f"Setback from dwellings = {H:.0f} ft (100% of height), tested against building footprints on parcels with "
                  f"an assessed dwelling value [{ctx.ev_buildings.id}, {ctx.ev_parcels.id}]; the board may reduce it.")
+    _height_note(doc, ctx, "council_bluffs")
     dists = Counter(r.district for r in ctx.results if r.jurisdiction == "council_bluffs")
     _bullet(doc, "Districts in the ring: " + ", ".join(f"{k} ({v} parcels)" for k, v in dists.items()) +
                  ". Interpretation: residential districts are legally eligible but face the strongest neighbour opposition "
@@ -504,10 +669,25 @@ def _faa_block(doc, ctx):
     if not ctx.airport_flags:
         _p(doc, f"No public-use airport within 20,000 ft of ring centre and tower under 200 ft [{ctx.ev_airports.id}].", size=9)
     for f in ctx.airport_flags:
-        _bullet(doc, f"{f['airport']}: {f['text']} [{ctx.ev_airports.id}]")
+        name = f["airport"] if f["airport"] not in ("-", "", None) else "All airports"
+        _bullet(doc, f"{name}: {f['text']} [{ctx.ev_airports.id}]")
     _p(doc, "Screening uses airport reference points, not runway ends; confirm with the FAA Notice Criteria Tool "
             "(https://oeaaa.faa.gov/oeaaa/external/gisTools/gisAction.jsp?action=showNoNoticeRequiredToolForm).",
        size=8, italic=True)
+
+
+def _letters_txt(ctx, letters, missing_key=None):
+    """'parcels A, B, C' for short lists; a count plus the jurisdiction (or a few examples) for long ones."""
+    letters = sorted(set(letters), key=lambda x: (len(x), x))
+    if len(letters) <= 10:
+        return "parcels " + ", ".join(letters)
+    hit = [r for r in ctx.results if r.letter in set(letters)]
+    js = Counter(r.jurisdiction for r in hit)
+    for jk, n in js.items():
+        total = sum(1 for r in ctx.results if r.jurisdiction == jk)
+        if len(js) == 1 and n == total:
+            return f"all {n} parcels in {_jname(ctx, jk)} ({len(letters)} owners)"
+    return f"{len(hit)} parcels ({len(letters)} owners), e.g. {', '.join(letters[:6])} ... - see the parcel table"
 
 
 def _unresolved_block(doc, ctx):
@@ -518,59 +698,183 @@ def _unresolved_block(doc, ctx):
         for u in r.unresolved:
             agg[(u["missing"], u["next"])].append((r.letter, u["why"]))
     for (missing, nxt), items in agg.items():
-        letters = sorted({x[0] for x in items}, key=lambda s: (len(s), s))
-        rows.append([missing, items[0][1], nxt, "parcels " + ", ".join(letters)])
+        rows.append([missing, items[0][1], nxt, _letters_txt(ctx, [x[0] for x in items])])
     if rows:
-        _table(doc, ["Missing fact", "Why it matters / effect on recommendation", "Next step", "Applies to"], rows, font=8)
+        _table(doc, ["Missing fact", "Why it matters / effect on recommendation", "Next step", "Applies to"], rows,
+               widths=[1.4, 2.6, 1.8, 1.3], font=8)
     else:
         _p(doc, "None.", size=9)
+
+
+def _cites_txt(cites):
+    """[E5] [E6] [E7] [E9] -> 'E5-E7, E9' (keeps narrow table columns from wrapping into tall rows)."""
+    nums = sorted({int(c[1:]) for c in cites if c[:1] == "E" and c[1:].isdigit()})
+    out, i = [], 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        out.append(f"E{nums[i]}" if i == j else f"E{nums[i]}-E{nums[j]}")
+        i = j + 1
+    return ", ".join(out)
+
+
+def _juris_txt(r):
+    dist = r.district
+    ds = r.district_sources
+    if ds.get("spatial") and ds.get("parcel_attr") and ds["spatial"] != ds["parcel_attr"]:
+        dist += f" (record: {ds['parcel_attr']})"
+    juris = {"pottawattamie_county": "County", "council_bluffs": "Council Bluffs"}.get(r.jurisdiction, r.city)
+    return f"{juris} {dist}"
+
+
+def _parcel_lines(r):
+    """Every statement behind a disposition, as (kind, text)."""
+    out = [("Evidence", x) for x in r.reasons]
+    out += [("Condition", x) for x in r.conditions]
+    out += [("Unresolved", f"{u['missing']} - {u['why']} Next: {u['next']}") for u in r.unresolved]
+    return out
+
+
+def _common_notes(ctx):
+    """Statements repeated word-for-word on many parcels (e.g. Oakland's rules on all 270 Oakland parcels) are
+    printed once as numbered common notes N1, N2 ...; parcels then cite the note instead of repeating it."""
+    cnt = Counter()
+    for r in ctx.results:
+        for line in dict.fromkeys(_parcel_lines(r)):
+            cnt[line] += 1
+    common = [line for line, n in cnt.most_common() if n >= 4]
+    return {line: f"N{i}" for i, line in enumerate(common, 1)}, cnt
 
 
 def _parcel_section(doc, ctx, maps):
     _h(doc, "Parcel Map", 1)
     _img(doc, maps.get("parcels"))
     _p(doc, f"All {len(ctx.results)} parcels intersecting the ring are listed. Same owner = same letter; letters run "
-            f"clockwise from north. Parcel data from the county assessor GIS [{ctx.ev_parcels.id}].", size=8, italic=True)
+            f"clockwise from north. Parcel data from the county assessor GIS [{ctx.ev_parcels.id}]."
+            + (" Letters that do not fit at this scale are shown on the detail map below." if maps.get("parcels_detail") else ""),
+       size=8, italic=True)
+    if maps.get("parcels_detail"):
+        _h(doc, "Parcel Map - detail", 2)
+        _img(doc, maps.get("parcels_detail"))
     rows, fills = [], []
     for letter, rs in _group_by_letter(ctx.results):
         for r in rs:
-            dist = r.district
-            ds = r.district_sources
-            if ds.get("spatial") and ds.get("parcel_attr") and ds["spatial"] != ds["parcel_attr"]:
-                dist += f" (parcel record says {ds['parcel_attr']})"
-            juris = {"pottawattamie_county": "County", "council_bluffs": "Council Bluffs"}.get(r.jurisdiction, r.city)
             rows.append([letter, r.owner, r.pin, r.site_address or "N/A", r.owner_address,
-                         f"{r.acres:,.2f} / {r.in_ring_acres:,.2f}", f"{juris} {dist}", r.disposition])
+                         f"{r.acres:,.2f} / {r.in_ring_acres:,.2f}", _juris_txt(r), r.disposition])
             fills.append(DISP_FILL.get(r.disposition))
     _table(doc, ["Ltr", "Owner", "PIN", "Property address", "Owner address", "Acres total / in ring",
-                 "Jurisdiction / district", "Disposition"], rows, font=7, fills=fills)
+                 "Jurisdiction / district", "Disposition"], rows,
+           widths=[0.35, 1.45, 0.85, 1.05, 1.35, 0.6, 0.85, 0.7], font=7, fills=fills)
 
     _h(doc, "Parcel dispositions and basis", 2)
+    codes, _ = _common_notes(ctx)
+    if codes:
+        _p(doc, "Common notes - statements that apply word-for-word to many parcels are listed once here and cited "
+                "by number below.", size=8, italic=True)
+        _table(doc, ["Note", "Kind", "Statement", "Parcels"],
+               [[c, kind, text, sum(1 for r in ctx.results if (kind, text) in _parcel_lines(r))]
+                for (kind, text), c in codes.items()], widths=[0.4, 0.75, 5.4, 0.55], font=7, bookmark_col0=True)
+
+    def split(r):
+        lines = list(dict.fromkeys(_parcel_lines(r)))
+        own = [ln for ln in lines if ln not in codes]
+        refs = [codes[ln] for ln in lines if ln in codes]
+        return own, refs
+
     order = {"Pursue": 0, "Unresolved": 1, "Do not pursue": 2}
-    for letter, rs in _group_by_letter(ctx.results):
-        for r in sorted(rs, key=lambda x: order.get(x.disposition, 3)):
-            p = doc.add_paragraph()
-            run = p.add_run(f"{letter}. {r.owner} - PIN {r.pin} - {r.disposition.upper()}"); run.bold = True; run.font.size = Pt(9)
-            if r.disposition == "Do not pursue":
-                run.font.color.rgb = RGBColor(0xA0, 0x20, 0x10)
-            elif r.disposition == "Pursue":
-                run.font.color.rgb = RGBColor(0x1E, 0x6B, 0x34)
-            cites = " ".join(f"[{x}]" for x in dict.fromkeys(r.cites))
-            for reason in r.reasons:
-                _bullet(doc, "Evidence: " + reason, size=8)
-            if r.disposition != "Do not pursue" and r.candidate_area_sqft:
-                cp = r.candidate_pt
-                from .geo import to_wgs
-                w = to_wgs(cp) if cp is not None else None
-                loc = f" closest buildable point {w.y:.5f}, {w.x:.5f}" if w is not None else ""
-                elev = f", ground {r.candidate_elev_ft:,.0f} ft" if r.candidate_elev_ft else ""
-                _bullet(doc, f"Evidence: buildable area for the tower base after setbacks ({r.setback_ft:.0f} ft; "
-                             f"{r.setback_basis}) and separation = {r.candidate_area_sqft / 43560:,.2f} ac;{loc}{elev}.", size=8)
-            for cnd in r.conditions:
-                _bullet(doc, "Condition: " + cnd, size=8)
-            for u in r.unresolved:
-                _bullet(doc, f"Unresolved: {u['missing']} - {u['why']} Next: {u['next']}", size=8)
-            concl = {"Pursue": "Interpretation: evidence supports further investigation under the conditions above.",
-                     "Do not pursue": "Interpretation: a material constraint supports exclusion.",
-                     "Unresolved": "Interpretation: cannot be decided until the missing fact above is resolved."}[r.disposition]
-            _bullet(doc, concl + f" Sources: {cites}", size=8)
+    pursue = [r for _, rs in _group_by_letter(ctx.results) for r in sorted(rs, key=lambda x: order.get(x.disposition, 3))
+              if r.disposition == "Pursue"]
+    if pursue:
+        _h(doc, "Pursue parcels", 3)
+    for r in pursue:
+        p = doc.add_paragraph(); p.paragraph_format.space_before = Pt(4); p.paragraph_format.keep_with_next = True
+        run = p.add_run(f"{r.letter}. {r.owner} - PIN {r.pin} - {_juris_txt(r)} - PURSUE")
+        run.bold = True; run.font.size = Pt(9); run.font.color.rgb = RGBColor(0x1E, 0x6B, 0x34)
+        own, refs = split(r)
+        for kind, text in own:
+            _bullet(doc, f"{kind}: {text}", size=8)
+        if r.candidate_area_sqft:
+            from .geo import to_wgs
+            w = to_wgs(r.candidate_pt) if r.candidate_pt is not None else None
+            loc = f"; closest buildable point {w.y:.5f}, {w.x:.5f}" if w is not None else ""
+            elev = (f"; ground {r.candidate_elev_ft:,.0f} ft -> RAD {r.rad_ft:.0f} ft -> tower {r.tower_h:.0f} ft "
+                    f"({analysis.tower_type(r.tower_h)})" if r.candidate_elev_ft else f"; tower {r.tower_h:.0f} ft")
+            _bullet(doc, f"Buildable area after setbacks ({r.setback_ft:.0f} ft; {r.setback_basis}) and separation: "
+                         f"{r.candidate_area_sqft / 43560:,.2f} ac{loc}{elev}.", size=8)
+        tail = (f"Common notes {', '.join(refs)}. " if refs else "")
+        _bullet(doc, tail + "Interpretation: evidence supports further investigation under the conditions above. "
+                     f"Sources: [{_cites_txt(r.cites)}]", size=8)
+
+    for disp, title, lead in (("Unresolved", "Unresolved parcels", "Cannot be decided until the missing fact is "
+                               "resolved (Next step in the note or the Unresolved Issues table)."),
+                              ("Do not pursue", "Do-not-pursue parcels", "A material constraint supports exclusion.")):
+        rs = [r for _, g in _group_by_letter(ctx.results) for r in g if r.disposition == disp]
+        if not rs:
+            continue
+        _h(doc, f"{title} ({len(rs)})", 3)
+        _p(doc, f"Interpretation: {lead}", size=8, italic=True)
+        rows = []
+        for r in rs:
+            own, refs = split(r)
+            basis = " ".join(f"{k}: {t}" for k, t in own)
+            if refs:
+                basis = (basis + " " if basis else "") + f"[{', '.join(refs)}]"
+            rows.append([r.letter, r.owner, r.pin, _juris_txt(r), basis,
+                         _cites_txt(r.cites)])
+        _table(doc, ["Ltr", "Owner", "PIN", "Jurisdiction / district", "Basis (parcel-specific; [N#] = common note)",
+                     "Sources"], rows, widths=[0.35, 1.35, 0.85, 0.85, 3.0, 0.7], font=7,
+               fills=[DISP_FILL[disp]] * len(rows))
+
+
+def _ground_txt(ctx):
+    if ctx.base_ground_ft is None:
+        return "unknown"
+    src = "input" if ctx.base_ground_src == "input" else "USGS at ring centre"
+    return f"{ctx.base_ground_ft:,.0f}' ({src}) [{ctx.ev_ground.id}]; target antenna AMSL {ctx.target_amsl:,.0f}'"
+
+
+def _hr(rs):
+    hs = sorted({r.tower_h for r in rs})
+    return f"{hs[0]:.0f} ft" if len(hs) == 1 else f"{hs[0]:.0f}-{hs[-1]:.0f} ft"
+
+
+def _jname(ctx, jk):
+    return {"pottawattamie_county": "County", "council_bluffs": "Council Bluffs"}.get(
+        jk, ctx.kb[jk].name if jk in ctx.kb else jk)
+
+
+def _primary_block(doc, ctx):
+    from .ranking import TOP_N
+    _h(doc, "Primary Pursuit Candidates", 2)
+    rk = ctx.ranking
+    n = ctx.recommendation.get("n_landlords", len(rk))
+    if not rk:
+        _p(doc, "No parcel is Pursue, so there is no candidate to rank.", size=9)
+        return
+    _p(doc, f"{n} landlord(s) have at least one Pursue parcel; the top {min(TOP_N, len(rk))} below are the suggested "
+            f"first approaches" + (" (below Tinlam's target of three candidates - expect an exhaust memo if outreach "
+                                   "fails)." if n < 3 else "."), size=9)
+    rows, fills = [], []
+    for x in rk[:max(TOP_N, 5)]:
+        rows.append([x["rank"], x["letter"], x["owner"], f"{_jname(ctx, x['jurisdiction'])} {x['district']}",
+                     f"L{x['level']}" if x["level"] else "?", f"{x['tower_h']:.0f}' {analysis.tower_type(x['tower_h'])}",
+                     f"{x['dist_ft']:,}", "-" if x["ground_diff_ft"] is None else f"{x['ground_diff_ft']:+d}",
+                     x["score"], x["why"]])
+        fills.append("D9F2E1" if x["rank"] <= TOP_N else None)
+    _table(doc, ["#", "Ltr", "Landlord", "Jurisdiction / district", "Level", "Tower", "Dist. to centre (ft)",
+                 "Ground vs existing (ft)", "Score", "Also note"], rows,
+           widths=[0.25, 0.35, 1.35, 0.85, 0.4, 0.8, 0.6, 0.6, 0.45, 1.45], font=7, fills=fills)
+    _p(doc, "Interpretation: the score orders outreach only (it never changes a disposition). Factors mirror the reasons "
+            "the client's SCIPs give for a top candidate - proximity to ring centre, easier zoning path, ground no lower "
+            "than the existing site, room for the compound, likely road access and fewer conditions. Access is a proxy "
+            "(assessor situs address) until the ring drive confirms it.", size=7, italic=True)
+
+
+def _height_note(doc, ctx, jk):
+    rs = [r for r in ctx.results if r.jurisdiction == jk and r.candidate_elev_ft is not None]
+    hs = sorted({r.tower_h for r in rs})
+    if len(hs) > 1 or (hs and hs[0] != ctx.tower_h):
+        _bullet(doc, f"Heights above use the existing-site value ({ctx.tower_h:.0f} ft). Candidates here need "
+                     f"{hs[0]:.0f}-{hs[-1]:.0f} ft to hold the antenna AMSL from their own ground; each parcel's use "
+                     f"permission, setback and separation were tested at its own height (parcel notes).")

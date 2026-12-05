@@ -1,6 +1,6 @@
 {
   "opp_id": "TI-OPP-35482",
-  "tower_h_ft": 135.0,
+  "tower_h_ft": 130,
   "radius_ft": 779.0,
   "rad_ft": 125.0,
   "airport_flags": [
@@ -18,7 +18,7 @@
       "label": "City of Council Bluffs, IA",
       "share": 100.0,
       "n_parcels": 20,
-      "n_pursue": 7,
+      "n_pursue": 6,
       "level": 4,
       "district_source": "Council Bluffs zoning GIS",
       "districts": {
@@ -29,8 +29,8 @@
   ],
   "dispositions": {
     "Do not pursue": 4,
-    "Unresolved": 9,
-    "Pursue": 7
+    "Unresolved": 10,
+    "Pursue": 6
   },
   "parcels": [
     {
@@ -41,7 +41,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.01
+      "in_ring_acres": 0.01,
+      "tower_h": 130,
+      "ground_ft": null
     },
     {
       "letter": "A",
@@ -51,7 +53,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.87
+      "in_ring_acres": 0.87,
+      "tower_h": 270,
+      "ground_ft": 1058
     },
     {
       "letter": "R",
@@ -61,7 +65,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 6.99
+      "in_ring_acres": 6.99,
+      "tower_h": 175,
+      "ground_ft": 1159
     },
     {
       "letter": "B",
@@ -71,7 +77,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.65
+      "in_ring_acres": 0.65,
+      "tower_h": 285,
+      "ground_ft": 1042
     },
     {
       "letter": "J",
@@ -81,7 +89,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.46
+      "in_ring_acres": 1.46,
+      "tower_h": 130,
+      "ground_ft": null
     },
     {
       "letter": "Q",
@@ -91,7 +101,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 9.2
+      "in_ring_acres": 9.2,
+      "tower_h": 135,
+      "ground_ft": 1189
     },
     {
       "letter": "B",
@@ -101,7 +113,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 3.25
+      "in_ring_acres": 3.25,
+      "tower_h": 230,
+      "ground_ft": 1094
     },
     {
       "letter": "O",
@@ -111,7 +125,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 4.27
+      "in_ring_acres": 4.27,
+      "tower_h": 170,
+      "ground_ft": 1156
     },
     {
       "letter": "F",
@@ -121,7 +137,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.01
+      "in_ring_acres": 0.01,
+      "tower_h": 130,
+      "ground_ft": null
     },
     {
       "letter": "N",
@@ -130,8 +148,10 @@
       "district": "R-1",
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
-      "disposition": "Pursue",
-      "in_ring_acres": 1.13
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.13,
+      "tower_h": 185,
+      "ground_ft": 1140
     },
     {
       "letter": "M",
@@ -140,8 +160,10 @@
       "district": "R-1",
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
-      "disposition": "Pursue",
-      "in_ring_acres": 1.04
+      "disposition": "Unresolved",
+      "in_ring_acres": 1.04,
+      "tower_h": 190,
+      "ground_ft": 1135
     },
     {
       "letter": "L",
@@ -151,7 +173,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.06
+      "in_ring_acres": 1.06,
+      "tower_h": 130,
+      "ground_ft": null
     },
     {
       "letter": "G",
@@ -161,7 +185,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 2.76
+      "in_ring_acres": 2.76,
+      "tower_h": 185,
+      "ground_ft": 1140
     },
     {
       "letter": "K",
@@ -170,8 +196,10 @@
       "district": "R-1",
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
-      "disposition": "Unresolved",
-      "in_ring_acres": 0.77
+      "disposition": "Pursue",
+      "in_ring_acres": 0.77,
+      "tower_h": 200,
+      "ground_ft": 1128
     },
     {
       "letter": "H",
@@ -181,7 +209,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 3.33
+      "in_ring_acres": 3.33,
+      "tower_h": 190,
+      "ground_ft": 1136
     },
     {
       "letter": "I",
@@ -191,7 +221,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.36
+      "in_ring_acres": 0.36,
+      "tower_h": 130,
+      "ground_ft": null
     },
     {
       "letter": "B",
@@ -201,7 +233,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 4.2
+      "in_ring_acres": 4.2,
+      "tower_h": 255,
+      "ground_ft": 1071
     },
     {
       "letter": "D",
@@ -211,7 +245,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.4
+      "in_ring_acres": 0.4,
+      "tower_h": 130,
+      "ground_ft": null
     },
     {
       "letter": "E",
@@ -221,7 +257,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.35
+      "in_ring_acres": 0.35,
+      "tower_h": 130,
+      "ground_ft": null
     },
     {
       "letter": "C",
@@ -231,10 +269,208 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.01
+      "in_ring_acres": 0.01,
+      "tower_h": 130,
+      "ground_ft": null
     }
   ],
   "towers_2mi": 20,
+  "towers_2mi_split": {
+    "constructed": 19,
+    "granted": 1,
+    "pending": 0,
+    "other": 0
+  },
+  "towers_gone_2mi": [
+    {
+      "reg": "1212594",
+      "status": "Terminated",
+      "owner": "Alltel Communications of Nebraska, Inc.",
+      "dist_ft": 43
+    },
+    {
+      "reg": "1055949",
+      "status": "Dismissed",
+      "owner": "COX COMMUNICATIONS, INC.",
+      "dist_ft": 2711
+    },
+    {
+      "reg": "1218452",
+      "status": "Terminated",
+      "owner": "Alltel Communications of Nebraska, Inc.",
+      "dist_ft": 10346
+    },
+    {
+      "reg": "1237328",
+      "status": "Dismissed",
+      "owner": "UNITED STATES CELLULAR CORPORATION",
+      "dist_ft": 10401
+    }
+  ],
+  "towers_edge": [
+    {
+      "reg": "1206685",
+      "status": "Constructed",
+      "owner": "Pottawattamie County of",
+      "dist_ft": 10830
+    },
+    {
+      "reg": "1327048",
+      "status": "Constructed",
+      "owner": "MIDAMERICAN ENERGY COMPANY",
+      "dist_ft": 11406
+    }
+  ],
+  "base_ground_ft": 1194,
+  "base_ground_src": "usgs",
+  "target_amsl": 1319.0,
+  "n_landlords_pursue": 6,
+  "ranking": [
+    {
+      "letter": "Q",
+      "owner": "ANDERSON, SHARLENE D",
+      "pin": "754329326004",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 135,
+      "score": 82,
+      "parts": {
+        "proximity": 0.83,
+        "zoning": 0.4,
+        "elevation": 0.92,
+        "room": 1.0,
+        "access": 1.0,
+        "clean": 1.0
+      },
+      "dist_ft": 134,
+      "ground_diff_ft": -5,
+      "acres": 3.27,
+      "n_pursue_parcels": 1,
+      "why": "3.3 ac buildable; borders the relo-tower parcel",
+      "rank": 1
+    },
+    {
+      "letter": "O",
+      "owner": "STUBBLEFIELD, DANIEL B-NANCY S",
+      "pin": "754329326006",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 170,
+      "score": 55,
+      "parts": {
+        "proximity": 0.34,
+        "zoning": 0.4,
+        "elevation": 0.37,
+        "room": 1.0,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 512,
+      "ground_diff_ft": -38,
+      "acres": 2.49,
+      "n_pursue_parcels": 1,
+      "why": "2.5 ac buildable; 1 condition(s)",
+      "rank": 2
+    },
+    {
+      "letter": "R",
+      "owner": "NASH, RANDALL T-CHRISTY L",
+      "pin": "754329177010",
+      "jurisdiction": "council_bluffs",
+      "district": "A-2",
+      "level": 4,
+      "tower_h": 175,
+      "score": 52,
+      "parts": {
+        "proximity": 0.33,
+        "zoning": 0.4,
+        "elevation": 0.42,
+        "room": 1.0,
+        "access": 1.0,
+        "clean": 0.32
+      },
+      "dist_ft": 520,
+      "ground_diff_ft": -35,
+      "acres": 1.95,
+      "n_pursue_parcels": 1,
+      "why": "1.9 ac buildable; 2 condition(s)",
+      "rank": 3
+    },
+    {
+      "letter": "H",
+      "owner": "SMITH, PAUL D",
+      "pin": "754329327014",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 190,
+      "score": 32,
+      "parts": {
+        "proximity": 0.21,
+        "zoning": 0.4,
+        "elevation": 0.03,
+        "room": 0.06,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 613,
+      "ground_diff_ft": -58,
+      "acres": 0.06,
+      "n_pursue_parcels": 1,
+      "why": "0.1 ac buildable; 1 condition(s)",
+      "rank": 4
+    },
+    {
+      "letter": "K",
+      "owner": "LAWLESS, KIMBERLEY K",
+      "pin": "754329327012",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 200,
+      "score": 32,
+      "parts": {
+        "proximity": 0.13,
+        "zoning": 0.4,
+        "elevation": 0.0,
+        "room": 0.24,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 679,
+      "ground_diff_ft": -66,
+      "acres": 0.24,
+      "n_pursue_parcels": 1,
+      "why": "0.2 ac buildable; 1 condition(s)",
+      "rank": 5
+    },
+    {
+      "letter": "G",
+      "owner": "BUHRMAN, WILLIAM F-LISA LYN",
+      "pin": "754329327011",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 185,
+      "score": 30,
+      "parts": {
+        "proximity": 0.09,
+        "zoning": 0.4,
+        "elevation": 0.1,
+        "room": 0.06,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 712,
+      "ground_diff_ft": -54,
+      "acres": 0.06,
+      "n_pursue_parcels": 1,
+      "why": "0.1 ac buildable; 1 condition(s)",
+      "rank": 6
+    }
+  ],
   "towers_half_mi": 1,
   "relo": null,
   "filled_inputs": {},

@@ -38,8 +38,8 @@ def main():
              "and the Evidence appendix of each .docx; human facts trace to `calibration/baselines/<site>.yaml`, a "
              "transcription of the human .docx.", "",
              "## Site-level results", "",
-             "| Site | Ring / RAD (sheet) | Tower ht | Jurisdictions (share) | Recommendation | Level | Pursue / Unres. / Do not | Human: rec. / levels |",
-             "|---|---|---|---|---|---|---|---|"]
+             "| Site | Ring / RAD (sheet) | Tower ht: existing ground / Pursue range | Jurisdictions (share) | Recommendation | Level | Pursue / Unres. / Do not | Landlords with Pursue | Human: rec. / levels |",
+             "|---|---|---|---|---|---|---|---|---|"]
     detail = []
     for site in SITES:
         sp, bp = OUT / site / "summary.json", BASE / f"{site}.yaml"
@@ -50,7 +50,7 @@ def main():
             js = [j for j in js if isinstance(j, dict)]
             hum = b["recommendation"] + " / " + (", ".join(f"{short_j(j['name'])} {j['level'] or 'none'}" for j in js) or "none")
         if not sp.exists():
-            lines.append(f"| {site} | - | - | - | **not generated** | - | - | {hum} |")
+            lines.append(f"| {site} | - | - | - | **not generated** | - | - | - | {hum} |")
             continue
         s = json.loads(sp.read_text())
         j = "; ".join(f"{x['label']} {x['share']:.0f}%" + (f" ({', '.join(f'{k} {v:.0f}%' for k, v in x['districts'].items())})"
@@ -59,8 +59,10 @@ def main():
         rec = "Proceed to SCIP" if s["proceed"] else f"Do not proceed ({s['reason']})"
         lv = ", ".join(f"{short_j(x['label'])} {x['level'] or '?'}" for x in s["jurisdictions"])
         fill = " *" if s.get("filled_inputs") else ""
-        lines.append(f"| {site} | {s['radius_ft']:,.0f}{fill} / {s['rad_ft']:,.0f} ft | {s['tower_h_ft']:.0f} ft | {j} | {rec} | {lv} | "
-                     f"{d.get('Pursue', 0)} / {d.get('Unresolved', 0)} / {d.get('Do not pursue', 0)} | {hum} |")
+        hs = sorted({p["tower_h"] for p in s["parcels"] if p["disposition"] == "Pursue" and p.get("tower_h")})
+        hr = f"{hs[0]:.0f}-{hs[-1]:.0f}" if len(hs) > 1 else (f"{hs[0]:.0f}" if hs else "-")
+        lines.append(f"| {site} | {s['radius_ft']:,.0f}{fill} / {s['rad_ft']:,.0f} ft | {s['tower_h_ft']:.0f} / {hr} ft | {j} | {rec} | {lv} | "
+                     f"{d.get('Pursue', 0)} / {d.get('Unresolved', 0)} / {d.get('Do not pursue', 0)} | {s.get('n_landlords_pursue', '-')} | {hum} |")
         if b:
             detail += compare_site(s, b)
     lines += ["", "\\* ring radius blank in the tranche sheet; filled from the client's DA/SCIP (`inputs/supplements.yaml`).", ""]
@@ -93,16 +95,20 @@ def compare_site(s, b):
         hl = h.get("level") if h else None
         out.append(f"| Level - {gj['label']} | {hl or 'none given'} | {gj['level'] or 'unknown'} | "
                    f"{'yes' if hl == gj['level'] else ('-' if hl is None else 'NO')} | {level_note(gj, hl)} |")
-    out.append(f"| Registered towers within 2 mi | {b.get('towers_2mi')}{' (' + b['towers_2mi_note'] + ')' if b.get('towers_2mi_note') else ''} | "
-               f"{s['towers_2mi']} | {'yes' if s['towers_2mi'] == b.get('towers_2mi') else 'NO'} | Generated counts current "
-               f"FCC ASR registrations (constructed + granted, dismantled/terminated excluded) on the run date; "
-               f"the human count is from the audit date. |")
+    sp = s.get("towers_2mi_split") or {}
+    gen_n = sp.get("constructed", 0) + sp.get("granted", 0) if sp else s["towers_2mi"]
+    gen_txt = (f"{gen_n} ({sp.get('constructed', 0)} constructed + {sp.get('granted', 0)} granted"
+               + (f"; {sp['pending']} pending not counted" if sp.get("pending") else "") + ")") if sp else str(gen_n)
+    out.append(f"| Constructed/granted towers within 2 mi | {b.get('towers_2mi')}{' (' + b['towers_2mi_note'] + ')' if b.get('towers_2mi_note') else ''} | "
+               f"{gen_txt} | {'yes' if gen_n == b.get('towers_2mi') else 'NO'} | {tower_note(s, b, gen_n)} |")
 
     if b.get("parcels"):
         gen = {p["pin"]: p for p in s["parcels"]}
         out += ["", "### Parcels named in the human audit", "",
-                "| Human ltr | Human owner / PIN | Current county record | Generated ltr / disposition | Note |",
-                "|---|---|---|---|---|"]
+                "| Human ltr | Human owner / PIN | Current county record | Generated ltr / disposition | Generated pursuit rank | Note |",
+                "|---|---|---|---|---|---|"]
+        rank_of = {x["letter"]: x["rank"] for x in s.get("ranking", [])}
+        n_rank = len(s.get("ranking", []))
         for ltr, hp in b["parcels"].items():
             pin = hp["pin"]
             fixed = pin
@@ -111,7 +117,7 @@ def compare_site(s, b):
                 fixed = cand[0] if cand else pin
             g = gen.get(fixed)
             if not g:
-                out.append(f"| {ltr} | {hp['owner']} / {pin} | not intersecting the ring | - | {hp.get('note', '')} |")
+                out.append(f"| {ltr} | {hp['owner']} / {pin} | not intersecting the ring | - | - | {hp.get('note', '')} |")
                 continue
             note = []
             if fixed != pin:
@@ -122,15 +128,69 @@ def compare_site(s, b):
                 note.append("owner differs (county record read on the run date)")
             if hp.get("note") and "typo" not in hp["note"]:
                 note.append(hp["note"])
-            out.append(f"| {ltr} | {hp['owner']} / {pin} | {g['owner']} | {g['letter']} / {g['disposition']} | {'; '.join(note) or 'match'} |")
+            rk = rank_of.get(g["letter"])
+            out.append(f"| {ltr} | {hp['owner']} / {pin} | {g['owner']} | {g['letter']} / {g['disposition']} | "
+                       f"{f'{rk} of {n_rank}' if rk else '-'} | {'; '.join(note) or 'match'} |")
         human_pins = {p["pin"] for p in b["parcels"].values()}
         extra = [p for p in s["parcels"] if p["pin"] not in human_pins]
         out += ["", f"The generated audit lists every parcel intersecting the ring ({len(s['parcels'])}); "
                     f"{len(extra)} are not named in the human audit (often further parcels of owners the human grouped "
                     f"as '+ other property', or small residential lots the human did not list)."]
+    if b.get("scip"):
+        out += scip_check(s, b["scip"])
     out += ["", "### Errors visible in the human audit itself", ""]
     out += [f"- {x}" for x in b.get("human_issues", [])] or ["- none noted"]
     out.append("")
+    return out
+
+
+def tower_note(s, b, gen_n):
+    """Explain a count difference from the registrations around the 2-mile line and the ones no longer active."""
+    bits = ["Generated: FCC ASR weekly file on the run date, counting Constructed and Granted (as the DA training "
+            "says: 'If it says terminated or canceled, do not count it')."]
+    gone, edge = s.get("towers_gone_2mi") or [], s.get("towers_edge") or []
+    h = b.get("towers_2mi")
+    if h is not None and h != gen_n:
+        if gone:
+            bits.append(f"{len(gone)} registration(s) inside 2 mi are now " +
+                        ", ".join(sorted({t['status'].lower() for t in gone})) +
+                        " - a human count that included them, or was made before the status changed, is higher.")
+        if edge:
+            bits.append(f"{len(edge)} live registration(s) sit just outside 2 mi (" +
+                        ", ".join(f"{t['dist_ft'] / 5280:.2f} mi" for t in edge) +
+                        ") - the human ASR search uses 3.2 km (1.99 mi) around DMS-rounded coordinates, so boundary "
+                        "towers can fall either way.")
+        if not gone and not edge:
+            bits.append("No boundary or retired registration explains the gap; the human list may be incomplete.")
+    return " ".join(bits)
+
+
+def scip_check(s, sc):
+    """Check the tower-height formula against the client's own SCIP for this ring."""
+    import math
+    r5 = lambda x: 5 * math.ceil(x / 5)  # noqa: E731
+    out = ["", "### Tower height formula vs. the client's SCIP", "",
+           f"SCIP: existing ground {sc['existing_ground_ft']} ft + requested RAD {sc['requested_rad_ft']} ft = target AMSL "
+           f"{sc['target_amsl']} ft. Generated audit used existing ground {s.get('base_ground_ft')} ft "
+           f"({'input' if s.get('base_ground_src') == 'input' else 'USGS'}), target {s.get('target_amsl')} ft.", "",
+           "| SCIP candidate | In ring | SCIP ground / RAD / tower | Formula from SCIP ground | Generated letter / disposition / tower / rank | Agree? |",
+           "|---|---|---|---|---|---|"]
+    gen = {}
+    for p in s["parcels"]:
+        gen.setdefault(norm_owner(p["owner"]), []).append(p)
+    rank_of = {x["letter"]: x["rank"] for x in s.get("ranking", [])}
+    for c in sc["candidates"]:
+        f_rad = r5(sc["target_amsl"] - c["ground_ft"])
+        ok = f_rad == c["rad_ft"] and f_rad + 5 == c["tower_h"]
+        ps = gen.get(norm_owner(c["county_owner"]), [])
+        best = sorted(ps, key=lambda p: {"Pursue": 0, "Unresolved": 1}.get(p["disposition"], 2))[:1]
+        g = (f"{best[0]['letter']} / {best[0]['disposition']} / {best[0].get('tower_h') or '-'} ft / "
+             f"rank {rank_of.get(best[0]['letter'], '-')}") if best else "not in ring"
+        out.append(f"| {c['owner']} | {'yes' if c['in_ring'] else 'no'} | {c['ground_ft']} / {c['rad_ft']} / {c['tower_h']} ft | "
+                   f"RAD {f_rad}, tower {f_rad + 5} ft | {g} | {'formula reproduces SCIP' if ok else 'formula differs'} |")
+    out += ["", "The formula (RAD = target AMSL - candidate ground, rounded up to 5 ft; tower = RAD + 5 ft) reproduces "
+                "the SCIP's numbers; the generated tower height at a parcel differs from the SCIP only through the ground "
+                "value (USGS 3DEP at the generated buildable point vs. Google Earth at the SCIP's chosen point)."]
     return out
 
 

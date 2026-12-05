@@ -17,6 +17,8 @@ no keys. Parcel records also carry zoning fields, which are used as a cross-chec
 | Spatial queries + caching | code | feature counts + retrieval date in evidence log | source down -> cached copy (dated) or a "Data source problem" Unresolved row in the DA |
 | Jurisdiction / district per parcel | code (max-overlap join) | spatial layer vs parcel attribute | disagreement printed in the parcel table |
 | Rule application, setbacks, separation, fit | code (shapely, UTM 15N) | hand-checked on 35820 against the human DA | assumptions table; edge cases -> Unresolved, not Pursue |
+| Tower height per candidate | code (the client's SCIP formula) | the formula reproduces 13 of 14 SCIP candidates (`calibration/scip_formula_check.md`) | ground unavailable -> base height kept, with a note; fails only because the ground is lower -> Unresolved (a question for RF) |
+| Primary pursuit ranking | code (weighted factors, shown with their values) | 43986: every candidate in the client's SCIP is checked against the generated rank | the ranking orders outreach only; it never changes a disposition |
 | Zoning knowledge base (kb/*.yaml) | **written by a human with an AI coding agent** | `kb-check` re-finds every quoted anchor in the source text (43/43 pass) | anchor not found -> quote marked "NO" in the evidence table + CLI warning |
 | Council Bluffs ordinance capture | **human** (copy from rendered page) | same anchor check against the saved text | stale capture -> re-capture; date stamped in the file |
 | Narrative text | code templates | - | no model at run time, so no invented facts |
@@ -35,6 +37,9 @@ drafting the KB from the ordinance text, with every quote machine-verified again
 * **Oakland has no public zoning map** (the client's DA got it by e-mail from the City Clerk). The rules are in the
   KB; each Oakland parcel is Unresolved with both paths stated (M-1 by right = Level 2; elsewhere a Council special
   use or text amendment = Level 4) and "request the map" as the next step.
+* **Publishers change schemas without notice.** On 2026-12-04 the county dropped `NETACRES`, `CityCode` and
+  `PARCELAREA` from the parcel layer, and every query that asked for them failed. Queries now request only the
+  fields the layer still publishes and name the dropped ones in the evidence. Acreage falls back to the GIS area.
 * **Unknown municipality** inside a ring -> parcels go Unresolved with "obtain ordinance" as the next step.
 * Network loss -> `--mode offline` serves cached responses; each evidence row says when it was retrieved.
 
@@ -49,7 +54,8 @@ both at full tower height and at the district yard setback, and parcels that onl
 carry the condition "needs an engineered fall-zone letter".
 
 ## e. Left unfinished / next
-* Road access/frontage is assumed, not tested (county road layers exist; next step is a frontage check).
+* Road access/frontage is assumed, not tested. The ranking uses a situs address as a stand-in for frontage; the next
+  step is a frontage check against a county road layer.
 * Council Bluffs, Oakland and county rules only; other Pottawattamie cities (Carter Lake, Crescent, ...) need KB files.
 * Calibration: the human audits are a reference, not ground truth (the client confirmed 35820 has errors);
   `calibration/comparison.md` states for each difference which side the evidence supports.

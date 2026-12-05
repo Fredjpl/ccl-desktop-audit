@@ -8,6 +8,16 @@ Coverage: City of Council Bluffs, City of Oakland and unincorporated Pottawattam
 Rings that touch another municipality still run; parcels there come out **Unresolved** with the missing ordinance
 named. The report layout follows the client's most recent DA template (TI-OPP-43986, May 2026).
 
+Each audit also gives:
+- **Primary pursuit candidates**: Pursue landlords ranked by proximity, zoning path, ground elevation, room,
+  likely access and number of conditions. The ranking orders outreach only.
+- **A tower height per candidate**, computed with the client's SCIP formula. Target AMSL = existing ground + RAD.
+  At each candidate, RAD = target - candidate ground, rounded up to 5 ft, and the tower is RAD + 5 ft.
+  Each candidate is tested at its own height.
+- **Tower counts within 2 mi and 0.5 mi**, split into constructed / granted / pending.
+
+Changes per version, and the reason for each, are in [HISTORY.md](HISTORY.md).
+
 ## Setup
 
 Python 3.11+. No API keys, accounts or paid services.
@@ -38,7 +48,9 @@ python -m venv .venv
 
 `--supplements inputs/supplements.yaml` (default) fills cells that are **blank** in the sheet from a named client
 document (e.g. 43986's ring radius from its DA/SCIP); it never overrides a value in the sheet, and every fill is
-shown in the report header and the evidence appendix. `validate` prints each fill.
+shown in the report header and the evidence appendix. `validate` prints each fill. A supplement or sheet column
+`Existing Ground Elevation (AMSL)` sets the existing-site ground used for the target antenna AMSL. When neither
+is given, the USGS elevation at ring centre is used.
 
 `--mode auto|refresh|offline` (before the sub-command) controls the cache: `auto` reuses cached API responses,
 `refresh` re-queries everything, `offline` never touches the network (for a demo with bad Wi-Fi).
@@ -73,11 +85,12 @@ da/inputs.py       spreadsheet loading + validation
 da/sources/        cached HTTP, ArcGIS queries, FCC ASR parser, USGS elevation
 da/zoning_kb.py    loads kb/*.yaml and verifies each quoted anchor against the source text
 da/analysis.py     jurisdiction/district per parcel, rule application, buildable-area geometry, dispositions
-da/pipeline.py     orchestration, evidence log, site-level conclusions
+da/pipeline.py     orchestration, evidence log, per-candidate tower height, site-level conclusions
+da/ranking.py      primary pursuit ranking of Pursue landlords
 da/maps.py         map rendering
 da/report.py       .docx writer
 kb/                zoning knowledge base (one YAML per jurisdiction)
-calibration/       human baselines + comparison script
+calibration/       human baselines, comparison script, SCIP tower-height formula check
 ```
 
 ## Adding a jurisdiction

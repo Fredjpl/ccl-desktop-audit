@@ -1,12 +1,12 @@
 {
   "opp_id": "TI-OPP-43986",
-  "tower_h_ft": 225.0,
+  "tower_h_ft": 220,
   "radius_ft": 3281.0,
   "rad_ft": 215.0,
   "airport_flags": [
     {
       "airport": "-",
-      "text": "Tower height 225 ft > 200 ft AGL: FAA Form 7460-1 notice required (14 CFR 77.9(a)) regardless of airports."
+      "text": "Tower height 220 ft > 200 ft AGL: FAA Form 7460-1 notice required (14 CFR 77.9(a)) regardless of airports."
     }
   ],
   "proceed": true,
@@ -51,7 +51,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 12.02
+      "in_ring_acres": 12.02,
+      "tower_h": 310,
+      "ground_ft": 1181
     },
     {
       "letter": "H",
@@ -61,7 +63,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 1.07
+      "in_ring_acres": 1.07,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "G",
@@ -71,7 +75,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 3.38
+      "in_ring_acres": 3.38,
+      "tower_h": 280,
+      "ground_ft": 1210
     },
     {
       "letter": "L",
@@ -81,7 +87,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.35
+      "in_ring_acres": 0.35,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "L",
@@ -91,7 +99,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 11.9
+      "in_ring_acres": 11.9,
+      "tower_h": 255,
+      "ground_ft": 1240
     },
     {
       "letter": "L",
@@ -101,7 +111,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 2.01
+      "in_ring_acres": 2.01,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "D",
@@ -111,7 +123,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 7.56
+      "in_ring_acres": 7.56,
+      "tower_h": 295,
+      "ground_ft": 1195
     },
     {
       "letter": "I",
@@ -121,7 +135,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 6.36
+      "in_ring_acres": 6.36,
+      "tower_h": 235,
+      "ground_ft": 1253
     },
     {
       "letter": "D",
@@ -131,7 +147,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 8.76
+      "in_ring_acres": 8.76,
+      "tower_h": 265,
+      "ground_ft": 1248
     },
     {
       "letter": "N",
@@ -141,7 +159,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 18.26
+      "in_ring_acres": 18.26,
+      "tower_h": 240,
+      "ground_ft": 1251
     },
     {
       "letter": "M",
@@ -151,7 +171,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 14.65
+      "in_ring_acres": 14.65,
+      "tower_h": 280,
+      "ground_ft": 1208
     },
     {
       "letter": "K",
@@ -161,7 +183,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 1.42
+      "in_ring_acres": 1.42,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "L",
@@ -171,7 +195,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 18.7
+      "in_ring_acres": 18.7,
+      "tower_h": 280,
+      "ground_ft": 1211
     },
     {
       "letter": "N",
@@ -181,7 +207,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 38.55
+      "in_ring_acres": 38.55,
+      "tower_h": 270,
+      "ground_ft": 1218
     },
     {
       "letter": "M",
@@ -191,7 +219,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 3.89
+      "in_ring_acres": 3.89,
+      "tower_h": 305,
+      "ground_ft": 1193
     },
     {
       "letter": "N",
@@ -201,7 +231,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 18.31
+      "in_ring_acres": 18.31,
+      "tower_h": 320,
+      "ground_ft": 1172
     },
     {
       "letter": "P",
@@ -211,7 +243,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 28.72
+      "in_ring_acres": 28.72,
+      "tower_h": 250,
+      "ground_ft": 1241
     },
     {
       "letter": "P",
@@ -221,7 +255,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 39.69
+      "in_ring_acres": 39.69,
+      "tower_h": 255,
+      "ground_ft": 1237
     },
     {
       "letter": "U",
@@ -231,7 +267,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.52
+      "in_ring_acres": 0.52,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "Q",
@@ -241,7 +279,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 27.76
+      "in_ring_acres": 27.76,
+      "tower_h": 265,
+      "ground_ft": 1223
     },
     {
       "letter": "Q",
@@ -251,7 +291,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 26.23
+      "in_ring_acres": 26.23,
+      "tower_h": 275,
+      "ground_ft": 1221
     },
     {
       "letter": "P",
@@ -261,7 +303,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 9.38
+      "in_ring_acres": 9.38,
+      "tower_h": 325,
+      "ground_ft": 1167
     },
     {
       "letter": "P",
@@ -271,7 +315,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 18.69
+      "in_ring_acres": 18.69,
+      "tower_h": 325,
+      "ground_ft": 1164
     },
     {
       "letter": "P",
@@ -281,7 +327,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 3.92
+      "in_ring_acres": 3.92,
+      "tower_h": 335,
+      "ground_ft": 1159
     },
     {
       "letter": "S",
@@ -291,7 +339,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 2.81
+      "in_ring_acres": 2.81,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "R",
@@ -301,7 +351,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 6.71
+      "in_ring_acres": 6.71,
+      "tower_h": 310,
+      "ground_ft": 1178
     },
     {
       "letter": "R",
@@ -311,7 +363,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 2.62
+      "in_ring_acres": 2.62,
+      "tower_h": 280,
+      "ground_ft": 1222
     },
     {
       "letter": "S",
@@ -321,7 +375,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 1.06
+      "in_ring_acres": 1.06,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HV",
@@ -331,7 +387,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.03
+      "in_ring_acres": 0.03,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HW",
@@ -341,7 +399,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.12
+      "in_ring_acres": 0.12,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GK",
@@ -351,7 +411,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.0
+      "in_ring_acres": 0.0,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GR",
@@ -361,7 +423,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.06
+      "in_ring_acres": 0.06,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HD",
@@ -371,7 +435,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 315,
+      "ground_ft": 1174
     },
     {
       "letter": "GY",
@@ -381,7 +447,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.23
+      "in_ring_acres": 0.23,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HM",
@@ -391,7 +459,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 5.69
+      "in_ring_acres": 5.69,
+      "tower_h": 360,
+      "ground_ft": 1131
     },
     {
       "letter": "IA",
@@ -401,7 +471,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.88
+      "in_ring_acres": 1.88,
+      "tower_h": 295,
+      "ground_ft": 1193
     },
     {
       "letter": "B",
@@ -411,7 +483,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 5.21
+      "in_ring_acres": 5.21,
+      "tower_h": 295,
+      "ground_ft": 1193
     },
     {
       "letter": "HX",
@@ -421,7 +495,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 4.33
+      "in_ring_acres": 4.33,
+      "tower_h": 295,
+      "ground_ft": 1194
     },
     {
       "letter": "HZ",
@@ -431,7 +507,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 4.85
+      "in_ring_acres": 4.85,
+      "tower_h": 285,
+      "ground_ft": 1203
     },
     {
       "letter": "HZ",
@@ -441,7 +519,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 3.31
+      "in_ring_acres": 3.31,
+      "tower_h": 305,
+      "ground_ft": 1187
     },
     {
       "letter": "EM",
@@ -451,7 +531,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.01
+      "in_ring_acres": 0.01,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EQ",
@@ -461,7 +543,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.05
+      "in_ring_acres": 0.05,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "ER",
@@ -471,7 +555,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.14
+      "in_ring_acres": 0.14,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EN",
@@ -481,7 +567,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EI",
@@ -491,7 +579,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.95
+      "in_ring_acres": 0.95,
+      "tower_h": 340,
+      "ground_ft": 1152
     },
     {
       "letter": "EJ",
@@ -501,7 +591,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.55
+      "in_ring_acres": 0.55,
+      "tower_h": 355,
+      "ground_ft": 1135
     },
     {
       "letter": "D",
@@ -511,7 +603,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.36
+      "in_ring_acres": 0.36,
+      "tower_h": 355,
+      "ground_ft": 1135
     },
     {
       "letter": "ED",
@@ -521,7 +615,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.04
+      "in_ring_acres": 0.04,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EB",
@@ -531,7 +627,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.09
+      "in_ring_acres": 0.09,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DX",
@@ -541,7 +639,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.14
+      "in_ring_acres": 0.14,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DX",
@@ -551,7 +651,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DV",
@@ -561,7 +663,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EI",
@@ -571,7 +675,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.45
+      "in_ring_acres": 0.45,
+      "tower_h": 315,
+      "ground_ft": 1174
     },
     {
       "letter": "DZ",
@@ -581,7 +687,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.45
+      "in_ring_acres": 0.45,
+      "tower_h": 295,
+      "ground_ft": 1196
     },
     {
       "letter": "GS",
@@ -591,7 +699,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EE",
@@ -601,7 +711,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EC",
@@ -611,7 +723,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.58
+      "in_ring_acres": 0.58,
+      "tower_h": 320,
+      "ground_ft": 1172
     },
     {
       "letter": "D",
@@ -621,7 +735,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.39
+      "in_ring_acres": 0.39,
+      "tower_h": 365,
+      "ground_ft": 1127
     },
     {
       "letter": "EJ",
@@ -631,7 +747,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EF",
@@ -641,7 +759,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.39
+      "in_ring_acres": 0.39,
+      "tower_h": 340,
+      "ground_ft": 1149
     },
     {
       "letter": "DH",
@@ -651,7 +771,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.0
+      "in_ring_acres": 0.0,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DG",
@@ -661,7 +783,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.02
+      "in_ring_acres": 0.02,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DC",
@@ -671,7 +795,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.02
+      "in_ring_acres": 0.02,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DA",
@@ -681,7 +807,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.09
+      "in_ring_acres": 0.09,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CY",
@@ -691,7 +819,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.09
+      "in_ring_acres": 0.09,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DR",
@@ -701,7 +831,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.08
+      "in_ring_acres": 0.08,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DR",
@@ -711,7 +843,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.3
+      "in_ring_acres": 0.3,
+      "tower_h": 340,
+      "ground_ft": 1151
     },
     {
       "letter": "DQ",
@@ -721,7 +855,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.23
+      "in_ring_acres": 0.23,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DM",
@@ -731,7 +867,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.55
+      "in_ring_acres": 0.55,
+      "tower_h": 340,
+      "ground_ft": 1148
     },
     {
       "letter": "DD",
@@ -741,7 +879,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.67
+      "in_ring_acres": 0.67,
+      "tower_h": 335,
+      "ground_ft": 1153
     },
     {
       "letter": "L",
@@ -751,7 +891,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.21
+      "in_ring_acres": 0.21,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DT",
@@ -761,7 +903,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.21
+      "in_ring_acres": 0.21,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EJ",
@@ -771,7 +915,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GG",
@@ -781,7 +927,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DO",
@@ -791,7 +939,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.15
+      "in_ring_acres": 0.15,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DN",
@@ -801,7 +951,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.23
+      "in_ring_acres": 0.23,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DL",
@@ -811,7 +963,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.15
+      "in_ring_acres": 0.15,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DF",
@@ -821,7 +975,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CZ",
@@ -831,7 +987,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.31
+      "in_ring_acres": 0.31,
+      "tower_h": 350,
+      "ground_ft": 1141
     },
     {
       "letter": "DF",
@@ -841,7 +999,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DF",
@@ -851,7 +1011,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DM",
@@ -861,7 +1023,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.44
+      "in_ring_acres": 0.44,
+      "tower_h": 345,
+      "ground_ft": 1147
     },
     {
       "letter": "DM",
@@ -871,7 +1035,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EA",
@@ -881,7 +1047,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.31
+      "in_ring_acres": 0.31,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DS",
@@ -891,7 +1059,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 2.54
+      "in_ring_acres": 2.54,
+      "tower_h": 330,
+      "ground_ft": 1162
     },
     {
       "letter": "DP",
@@ -901,7 +1071,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.95
+      "in_ring_acres": 0.95,
+      "tower_h": 295,
+      "ground_ft": 1196
     },
     {
       "letter": "DK",
@@ -911,7 +1083,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.57
+      "in_ring_acres": 0.57,
+      "tower_h": 305,
+      "ground_ft": 1187
     },
     {
       "letter": "DB",
@@ -921,7 +1095,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.44
+      "in_ring_acres": 0.44,
+      "tower_h": 310,
+      "ground_ft": 1181
     },
     {
       "letter": "DE",
@@ -931,7 +1107,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.4
+      "in_ring_acres": 0.4,
+      "tower_h": 305,
+      "ground_ft": 1186
     },
     {
       "letter": "DU",
@@ -941,7 +1119,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.87
+      "in_ring_acres": 0.87,
+      "tower_h": 320,
+      "ground_ft": 1171
     },
     {
       "letter": "DJ",
@@ -951,7 +1131,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.54
+      "in_ring_acres": 1.54,
+      "tower_h": 330,
+      "ground_ft": 1159
     },
     {
       "letter": "CR",
@@ -961,7 +1143,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CN",
@@ -971,7 +1155,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CJ",
@@ -981,7 +1167,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CF",
@@ -991,7 +1179,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.14
+      "in_ring_acres": 0.14,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CD",
@@ -1001,7 +1191,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.12
+      "in_ring_acres": 0.12,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DN",
@@ -1011,7 +1203,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.1
+      "in_ring_acres": 0.1,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BU",
@@ -1021,7 +1215,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.23
+      "in_ring_acres": 0.23,
+      "tower_h": 355,
+      "ground_ft": 1137
     },
     {
       "letter": "CS",
@@ -1031,7 +1227,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.23
+      "in_ring_acres": 0.23,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CV",
@@ -1041,7 +1239,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CQ",
@@ -1051,7 +1251,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.43
+      "in_ring_acres": 0.43,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CO",
@@ -1061,7 +1263,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.34
+      "in_ring_acres": 0.34,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CL",
@@ -1071,7 +1275,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.3
+      "in_ring_acres": 0.3,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CG",
@@ -1081,7 +1287,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.64
+      "in_ring_acres": 0.64,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CB",
@@ -1091,7 +1299,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.23
+      "in_ring_acres": 0.23,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BX",
@@ -1101,7 +1311,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.26
+      "in_ring_acres": 0.26,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BT",
@@ -1111,7 +1323,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.34
+      "in_ring_acres": 0.34,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CC",
@@ -1121,7 +1335,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BY",
@@ -1131,7 +1347,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BS",
@@ -1141,7 +1359,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.09
+      "in_ring_acres": 0.09,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CU",
@@ -1151,7 +1371,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CM",
@@ -1161,7 +1383,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.26
+      "in_ring_acres": 0.26,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CW",
@@ -1171,7 +1395,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CX",
@@ -1181,7 +1407,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.21
+      "in_ring_acres": 0.21,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CM",
@@ -1191,7 +1419,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 2.45
+      "in_ring_acres": 2.45,
+      "tower_h": 315,
+      "ground_ft": 1177
     },
     {
       "letter": "X",
@@ -1201,7 +1431,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CK",
@@ -1211,7 +1443,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.34
+      "in_ring_acres": 0.34,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CE",
@@ -1221,7 +1455,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.21
+      "in_ring_acres": 0.21,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BZ",
@@ -1231,7 +1467,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.46
+      "in_ring_acres": 0.46,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BW",
@@ -1241,7 +1479,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.93
+      "in_ring_acres": 0.93,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FW",
@@ -1251,7 +1491,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FE",
@@ -1261,7 +1503,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.11
+      "in_ring_acres": 0.11,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FH",
@@ -1271,7 +1515,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.25
+      "in_ring_acres": 0.25,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FO",
@@ -1281,7 +1527,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.26
+      "in_ring_acres": 0.26,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FR",
@@ -1291,7 +1539,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.02
+      "in_ring_acres": 0.02,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GG",
@@ -1301,7 +1551,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.39
+      "in_ring_acres": 0.39,
+      "tower_h": 305,
+      "ground_ft": 1186
     },
     {
       "letter": "GS",
@@ -1311,7 +1563,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GS",
@@ -1321,7 +1575,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GS",
@@ -1331,7 +1587,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FX",
@@ -1341,7 +1599,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GB",
@@ -1351,7 +1611,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.15
+      "in_ring_acres": 0.15,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GE",
@@ -1361,7 +1623,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GJ",
@@ -1371,7 +1635,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.26
+      "in_ring_acres": 0.26,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EV",
@@ -1381,7 +1647,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.26
+      "in_ring_acres": 0.26,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FA",
@@ -1391,7 +1659,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.26
+      "in_ring_acres": 0.26,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FD",
@@ -1401,7 +1671,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.27
+      "in_ring_acres": 0.27,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EP",
@@ -1411,7 +1683,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "A",
@@ -1421,7 +1695,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EU",
@@ -1431,7 +1707,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EZ",
@@ -1441,7 +1719,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EW",
@@ -1451,7 +1731,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FS",
@@ -1461,7 +1743,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FL",
@@ -1471,7 +1755,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FF",
@@ -1481,7 +1767,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FC",
@@ -1491,7 +1779,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GB",
@@ -1501,7 +1791,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.02
+      "in_ring_acres": 0.02,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FU",
@@ -1511,7 +1803,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FZ",
@@ -1521,7 +1815,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FG",
@@ -1531,7 +1827,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FM",
@@ -1541,7 +1839,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FT",
@@ -1551,7 +1851,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HE",
@@ -1561,7 +1863,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.24
+      "in_ring_acres": 0.24,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HA",
@@ -1571,7 +1875,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.14
+      "in_ring_acres": 0.14,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GO",
@@ -1581,7 +1887,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GH",
@@ -1591,7 +1899,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.29
+      "in_ring_acres": 0.29,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GC",
@@ -1601,7 +1911,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.27
+      "in_ring_acres": 0.27,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GP",
@@ -1611,7 +1923,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.3
+      "in_ring_acres": 0.3,
+      "tower_h": 270,
+      "ground_ft": 1218
     },
     {
       "letter": "HB",
@@ -1621,7 +1935,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.8
+      "in_ring_acres": 0.8,
+      "tower_h": 285,
+      "ground_ft": 1203
     },
     {
       "letter": "HK",
@@ -1631,7 +1947,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.35
+      "in_ring_acres": 0.35,
+      "tower_h": 280,
+      "ground_ft": 1211
     },
     {
       "letter": "GZ",
@@ -1641,7 +1959,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HC",
@@ -1651,7 +1971,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.27
+      "in_ring_acres": 0.27,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HK",
@@ -1661,7 +1983,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.3
+      "in_ring_acres": 1.3,
+      "tower_h": 305,
+      "ground_ft": 1183
     },
     {
       "letter": "HU",
@@ -1671,7 +1995,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.32
+      "in_ring_acres": 0.32,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HF",
@@ -1681,7 +2007,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.25
+      "in_ring_acres": 0.25,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GW",
@@ -1691,7 +2019,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GV",
@@ -1701,7 +2031,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.39
+      "in_ring_acres": 0.39,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "D",
@@ -1711,7 +2043,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 3.85
+      "in_ring_acres": 3.85,
+      "tower_h": 325,
+      "ground_ft": 1163
     },
     {
       "letter": "D",
@@ -1721,7 +2055,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.53
+      "in_ring_acres": 0.53,
+      "tower_h": 300,
+      "ground_ft": 1188
     },
     {
       "letter": "HA",
@@ -1731,7 +2067,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.21
+      "in_ring_acres": 0.21,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GV",
@@ -1741,7 +2079,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.1
+      "in_ring_acres": 0.1,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "D",
@@ -1751,7 +2091,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.52
+      "in_ring_acres": 0.52,
+      "tower_h": 345,
+      "ground_ft": 1144
     },
     {
       "letter": "EK",
@@ -1761,7 +2103,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.23
+      "in_ring_acres": 0.23,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EO",
@@ -1771,7 +2115,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.32
+      "in_ring_acres": 0.32,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EO",
@@ -1781,7 +2127,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.43
+      "in_ring_acres": 0.43,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "ET",
@@ -1791,7 +2139,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.45
+      "in_ring_acres": 0.45,
+      "tower_h": 305,
+      "ground_ft": 1183
     },
     {
       "letter": "EY",
@@ -1801,7 +2151,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.26
+      "in_ring_acres": 0.26,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EX",
@@ -1811,7 +2163,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.53
+      "in_ring_acres": 1.53,
+      "tower_h": 305,
+      "ground_ft": 1183
     },
     {
       "letter": "EJ",
@@ -1821,7 +2175,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.48
+      "in_ring_acres": 0.48,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FQ",
@@ -1831,7 +2187,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FK",
@@ -1841,7 +2199,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.73
+      "in_ring_acres": 0.73,
+      "tower_h": 295,
+      "ground_ft": 1194
     },
     {
       "letter": "FY",
@@ -1851,7 +2211,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.35
+      "in_ring_acres": 0.35,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GF",
@@ -1861,7 +2223,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.21
+      "in_ring_acres": 0.21,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "D",
@@ -1871,7 +2235,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.35
+      "in_ring_acres": 1.35,
+      "tower_h": 355,
+      "ground_ft": 1136
     },
     {
       "letter": "EF",
@@ -1881,7 +2247,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.24
+      "in_ring_acres": 0.24,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EJ",
@@ -1891,7 +2259,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 3.55
+      "in_ring_acres": 3.55,
+      "tower_h": 300,
+      "ground_ft": 1191
     },
     {
       "letter": "GL",
@@ -1901,7 +2271,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GI",
@@ -1911,7 +2283,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.23
+      "in_ring_acres": 0.23,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GD",
@@ -1921,7 +2295,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.77
+      "in_ring_acres": 0.77,
+      "tower_h": 270,
+      "ground_ft": 1220
     },
     {
       "letter": "FN",
@@ -1931,7 +2307,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 2.77
+      "in_ring_acres": 2.77,
+      "tower_h": 260,
+      "ground_ft": 1229
     },
     {
       "letter": "HX",
@@ -1941,7 +2319,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.24
+      "in_ring_acres": 1.24,
+      "tower_h": 320,
+      "ground_ft": 1171
     },
     {
       "letter": "HT",
@@ -1951,7 +2331,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.24
+      "in_ring_acres": 1.24,
+      "tower_h": 340,
+      "ground_ft": 1150
     },
     {
       "letter": "HU",
@@ -1961,7 +2343,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 3.02
+      "in_ring_acres": 3.02,
+      "tower_h": 280,
+      "ground_ft": 1212
     },
     {
       "letter": "HG",
@@ -1971,7 +2355,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HH",
@@ -1981,7 +2367,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HI",
@@ -1991,7 +2379,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.24
+      "in_ring_acres": 0.24,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HJ",
@@ -2001,7 +2391,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HL",
@@ -2011,7 +2403,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HN",
@@ -2021,7 +2415,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.91
+      "in_ring_acres": 1.91,
+      "tower_h": 255,
+      "ground_ft": 1236
     },
     {
       "letter": "HU",
@@ -2031,7 +2427,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 7.12
+      "in_ring_acres": 7.12,
+      "tower_h": 290,
+      "ground_ft": 1200
     },
     {
       "letter": "HP",
@@ -2041,7 +2439,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.56
+      "in_ring_acres": 0.56,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GN",
@@ -2051,7 +2451,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.57
+      "in_ring_acres": 0.57,
+      "tower_h": 255,
+      "ground_ft": 1237
     },
     {
       "letter": "DW",
@@ -2061,7 +2463,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 2.98
+      "in_ring_acres": 2.98,
+      "tower_h": 315,
+      "ground_ft": 1177
     },
     {
       "letter": "EH",
@@ -2071,7 +2475,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.09
+      "in_ring_acres": 1.09,
+      "tower_h": 315,
+      "ground_ft": 1174
     },
     {
       "letter": "DY",
@@ -2081,7 +2487,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 4.02
+      "in_ring_acres": 4.02,
+      "tower_h": 285,
+      "ground_ft": 1203
     },
     {
       "letter": "DW",
@@ -2091,7 +2499,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.67
+      "in_ring_acres": 0.67,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DW",
@@ -2101,7 +2511,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 8.74
+      "in_ring_acres": 8.74,
+      "tower_h": 320,
+      "ground_ft": 1174
     },
     {
       "letter": "DY",
@@ -2111,7 +2523,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 8.65
+      "in_ring_acres": 8.65,
+      "tower_h": 305,
+      "ground_ft": 1186
     },
     {
       "letter": "CM",
@@ -2121,7 +2535,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.31
+      "in_ring_acres": 0.31,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CT",
@@ -2131,7 +2547,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.28
+      "in_ring_acres": 0.28,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CP",
@@ -2141,7 +2559,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.28
+      "in_ring_acres": 0.28,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CI",
@@ -2151,7 +2571,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.28
+      "in_ring_acres": 0.28,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "CA",
@@ -2161,7 +2583,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.28
+      "in_ring_acres": 0.28,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BV",
@@ -2171,7 +2595,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.29
+      "in_ring_acres": 0.29,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "DY",
@@ -2181,7 +2607,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.79
+      "in_ring_acres": 1.79,
+      "tower_h": 260,
+      "ground_ft": 1230
     },
     {
       "letter": "DY",
@@ -2191,7 +2619,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.32
+      "in_ring_acres": 0.32,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GQ",
@@ -2201,7 +2631,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.12
+      "in_ring_acres": 0.12,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GM",
@@ -2211,7 +2643,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GT",
@@ -2221,7 +2655,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.23
+      "in_ring_acres": 0.23,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GU",
@@ -2231,7 +2667,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "GA",
@@ -2241,7 +2679,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.81
+      "in_ring_acres": 0.81,
+      "tower_h": 255,
+      "ground_ft": 1236
     },
     {
       "letter": "DI",
@@ -2251,7 +2691,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 9.11
+      "in_ring_acres": 9.11,
+      "tower_h": 225,
+      "ground_ft": 1267
     },
     {
       "letter": "J",
@@ -2261,7 +2703,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.61
+      "in_ring_acres": 0.61,
+      "tower_h": 225,
+      "ground_ft": 1266
     },
     {
       "letter": "A",
@@ -2271,7 +2715,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.2
+      "in_ring_acres": 1.2,
+      "tower_h": 225,
+      "ground_ft": 1265
     },
     {
       "letter": "F",
@@ -2281,7 +2727,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.44
+      "in_ring_acres": 0.44,
+      "tower_h": 225,
+      "ground_ft": 1267
     },
     {
       "letter": "DY",
@@ -2291,7 +2739,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.33
+      "in_ring_acres": 0.33,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HQ",
@@ -2301,7 +2751,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.28
+      "in_ring_acres": 1.28,
+      "tower_h": 230,
+      "ground_ft": 1258
     },
     {
       "letter": "FI",
@@ -2311,7 +2763,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 4.04
+      "in_ring_acres": 4.04,
+      "tower_h": 245,
+      "ground_ft": 1244
     },
     {
       "letter": "EG",
@@ -2321,7 +2775,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 3.84
+      "in_ring_acres": 3.84,
+      "tower_h": 285,
+      "ground_ft": 1203
     },
     {
       "letter": "GX",
@@ -2331,7 +2787,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.89
+      "in_ring_acres": 0.89,
+      "tower_h": 250,
+      "ground_ft": 1240
     },
     {
       "letter": "O",
@@ -2341,7 +2799,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.01
+      "in_ring_acres": 0.01,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "HO",
@@ -2351,7 +2811,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.71
+      "in_ring_acres": 0.71,
+      "tower_h": 250,
+      "ground_ft": 1239
     },
     {
       "letter": "HR",
@@ -2361,7 +2823,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.52
+      "in_ring_acres": 0.52,
+      "tower_h": 250,
+      "ground_ft": 1240
     },
     {
       "letter": "HS",
@@ -2371,7 +2835,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.39
+      "in_ring_acres": 0.39,
+      "tower_h": 250,
+      "ground_ft": 1239
     },
     {
       "letter": "HY",
@@ -2381,7 +2847,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 4.34
+      "in_ring_acres": 4.34,
+      "tower_h": 235,
+      "ground_ft": 1254
     },
     {
       "letter": "IB",
@@ -2391,7 +2859,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.46
+      "in_ring_acres": 0.46,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "C",
@@ -2401,7 +2871,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.94
+      "in_ring_acres": 0.94,
+      "tower_h": 230,
+      "ground_ft": 1259
     },
     {
       "letter": "D",
@@ -2411,7 +2883,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 26.57
+      "in_ring_acres": 26.57,
+      "tower_h": 235,
+      "ground_ft": 1257
     },
     {
       "letter": "FB",
@@ -2421,7 +2895,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FB",
@@ -2431,7 +2907,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FB",
@@ -2441,7 +2919,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FJ",
@@ -2451,7 +2931,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FP",
@@ -2461,7 +2943,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FV",
@@ -2471,7 +2955,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "FB",
@@ -2481,7 +2967,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "EL",
@@ -2491,7 +2979,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.57
+      "in_ring_acres": 0.57,
+      "tower_h": 290,
+      "ground_ft": 1202
     },
     {
       "letter": "ES",
@@ -2501,7 +2991,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.27
+      "in_ring_acres": 0.27,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BR",
@@ -2511,7 +3003,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.14
+      "in_ring_acres": 0.14,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BO",
@@ -2521,7 +3015,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 340,
+      "ground_ft": 1148
     },
     {
       "letter": "BL",
@@ -2531,7 +3027,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.14
+      "in_ring_acres": 0.14,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BF",
@@ -2541,7 +3039,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.04
+      "in_ring_acres": 0.04,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BE",
@@ -2551,7 +3051,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AX",
@@ -2561,7 +3063,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.01
+      "in_ring_acres": 0.01,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AY",
@@ -2571,7 +3075,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.15
+      "in_ring_acres": 0.15,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AN",
@@ -2581,7 +3087,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BP",
@@ -2591,7 +3099,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.15
+      "in_ring_acres": 1.15,
+      "tower_h": 315,
+      "ground_ft": 1176
     },
     {
       "letter": "BH",
@@ -2601,7 +3111,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BH",
@@ -2611,7 +3123,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.26
+      "in_ring_acres": 0.26,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BJ",
@@ -2621,7 +3135,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BI",
@@ -2631,7 +3147,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BW",
@@ -2641,7 +3159,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.25
+      "in_ring_acres": 0.25,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BM",
@@ -2651,7 +3171,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 1.08
+      "in_ring_acres": 1.08,
+      "tower_h": 305,
+      "ground_ft": 1185
     },
     {
       "letter": "BD",
@@ -2661,7 +3183,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.48
+      "in_ring_acres": 0.48,
+      "tower_h": 270,
+      "ground_ft": 1219
     },
     {
       "letter": "BC",
@@ -2671,7 +3195,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BB",
@@ -2681,7 +3207,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BA",
@@ -2691,7 +3219,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BG",
@@ -2701,7 +3231,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BN",
@@ -2711,7 +3243,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.52
+      "in_ring_acres": 0.52,
+      "tower_h": 285,
+      "ground_ft": 1203
     },
     {
       "letter": "AW",
@@ -2721,7 +3255,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AV",
@@ -2731,7 +3267,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AU",
@@ -2741,7 +3279,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AT",
@@ -2751,7 +3291,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AS",
@@ -2761,7 +3303,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.11
+      "in_ring_acres": 0.11,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AS",
@@ -2771,7 +3315,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AR",
@@ -2781,7 +3327,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.27
+      "in_ring_acres": 0.27,
+      "tower_h": 270,
+      "ground_ft": 1221
     },
     {
       "letter": "AQ",
@@ -2791,7 +3339,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.32
+      "in_ring_acres": 0.32,
+      "tower_h": 270,
+      "ground_ft": 1218
     },
     {
       "letter": "AP",
@@ -2801,7 +3351,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.38
+      "in_ring_acres": 0.38,
+      "tower_h": 280,
+      "ground_ft": 1210
     },
     {
       "letter": "AC",
@@ -2811,7 +3363,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 12.31
+      "in_ring_acres": 12.31,
+      "tower_h": 270,
+      "ground_ft": 1220
     },
     {
       "letter": "AB",
@@ -2821,7 +3375,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.83
+      "in_ring_acres": 0.83,
+      "tower_h": 270,
+      "ground_ft": 1219
     },
     {
       "letter": "AA",
@@ -2831,7 +3387,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 6.81
+      "in_ring_acres": 6.81,
+      "tower_h": 315,
+      "ground_ft": 1176
     },
     {
       "letter": "BQ",
@@ -2841,7 +3399,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.27
+      "in_ring_acres": 0.27,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "BK",
@@ -2851,7 +3411,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.31
+      "in_ring_acres": 0.31,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AZ",
@@ -2861,7 +3423,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.38
+      "in_ring_acres": 0.38,
+      "tower_h": 285,
+      "ground_ft": 1204
     },
     {
       "letter": "CH",
@@ -2871,7 +3435,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 15.02
+      "in_ring_acres": 15.02,
+      "tower_h": 260,
+      "ground_ft": 1231
     },
     {
       "letter": "AP",
@@ -2881,7 +3447,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.11
+      "in_ring_acres": 0.11,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AO",
@@ -2891,7 +3459,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.27
+      "in_ring_acres": 0.27,
+      "tower_h": 285,
+      "ground_ft": 1206
     },
     {
       "letter": "AM",
@@ -2901,7 +3471,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.31
+      "in_ring_acres": 0.31,
+      "tower_h": 285,
+      "ground_ft": 1207
     },
     {
       "letter": "AL",
@@ -2911,7 +3483,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.24
+      "in_ring_acres": 0.24,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AK",
@@ -2921,7 +3495,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.21
+      "in_ring_acres": 0.21,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AJ",
@@ -2931,7 +3507,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.21
+      "in_ring_acres": 0.21,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AI",
@@ -2941,7 +3519,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AH",
@@ -2951,7 +3531,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.21
+      "in_ring_acres": 0.21,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AG",
@@ -2961,7 +3543,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AF",
@@ -2971,7 +3555,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AE",
@@ -2981,7 +3567,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "AC",
@@ -2991,7 +3579,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 12.09
+      "in_ring_acres": 12.09,
+      "tower_h": 270,
+      "ground_ft": 1222
     },
     {
       "letter": "AD",
@@ -3001,7 +3591,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.3
+      "in_ring_acres": 0.3,
+      "tower_h": 250,
+      "ground_ft": 1241
     },
     {
       "letter": "AC",
@@ -3011,7 +3603,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 15.9
+      "in_ring_acres": 15.9,
+      "tower_h": 285,
+      "ground_ft": 1203
     },
     {
       "letter": "W",
@@ -3021,7 +3615,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 32.79
+      "in_ring_acres": 32.79,
+      "tower_h": 225,
+      "ground_ft": 1267
     },
     {
       "letter": "X",
@@ -3031,7 +3627,9 @@
       "jurisdiction": "oakland",
       "permission": "unknown",
       "disposition": "Unresolved",
-      "in_ring_acres": 4.11
+      "in_ring_acres": 4.11,
+      "tower_h": 230,
+      "ground_ft": 1260
     },
     {
       "letter": "AA",
@@ -3041,7 +3639,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 37.69
+      "in_ring_acres": 37.69,
+      "tower_h": 300,
+      "ground_ft": 1191
     },
     {
       "letter": "W",
@@ -3051,7 +3651,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 38.37
+      "in_ring_acres": 38.37,
+      "tower_h": 240,
+      "ground_ft": 1253
     },
     {
       "letter": "T",
@@ -3061,7 +3663,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.08
+      "in_ring_acres": 0.08,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "V",
@@ -3071,7 +3675,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 13.77
+      "in_ring_acres": 13.77,
+      "tower_h": 245,
+      "ground_ft": 1249
     },
     {
       "letter": "Z",
@@ -3081,7 +3687,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.01
+      "in_ring_acres": 0.01,
+      "tower_h": 220,
+      "ground_ft": null
     },
     {
       "letter": "Y",
@@ -3091,10 +3699,369 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 7.4
+      "in_ring_acres": 7.4,
+      "tower_h": 255,
+      "ground_ft": 1237
     }
   ],
   "towers_2mi": 2,
+  "towers_2mi_split": {
+    "constructed": 2,
+    "granted": 0,
+    "pending": 0,
+    "other": 0
+  },
+  "towers_gone_2mi": [
+    {
+      "reg": "1052816",
+      "status": "Dismissed",
+      "owner": "Oakland Foods, LLC",
+      "dist_ft": 9313
+    }
+  ],
+  "towers_edge": [],
+  "base_ground_ft": 1268.0,
+  "base_ground_src": "input",
+  "target_amsl": 1483.0,
+  "n_landlords_pursue": 14,
+  "ranking": [
+    {
+      "letter": "P",
+      "owner": "WHITE, LISA CHRISTINE",
+      "pin": "753918100001",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 250,
+      "score": 70,
+      "parts": {
+        "proximity": 0.81,
+        "zoning": 0.4,
+        "elevation": 0.55,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 1.0
+      },
+      "dist_ft": 614,
+      "ground_diff_ft": -27,
+      "acres": 8.45,
+      "n_pursue_parcels": 4,
+      "why": "8.5 ac buildable; no situs address - check access",
+      "rank": 1
+    },
+    {
+      "letter": "N",
+      "owner": "LOESS TRAILS FARMS INC",
+      "pin": "753907300007",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 240,
+      "score": 67,
+      "parts": {
+        "proximity": 0.82,
+        "zoning": 0.4,
+        "elevation": 0.72,
+        "room": 0.66,
+        "access": 0.4,
+        "clean": 1.0
+      },
+      "dist_ft": 575,
+      "ground_diff_ft": -17,
+      "acres": 0.66,
+      "n_pursue_parcels": 3,
+      "why": "0.7 ac buildable; no situs address - check access",
+      "rank": 2
+    },
+    {
+      "letter": "D",
+      "owner": "J P PIERCE LLC",
+      "pin": "753907300006",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 265,
+      "score": 63,
+      "parts": {
+        "proximity": 0.77,
+        "zoning": 0.4,
+        "elevation": 0.67,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.32
+      },
+      "dist_ft": 745,
+      "ground_diff_ft": -20,
+      "acres": 5.42,
+      "n_pursue_parcels": 2,
+      "why": "5.4 ac buildable; no situs address - check access; 2 condition(s)",
+      "rank": 3
+    },
+    {
+      "letter": "I",
+      "owner": "HYDE, JOSHUA B-TONI M",
+      "pin": "753907300005",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 235,
+      "score": 61,
+      "parts": {
+        "proximity": 0.41,
+        "zoning": 0.4,
+        "elevation": 0.75,
+        "room": 0.85,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 1927,
+      "ground_diff_ft": -15,
+      "acres": 0.85,
+      "n_pursue_parcels": 1,
+      "why": "0.8 ac buildable; 1 condition(s)",
+      "rank": 4
+    },
+    {
+      "letter": "W",
+      "owner": "CHILSON, ROGER L",
+      "pin": "754013276001",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 240,
+      "score": 57,
+      "parts": {
+        "proximity": 0.51,
+        "zoning": 0.4,
+        "elevation": 0.75,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.32
+      },
+      "dist_ft": 1601,
+      "ground_diff_ft": -15,
+      "acres": 15.19,
+      "n_pursue_parcels": 1,
+      "why": "15.2 ac buildable; no situs address - check access; 2 condition(s)",
+      "rank": 5
+    },
+    {
+      "letter": "Q",
+      "owner": "HERITAGE FOX LTD",
+      "pin": "753918100004",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 265,
+      "score": 48,
+      "parts": {
+        "proximity": 0.48,
+        "zoning": 0.4,
+        "elevation": 0.25,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.32
+      },
+      "dist_ft": 1704,
+      "ground_diff_ft": -45,
+      "acres": 7.0,
+      "n_pursue_parcels": 2,
+      "why": "7.0 ac buildable; no situs address - check access; 2 condition(s)",
+      "rank": 6
+    },
+    {
+      "letter": "V",
+      "owner": "RIBELIN, ROBERT ELLIS",
+      "pin": "754013400003",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 245,
+      "score": 47,
+      "parts": {
+        "proximity": 0.11,
+        "zoning": 0.4,
+        "elevation": 0.68,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.66
+      },
+      "dist_ft": 2912,
+      "ground_diff_ft": -19,
+      "acres": 4.29,
+      "n_pursue_parcels": 1,
+      "why": "4.3 ac buildable; no situs address - check access; 1 condition(s)",
+      "rank": 7
+    },
+    {
+      "letter": "L",
+      "owner": "ADAMS, RONALD L-SUSAN E",
+      "pin": "753907300002",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 255,
+      "score": 44,
+      "parts": {
+        "proximity": 0.31,
+        "zoning": 0.4,
+        "elevation": 0.53,
+        "room": 0.55,
+        "access": 0.4,
+        "clean": 0.66
+      },
+      "dist_ft": 2251,
+      "ground_diff_ft": -28,
+      "acres": 0.55,
+      "n_pursue_parcels": 2,
+      "why": "0.5 ac buildable; no situs address - check access; 1 condition(s)",
+      "rank": 8
+    },
+    {
+      "letter": "Y",
+      "owner": "KEARNEY HERITAGE FARMS LLC",
+      "pin": "754013400010",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 255,
+      "score": 41,
+      "parts": {
+        "proximity": 0.05,
+        "zoning": 0.4,
+        "elevation": 0.48,
+        "room": 0.9,
+        "access": 0.4,
+        "clean": 0.66
+      },
+      "dist_ft": 3114,
+      "ground_diff_ft": -31,
+      "acres": 0.9,
+      "n_pursue_parcels": 1,
+      "why": "0.9 ac buildable; no situs address - check access; 1 condition(s)",
+      "rank": 9
+    },
+    {
+      "letter": "AA",
+      "owner": "HEISTAND FARM 343 LLC",
+      "pin": "754013251001",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 300,
+      "score": 40,
+      "parts": {
+        "proximity": 0.31,
+        "zoning": 0.4,
+        "elevation": 0.0,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.32
+      },
+      "dist_ft": 2260,
+      "ground_diff_ft": -77,
+      "acres": 11.52,
+      "n_pursue_parcels": 2,
+      "why": "11.5 ac buildable; no situs address - check access; 2 condition(s)",
+      "rank": 10
+    },
+    {
+      "letter": "M",
+      "owner": "CLEAVELAND, RICHARD A",
+      "pin": "753907300008",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 280,
+      "score": 34,
+      "parts": {
+        "proximity": 0.14,
+        "zoning": 0.4,
+        "elevation": 0.0,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.32
+      },
+      "dist_ft": 2832,
+      "ground_diff_ft": -60,
+      "acres": 1.24,
+      "n_pursue_parcels": 2,
+      "why": "1.2 ac buildable; no situs address - check access; 2 condition(s)",
+      "rank": 11
+    },
+    {
+      "letter": "E",
+      "owner": "HERING, KENNETH D TRUST 2024",
+      "pin": "753907151003",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 310,
+      "score": 33,
+      "parts": {
+        "proximity": 0.09,
+        "zoning": 0.4,
+        "elevation": 0.0,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.32
+      },
+      "dist_ft": 2970,
+      "ground_diff_ft": -87,
+      "acres": 1.08,
+      "n_pursue_parcels": 1,
+      "why": "1.1 ac buildable; no situs address - check access; 2 condition(s)",
+      "rank": 12
+    },
+    {
+      "letter": "R",
+      "owner": "DAVIS LAND CORP",
+      "pin": "753918300003",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 280,
+      "score": 33,
+      "parts": {
+        "proximity": 0.07,
+        "zoning": 0.4,
+        "elevation": 0.23,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.0
+      },
+      "dist_ft": 3038,
+      "ground_diff_ft": -46,
+      "acres": 1.63,
+      "n_pursue_parcels": 2,
+      "why": "1.6 ac buildable; no situs address - check access; 3 condition(s)",
+      "rank": 13
+    },
+    {
+      "letter": "G",
+      "owner": "R-L CLEAVELAND LLC",
+      "pin": "753907176002",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 280,
+      "score": 22,
+      "parts": {
+        "proximity": 0.04,
+        "zoning": 0.4,
+        "elevation": 0.03,
+        "room": 0.53,
+        "access": 0.4,
+        "clean": 0.0
+      },
+      "dist_ft": 3155,
+      "ground_diff_ft": -58,
+      "acres": 0.53,
+      "n_pursue_parcels": 1,
+      "why": "0.5 ac buildable; no situs address - check access; 3 condition(s)",
+      "rank": 14
+    }
+  ],
   "towers_half_mi": 1,
   "relo": {
     "reg": "1257292",
@@ -3104,7 +4071,8 @@
     "dist_ft": 10
   },
   "filled_inputs": {
-    "radius_ft": "TI-OPP-43986 Desktop Audit-with zoning_5.02.26 - MOST RECENT DA DOCUMENT.docx (client Drive, Desktop Audit folder)"
+    "radius_ft": "TI-OPP-43986 Desktop Audit-with zoning_5.02.26 - MOST RECENT DA DOCUMENT.docx (client Drive, Desktop Audit folder)",
+    "ground_ft": "10589537_Tinlam_HYDRA SCIP_Central_MI IN - MOST RECENT SCIP DOCUMENT.xlsx (client Drive, SCIP folder)"
   },
   "warnings": []
 }

@@ -63,6 +63,13 @@ class SiteContext:
     ev_elev: object = None
     ev_assumptions: object = None
     ev_filled: dict = field(default_factory=dict)
+    base_ground_ft: float | None = None   # existing-site ground AMSL (input if given, else USGS at ring centre)
+    base_ground_src: str = ""
+    target_amsl: float | None = None      # base ground + requested RAD (SCIP "Target AMSL")
+    ev_ground: object = None
+    ranking: list = field(default_factory=list)   # primary pursuit candidates (ranking.py)
+    towers_gone: list = field(default_factory=list)   # dismantled/terminated/cancelled registrations within 2 mi
+    towers_edge: list = field(default_factory=list)   # live registrations 2.0-2.2 mi out (boundary cases)
 
     def cite_prov(self, p: Provision) -> str:
         j = self.kb[p.jurisdiction]
@@ -92,7 +99,7 @@ def _fetch(ctx: SiteContext, key: str, geom_wgs, label: str):
 
 def run(row: SiteRow) -> SiteContext:
     center, ring_u, ring_w = ring(row.lat, row.lon, row.radius_ft)
-    H = row.rad_ft + analysis.TOWER_ADD_FT
+    H = analysis.tower_height(row.rad_ft)
     ctx = SiteContext(row=row, tower_h=H, center_utm=center, ring_utm=ring_u, ring_wgs=ring_w, kb=load_all(),
                       ev=EvidenceLog())
     for j in ctx.kb.values():
@@ -107,20 +114,22 @@ def run(row: SiteRow) -> SiteContext:
                                       source=f["source"], locator=f.get("also", ""), quote=f.get("quote", ""))
     ctx.ev_assumptions = ctx.ev.add(
         "assumption", "Design assumptions",
-        quote=(f"Tower height = RAD + {analysis.TOWER_ADD_FT} ft = {H:.0f} ft (lightning rod excluded); type "
+        quote=(f"Tower height at ring-centre ground = RAD rounded up to 5 ft + {analysis.TOWER_ADD_FT} ft = {H:.0f} ft "
+               f"(client SCIP 'Max Allowed Tower Height'); each candidate is re-tested at the height its own ground needs "
+               f"to hold the target antenna AMSL (SCIP 'Proposed RAD'); lightning rod excluded; type "
                f"{analysis.tower_type(H)}; {analysis.COMPOUND_FT}x{analysis.COMPOUND_FT} ft compound centred on the tower; "
                f"guy anchors at {int(analysis.GUY_RADIUS_FRAC * 100)}% of height for guyed towers; access assumed from the "
                f"nearest public road (not tested); building footprints stand in for 'dwellings or structures'."))
 
     rw = lambda d_ft: ring(row.lat, row.lon, row.radius_ft + d_ft)[2]  # noqa: E731
     log.info("fetching parcels / zoning / boundaries")
-    ctx.parcels_all, ctx.ev_parcels = _fetch(ctx, "parcels", rw(H + 50), f"parcels within ring + {H + 50:.0f} ft")
+    ctx.parcels_all, ctx.ev_parcels = _fetch(ctx, "parcels", rw(H + 150), f"parcels within ring + {H + 150:.0f} ft")
     ctx.parcels = [p for p in ctx.parcels_all if p["geom_utm"].intersects(ring_u)]
     ctx.municipal, ctx.ev_municipal = _fetch(ctx, "municipal", rw(row.radius_ft * 0.5), "municipal boundaries near ring")
     ctx.county_zoning, ctx.ev_county_zoning = _fetch(ctx, "county_zoning", rw(row.radius_ft * 0.3), "county zoning near ring")
     ctx.cb_zoning, ctx.ev_cb_zoning = _fetch(ctx, "cb_zoning", rw(row.radius_ft * 0.3), "Council Bluffs zoning near ring")
     log.info("fetching buildings / flood / wetlands / airports")
-    ctx.buildings, ctx.ev_buildings = _fetch(ctx, "buildings", rw(H + 50), f"building footprints within ring + {H + 50:.0f} ft")
+    ctx.buildings, ctx.ev_buildings = _fetch(ctx, "buildings", rw(H + 150), f"building footprints within ring + {H + 150:.0f} ft")
     ctx.flood, ctx.ev_flood = _fetch(ctx, "flood", rw(row.radius_ft * 0.3), "flood hazard zones near ring")
     ctx.wetlands, ctx.ev_wetlands = _fetch(ctx, "wetlands", rw(row.radius_ft * 0.3), "wetlands near ring")
     ap_area = ring(row.lat, row.lon, 20000)[2]
@@ -129,6 +138,10 @@ def run(row: SiteRow) -> SiteContext:
     log.info("FCC ASR towers within 2 miles")
     try:
         ctx.towers, retrieved = fcc_asr.towers_near(row.lat, row.lon, 10560, state=row.state or "IA")
+        # for reconciling counts with human audits: gone registrations inside 2 mi, live ones just outside it
+        near_all, _ = fcc_asr.towers_near(row.lat, row.lon, 11616, state=row.state or "IA", include_gone=True)
+        ctx.towers_gone = [t for t in near_all if t["status_code"] in fcc_asr.GONE and t["dist_ft"] <= 10560]
+        ctx.towers_edge = [t for t in near_all if t["status_code"] not in fcc_asr.GONE and t["dist_ft"] > 10560]
         ctx.ev_asr = ctx.ev.add("dataset", "FCC Antenna Structure Registration (weekly bulk file r_tower.zip)",
                                 source=fcc_asr.URL, retrieved=retrieved,
                                 locator=f"registrations in {row.state} within 2 mi of ring centre; dismantled/terminated excluded",
@@ -147,8 +160,12 @@ def run(row: SiteRow) -> SiteContext:
     log.info("analysing %d parcels", len(ctx.parcels))
     ctx.results = analysis.analyse_parcels(ctx)
     ctx.airport_flags = analysis.airport_flags(ctx)
-    _candidate_elevations(ctx)
+    _base_ground(ctx)
+    _per_candidate_height(ctx)
     _site_level(ctx)
+    from . import ranking
+    ranking.rank(ctx)
+    _candidate_count(ctx)
     return ctx
 
 
@@ -162,34 +179,104 @@ def _elev_at(pt_utm):
         return None
 
 
-def _candidate_elevations(ctx: SiteContext):
-    """Training tip: a lower ground elevation at the tower base means a taller tower for the same antenna AMSL."""
-    centre = _elev_at(ctx.center_utm)
-    ctx.center_elev = centre
-    county = ctx.kb["pottawattamie_county"]
-    for r in ctx.results:
-        if r.disposition != "Pursue" or r.candidate_pt is None:
+def _base_ground(ctx: SiteContext):
+    """The SCIP's 'Existing Ground Elevation (AMSL)' anchors the target antenna AMSL. Use the input value when the
+    tranche row (or a sourced supplement) gives it; otherwise sample USGS 3DEP at ring centre (the existing site)."""
+    usgs = _elev_at(ctx.center_utm)
+    ctx.center_elev = usgs
+    if ctx.row.ground_ft is not None:
+        ctx.base_ground_ft = ctx.row.ground_ft
+        ctx.base_ground_src = "input"
+        ev = ctx.ev_filled.get("ground_ft") or ctx.ev_input
+        note = f"; USGS 3DEP at ring centre reads {usgs:,.0f} ft" if usgs is not None else ""
+        ctx.ev_ground = ctx.ev.add("input", "Existing ground elevation (AMSL)", source=ev.source,
+                                   quote=f"{ctx.base_ground_ft:,.0f} ft{note}", locator=f"see [{ev.id}]")
+    elif usgs is not None:
+        ctx.base_ground_ft = round(usgs)   # whole feet, as the SCIP records it
+        ctx.base_ground_src = "usgs"
+        ctx.ev_ground = ctx.ev.add("dataset", "Existing ground elevation (AMSL) - USGS 3DEP at ring centre",
+                                   source=EPQS, quote=f"{usgs:,.1f} ft",
+                                   locator="ring-centre point; tranche sheet has no ground-elevation column")
+    else:
+        ctx.warnings.append("No existing-site ground elevation (input blank and USGS unavailable): "
+                            "per-candidate tower heights not computed")
+        return
+    ctx.target_amsl = ctx.base_ground_ft + ctx.row.rad_ft
+
+
+def _per_candidate_height(ctx: SiteContext):
+    """SCIP logic: Proposed RAD = Target AMSL - candidate ground (whole feet, rounded up to 5 ft); tower = RAD + 5.
+    A parcel whose candidate needs a different height is re-tested at that height (caps, setbacks, separation and
+    tower type all depend on it). The re-test can move the buildable point, so it repeats (max 3 times) until the
+    height matches the ground of the final point; if it does not settle, the tallest height tried is used.
+
+    If the parcel passed at the existing-site height but fails at the height its lower ground needs, it becomes
+    Unresolved (not Do not pursue): whether RF accepts a lower antenna there is a question for the RF engineer
+    (DA training: lower ground is a concern, but 'we're going to give them the option')."""
+    if ctx.target_amsl is None:
+        return
+    order = {"Pursue": 0, "Unresolved": 1, "Do not pursue": 2}
+    out = []
+    for first in ctx.results:
+        if first.candidate_pt is None:
+            out.append(first)
             continue
-        r.candidate_elev_ft = _elev_at(r.candidate_pt)
-        if centre is None or r.candidate_elev_ft is None:
+        r, tried, ground = first, [], None
+        for _ in range(3):
+            g = _elev_at(r.candidate_pt) if r.candidate_pt is not None else None
+            if g is None:
+                break
+            ground = round(g)
+            h = analysis.candidate_rad(ctx.target_amsl, ground) + analysis.TOWER_ADD_FT
+            if h == r.tower_h:
+                break
+            tried.append(h)
+            r = analysis.analyse_one(ctx, first.feature, max(tried))
+            r.letter = first.letter
+        if ground is None:
+            first.conditions.append("Ground elevation at the candidate point unavailable - tower height not adjusted.")
+            out.append(first)
             continue
-        drop = centre - r.candidate_elev_ft
-        if drop > 15:
-            need = ctx.tower_h + drop
-            msg = (f"Ground at the closest buildable point is ~{drop:.0f} ft lower than ring centre; holding antenna "
-                   f"elevation would need a ~{need:.0f} ft tower")
-            cap = None
-            if r.jurisdiction == "pottawattamie_county":
-                cap = (county.districts.get(r.district) or {}).get("by_right_max_ft")
-            elif r.jurisdiction == "council_bluffs":
-                cap = 200
-            if cap and ctx.tower_h <= cap < need:
-                msg += f", which exceeds the {cap} ft limit for this path - confirm with RF whether RAD can drop."
-                r.unresolved.append({"missing": "RF tolerance for lower ground at this parcel",
-                                     "why": msg, "next": "Ask RF engineering for the minimum RAD at this location."})
-                r.disposition = "Unresolved"
-            else:
-                r.conditions.append(msg + ".")
+        h = r.tower_h
+        if tried and h != analysis.candidate_rad(ctx.target_amsl, ground) + analysis.TOWER_ADD_FT:
+            r.conditions.append(f"The buildable point shifts with tower height; the tallest height tried ({h:.0f} ft) "
+                                f"is used - confirm the point and height in the SCIP.")
+        if first.disposition == "Pursue" and order.get(r.disposition, 3) > 0:
+            # passes at the existing-site height, fails at the height its own ground needs -> RF question
+            blocker = r.reasons[-1] if r.reasons else "a rule fails at that height"
+            first.unresolved.append({
+                "missing": "RF tolerance for lower ground at this parcel",
+                "why": f"At {first.tower_h:.0f} ft the parcel passes every test, but its ground is "
+                       f"{ctx.base_ground_ft - ground:.0f} ft below the existing site, so holding the antenna AMSL "
+                       f"needs {h:.0f} ft, where it fails: {blocker}",
+                "next": f"Ask RF engineering whether a lower antenna is acceptable here; at {first.tower_h:.0f} ft the "
+                        f"parcel would be Pursue."})
+            first.disposition = "Unresolved"
+            r = first
+        r.candidate_elev_ft = ground
+        r.tower_h = h
+        r.rad_ft = h - analysis.TOWER_ADD_FT
+        r.cites.append(ctx.ev_ground.id)
+        diff = ground - ctx.base_ground_ft
+        if diff < -analysis.ELEV_CONCERN_FT:
+            r.conditions.append(f"Elevation concern: ground at the candidate point is {-diff:.0f} ft below the existing "
+                                f"site (training rule: more than ~{analysis.ELEV_CONCERN_FT} ft lower may be rejected by RF); "
+                                f"a {h:.0f} ft tower is needed to hold the antenna AMSL.")
+        out.append(r)
+    ctx.results = out
+
+
+def _candidate_count(ctx: SiteContext):
+    """Tinlam aims for three candidates per ring; with fewer the SCIP must explain why (training, 2022 DA session).
+    Count distinct landlords (letters) among Pursue parcels."""
+    rec = ctx.recommendation
+    n = len({r.letter for r in ctx.results if r.disposition == "Pursue"})
+    rec["n_landlords"] = n
+    if rec.get("proceed") and n < 3:
+        rec["summary"] += (f"; only {n} distinct landlord(s) have a Pursue parcel - below the target of three "
+                           f"candidates, so the ring carries an exhaust risk if outreach fails")
+    elif not rec.get("proceed"):
+        rec["summary"] += "; recommend exhaust unless the Unresolved items above open a parcel"
 
 
 def _site_level(ctx: SiteContext):
@@ -255,8 +342,8 @@ def _site_level(ctx: SiteContext):
     if pursue:
         best = min(r.level for r in pursue if r.level) if any(r.level for r in pursue) else None
         ctx.recommendation = {"proceed": True, "reason": "", "level": best,
-                              "summary": f"{len(pursue)} parcel(s) can hold a {ctx.tower_h:.0f} ft tower inside the ring "
-                                         f"under the stated assumptions"}
+                              "summary": f"{len(pursue)} parcel(s) can hold a tower of the height their ground "
+                                         f"needs ({_hrange(pursue)}) inside the ring under the stated assumptions"}
     else:
         if unres:
             reason = "Other"
@@ -266,3 +353,8 @@ def _site_level(ctx: SiteContext):
         else:
             reason, note = "No parcels with space available for a tower", "no parcel fits the tower after setbacks/separation"
         ctx.recommendation = {"proceed": False, "reason": reason, "level": None, "summary": note}
+
+
+def _hrange(rs) -> str:
+    hs = sorted({r.tower_h for r in rs})
+    return f"{hs[0]:.0f} ft" if len(hs) == 1 else f"{hs[0]:.0f}-{hs[-1]:.0f} ft"

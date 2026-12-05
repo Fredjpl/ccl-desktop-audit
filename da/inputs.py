@@ -23,6 +23,10 @@ HEADER_MAP = {
     "original site longitude": "lon",
     "requested rad": "rad_ft",
     "search ring radius": "radius_ft",
+    # optional: the SCIP's "Existing Ground Elevation: (AMSL)" - not in the current tranche sheet
+    "existing ground elevation": "ground_ft",
+    "existing ground elevation (amsl)": "ground_ft",
+    "existing ground elevation: (amsl)": "ground_ft",
 }
 REQUIRED = ["opp_id", "lat", "lon", "rad_ft", "radius_ft"]
 
@@ -47,6 +51,7 @@ class SiteRow:
     row_number: int
     source_file: str
     filled: dict = None        # field -> supplement record (value, source, quote) for cells blank in the sheet
+    ground_ft: float | None = None   # existing site ground elevation AMSL, if given (sheet column or supplement)
 
     @property
     def short_id(self) -> str:
@@ -105,6 +110,15 @@ def load_rows(path: str | Path, supplements: dict | None = None) -> tuple[list[S
                 vals[k] = float(v)
             except (TypeError, ValueError):
                 problems.append(f"{k} is missing or not numeric ({v!r})")
+        ground = get("ground_ft") if "ground_ft" in col else None
+        if ground in (None, "") and "ground_ft" in sup:
+            ground = sup["ground_ft"]["value"]
+            filled["ground_ft"] = sup["ground_ft"]
+        try:
+            ground = float(ground) if ground not in (None, "") else None
+        except (TypeError, ValueError):
+            problems.append(f"existing ground elevation is not numeric ({ground!r})")
+            ground = None
         if "lat" in vals and not (-90 <= vals["lat"] <= 90):
             problems.append(f"latitude out of range ({vals['lat']})")
         if "lon" in vals and not (-180 <= vals["lon"] <= 180):
@@ -125,6 +139,7 @@ def load_rows(path: str | Path, supplements: dict | None = None) -> tuple[list[S
             customer_region=str(get("customer_region") or ""), tinlam_region=str(get("tinlam_region") or ""),
             lat=vals["lat"], lon=vals["lon"], rad_ft=vals["rad_ft"], radius_ft=vals["radius_ft"],
             sheet=ws.title, row_number=rn, source_file=path.name, filled=filled,
+            ground_ft=ground,
         ))
     return good, errors
 

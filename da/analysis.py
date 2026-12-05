@@ -11,18 +11,41 @@ from shapely.ops import nearest_points, unary_union
 from .geo import ft, m, to_wgs, bearing_label
 
 # ---------------------------------------------------------------- assumptions (all reported in the DA)
-TOWER_ADD_FT = 10          # tower height = requested RAD (antenna centerline) + 10 ft
+# Tower height follows the client's SCIP form (12 client SCIPs checked, 2026-12-04):
+#   Target AMSL = existing ground (AMSL) + requested RAD
+#   Proposed RAD = Target AMSL - candidate ground, rounded UP to the nearest 5 ft
+#   Max allowed tower height = proposed RAD + 5 ft
+TOWER_ADD_FT = 5
 COMPOUND_FT = 100          # 100 x 100 ft lease area; tower at centre
 GUY_RADIUS_FRAC = 0.80     # guy anchors at 80% of tower height (training deck)
 MIN_INRING_ACRES = 0.05    # below this the in-ring piece is a sliver
+ELEV_CONCERN_FT = 30       # training: ground more than ~30 ft below the existing site is an elevation concern
 SFHA_ZONES = {"A", "AE", "AH", "AO", "AR", "A99", "V", "VE"}
 
 
+def round5(x: float) -> float:
+    return 5 * math.ceil(round(x, 6) / 5)
+
+
+def tower_height(rad_ft: float) -> float:
+    """Max allowed tower height for an antenna RAD (SCIP: RAD rounded up to 5 ft, plus 5 ft)."""
+    return round5(rad_ft) + TOWER_ADD_FT
+
+
+def candidate_rad(target_amsl: float, ground_ft: float) -> float:
+    """SCIP 'Proposed RAD AGL': keep the antenna at the target AMSL from this ground level."""
+    return round5(target_amsl - ground_ft)
+
+
 def tower_type(h_ft: float) -> str:
-    if h_ft < 200:
+    """Tinlam standard per the 2026 SCIP training: monopole up to 150 ft, self-support up to 274 ft, guyed from
+    275 ft. Client SCIPs show self-support at 295-300 ft too, so 275-300 ft is reported as either."""
+    if h_ft <= 150:
         return "monopole"
-    if h_ft < 300:
-        return "self-support lattice"
+    if h_ft < 275:
+        return "self-support"
+    if h_ft <= 300:
+        return "self-support or guyed"
     return "guyed"
 
 
@@ -50,12 +73,15 @@ class ParcelResult:
     candidate_area_sqft: float = 0
     candidate_pt: object = None  # UTM point
     candidate_elev_ft: float | None = None
+    tower_h: float = 0           # tower height tested for this parcel (per-candidate, SCIP formula)
+    rad_ft: float = 0            # antenna RAD at this parcel's ground to hold the target AMSL
     disposition: str = ""        # Pursue | Do not pursue | Unresolved
     reasons: list[str] = field(default_factory=list)       # supporting evidence statements
     conditions: list[str] = field(default_factory=list)
     unresolved: list[dict] = field(default_factory=list)   # {"missing", "why", "next"}
     letter: str = ""
     cites: list[str] = field(default_factory=list)
+    feature: object = None       # source parcel feature (for per-candidate re-runs)
 
 
 def _largest(geom):
@@ -75,118 +101,132 @@ def _max_overlap(geom, polys, key):
     return best
 
 
-def analyse_parcels(ctx) -> list[ParcelResult]:
-    """ctx: SiteContext from pipeline (has ring, layers in UTM, kb, tower height, center, etc.)."""
-    H = ctx.tower_h
-    out = []
-    bldg_all = ctx.buildings
-    flood = unary_union([f["geom_utm"] for f in ctx.flood if (f["props"].get("FLD_ZONE") or "") in SFHA_ZONES]) \
-        if ctx.flood else None
-    wet = unary_union([f["geom_utm"] for f in ctx.wetlands]) if ctx.wetlands else None
-    county, cb = ctx.kb["pottawattamie_county"], ctx.kb["council_bluffs"]
+def _shared(ctx) -> dict:
+    """Site-wide layers prepared once and reused for every parcel (and for per-candidate re-runs)."""
     from .zoning_kb import city_index
-    cities = city_index(ctx.kb)
-    dwell_pins = {f["props"].get("PIN") for f in ctx.parcels_all if (f["props"].get("DWELLVALUE") or 0) > 0}
+    return {
+        "bldgs": ctx.buildings,
+        "flood": unary_union([f["geom_utm"] for f in ctx.flood if (f["props"].get("FLD_ZONE") or "") in SFHA_ZONES])
+        if ctx.flood else None,
+        "wet": unary_union([f["geom_utm"] for f in ctx.wetlands]) if ctx.wetlands else None,
+        "cities": city_index(ctx.kb),
+        "dwell_pins": {f["props"].get("PIN") for f in ctx.parcels_all if (f["props"].get("DWELLVALUE") or 0) > 0},
+    }
 
-    for f in ctx.parcels:
-        pr = f["props"]
-        g = f["geom_utm"].buffer(0)
-        inr = g.intersection(ctx.ring_utm)
-        if inr.is_empty:
-            continue
-        res = ParcelResult(
-            pin=pr.get("PIN") or "", owner=(pr.get("OWNER") or "UNKNOWN").strip(),
-            site_address=(pr.get("ADDRESS") or "").strip(), owner_address=(pr.get("TaxAddress") or "").strip(),
-            acres=float(pr.get("NETACRES") or 0) or round(ft(1) ** 2 * g.area / 43560, 2),
-            prop_class=pr.get("PROPCLASS") or "", dwelling_value=float(pr.get("DWELLVALUE") or 0),
-            geom=g, in_ring=inr, in_ring_acres=ft(1) ** 2 * inr.area / 43560,
-            pct_in_ring=100 * inr.area / g.area if g.area else 0,
-            jurisdiction="", city="", district="")
-        res.cites.append(ctx.ev_parcels.id)
 
-        # ---- jurisdiction
-        city = _max_overlap(inr, ctx.municipal, "City")
-        if city:  # the unincorporated remainder competes too: a parcel that merely touches a city stays county
-            in_city = sum(inr.intersection(m_["geom_utm"]).area for m_ in ctx.municipal if inr.intersects(m_["geom_utm"]))
-            if in_city < 0.5 * inr.area:
-                city = None
-        res.city = city or ""
-        if not city:
-            res.jurisdiction = "pottawattamie_county"
-        else:
-            res.jurisdiction = cities.get(city.strip().lower(), f"other:{city}")
-        res.cites.append(ctx.ev_municipal.id)
-
-        # ---- zoning district (spatial layer first, parcel attribute as a cross-check)
-        if res.jurisdiction == "pottawattamie_county":
-            sp = _max_overlap(inr, ctx.county_zoning, "zoningcode")
-            at = (pr.get("PRIMARYRURALZONING") or "").strip() or None
-            res.cites.append(ctx.ev_county_zoning.id)
-        elif res.jurisdiction == "council_bluffs":
-            sp = _max_overlap(inr, ctx.cb_zoning, "Zoning")
-            at = (pr.get("PRIMARYCBZONING") or "").strip() or None
-            res.cites.append(ctx.ev_cb_zoning.id)
-        else:
-            sp, at = None, None
-        res.district_sources = {"spatial": sp, "parcel_attr": at}
-        res.district = sp or at or ""
-
-        # ---- rule application
-        jk = ctx.kb.get(res.jurisdiction)
-        if jk is not None and res.jurisdiction not in ("pottawattamie_county", "council_bluffs"):
-            _city_without_layer(ctx, res, jk, H)
-        elif res.jurisdiction.startswith("other:"):
-            res.permission = "unknown"
-            res.unresolved.append({
-                "missing": f"Zoning rules for the City of {city}",
-                "why": "The parcel lies inside another municipality whose ordinance is not in the knowledge base, "
-                       "so neither the use permission nor the height limit is known.",
-                "next": f"Obtain the {city} zoning ordinance/map and add it to kb/; or call the city clerk."})
-        elif not res.district:
-            res.permission = "unknown"
-            res.unresolved.append({
-                "missing": "Zoning district",
-                "why": "Neither the zoning layer nor the parcel record gives a district, so the use permission cannot be applied.",
-                "next": "Check the jurisdiction's official zoning map or ask planning staff."})
-        elif res.jurisdiction == "pottawattamie_county":
-            d = county.districts.get(res.district)
-            if d is None:
-                res.permission = "unknown"
-                res.unresolved.append({
-                    "missing": f"County rules for district {res.district}",
-                    "why": "District not captured in the knowledge base.",
-                    "next": "Read the district chapter in the county ordinance and add it to kb/pottawattamie_county.yaml."})
-            elif not d.get("listed"):
-                res.permission, res.level = "not_listed", 4
-                res.reasons.append(f"{res.district} ({d['name']}): {d.get('note', 'towers are not a listed use')}")
-            elif H <= d.get("by_right_max_ft", 0):
-                res.permission, res.level = "by_right", 2
-                res.cites.append(ctx.cite_prov(d["by_right_prov"]))
-                res.reasons.append(f"Towers up to {d['by_right_max_ft']} ft are a principal (by-right) use in "
-                                   f"{res.district} (§{d['by_right_prov'].section}); proposed {H:.0f} ft fits.")
-            else:
-                res.permission, res.level = "conditional", 4
-                res.cites.append(ctx.cite_prov(d["conditional_prov"]))
-                cap = d.get("by_right_max_ft", 0)
-                why = f"exceeds the {cap} ft by-right cap" if cap else "is only a conditional use in this district"
-                res.reasons.append(f"Proposed {H:.0f} ft tower {why}; conditional use permit required "
-                                   f"(§{d['conditional_prov'].section}).")
-        elif res.jurisdiction == "council_bluffs":
-            res.cites.append(ctx.cite_prov(cb.provision("cb_020_applicability")))
-            if H <= cb.raw["max_height_ft"]:
-                res.permission, res.level = "conditional", 4
-                res.reasons.append(f"Council Bluffs allows towers up to 200 ft in every district only by conditional "
-                                   f"use permit (CBMC 15.31.020); proposed {H:.0f} ft.")
-            else:
-                res.permission, res.level = "exceeds_max", 4
-                res.reasons.append(f"Proposed {H:.0f} ft exceeds the 200 ft maximum in CBMC 15.31.020; "
-                                   f"would need a height variance or a shorter tower.")
-
-        # ---- geometric fit
-        _fit(ctx, res, H, bldg_all, dwell_pins, flood, wet)
-        out.append(res)
+def analyse_parcels(ctx) -> list[ParcelResult]:
+    """ctx: SiteContext from pipeline (has ring, layers in UTM, kb, tower height, center, etc.).
+    First pass: every parcel is tested at the ring-centre tower height ctx.tower_h."""
+    sh = _shared(ctx)
+    ctx._shared = sh
+    out = [r for f in ctx.parcels if (r := analyse_one(ctx, f, ctx.tower_h, sh)) is not None]
     _assign_letters(ctx, out)
     return out
+
+
+def analyse_one(ctx, f, H, sh=None) -> ParcelResult | None:
+    """Run every rule and the geometric fit for one parcel at tower height H."""
+    sh = sh or ctx._shared
+    county, cb = ctx.kb["pottawattamie_county"], ctx.kb["council_bluffs"]
+    cities = sh["cities"]
+    pr = f["props"]
+    g = f["geom_utm"].buffer(0)
+    inr = g.intersection(ctx.ring_utm)
+    if inr.is_empty:
+        return None
+    res = ParcelResult(
+        pin=pr.get("PIN") or "", owner=(pr.get("OWNER") or "UNKNOWN").strip(),
+        site_address=(pr.get("ADDRESS") or "").strip(), owner_address=(pr.get("TaxAddress") or "").strip(),
+        # NETACRES (assessor) when published; the county dropped it on 2026-12-04, so fall back to GIS area
+        acres=float(pr.get("NETACRES") or 0) or round(ft(1) ** 2 * g.area / 43560, 2),
+        prop_class=pr.get("PROPCLASS") or "", dwelling_value=float(pr.get("DWELLVALUE") or 0),
+        geom=g, in_ring=inr, in_ring_acres=ft(1) ** 2 * inr.area / 43560,
+        pct_in_ring=100 * inr.area / g.area if g.area else 0,
+        jurisdiction="", city="", district="", tower_h=H, rad_ft=H - TOWER_ADD_FT)
+    res.feature = f
+    res.cites.append(ctx.ev_parcels.id)
+
+    # ---- jurisdiction
+    city = _max_overlap(inr, ctx.municipal, "City")
+    if city:  # the unincorporated remainder competes too: a parcel that merely touches a city stays county
+        in_city = sum(inr.intersection(m_["geom_utm"]).area for m_ in ctx.municipal if inr.intersects(m_["geom_utm"]))
+        if in_city < 0.5 * inr.area:
+            city = None
+    res.city = city or ""
+    if not city:
+        res.jurisdiction = "pottawattamie_county"
+    else:
+        res.jurisdiction = cities.get(city.strip().lower(), f"other:{city}")
+    res.cites.append(ctx.ev_municipal.id)
+
+    # ---- zoning district (spatial layer first, parcel attribute as a cross-check)
+    if res.jurisdiction == "pottawattamie_county":
+        sp = _max_overlap(inr, ctx.county_zoning, "zoningcode")
+        at = (pr.get("PRIMARYRURALZONING") or "").strip() or None
+        res.cites.append(ctx.ev_county_zoning.id)
+    elif res.jurisdiction == "council_bluffs":
+        sp = _max_overlap(inr, ctx.cb_zoning, "Zoning")
+        at = (pr.get("PRIMARYCBZONING") or "").strip() or None
+        res.cites.append(ctx.ev_cb_zoning.id)
+    else:
+        sp, at = None, None
+    res.district_sources = {"spatial": sp, "parcel_attr": at}
+    res.district = sp or at or ""
+
+    # ---- rule application
+    jk = ctx.kb.get(res.jurisdiction)
+    if jk is not None and res.jurisdiction not in ("pottawattamie_county", "council_bluffs"):
+        _city_without_layer(ctx, res, jk, H)
+    elif res.jurisdiction.startswith("other:"):
+        res.permission = "unknown"
+        res.unresolved.append({
+            "missing": f"Zoning rules for the City of {city}",
+            "why": "The parcel lies inside another municipality whose ordinance is not in the knowledge base, "
+                   "so neither the use permission nor the height limit is known.",
+            "next": f"Obtain the {city} zoning ordinance/map and add it to kb/; or call the city clerk."})
+    elif not res.district:
+        res.permission = "unknown"
+        res.unresolved.append({
+            "missing": "Zoning district",
+            "why": "Neither the zoning layer nor the parcel record gives a district, so the use permission cannot be applied.",
+            "next": "Check the jurisdiction's official zoning map or ask planning staff."})
+    elif res.jurisdiction == "pottawattamie_county":
+        d = county.districts.get(res.district)
+        if d is None:
+            res.permission = "unknown"
+            res.unresolved.append({
+                "missing": f"County rules for district {res.district}",
+                "why": "District not captured in the knowledge base.",
+                "next": "Read the district chapter in the county ordinance and add it to kb/pottawattamie_county.yaml."})
+        elif not d.get("listed"):
+            res.permission, res.level = "not_listed", 4
+            res.reasons.append(f"{res.district} ({d['name']}): {d.get('note', 'towers are not a listed use')}")
+        elif H <= d.get("by_right_max_ft", 0):
+            res.permission, res.level = "by_right", 2
+            res.cites.append(ctx.cite_prov(d["by_right_prov"]))
+            res.reasons.append(f"Towers up to {d['by_right_max_ft']} ft are a principal (by-right) use in "
+                               f"{res.district} (§{d['by_right_prov'].section}); proposed {H:.0f} ft fits.")
+        else:
+            res.permission, res.level = "conditional", 4
+            res.cites.append(ctx.cite_prov(d["conditional_prov"]))
+            cap = d.get("by_right_max_ft", 0)
+            why = f"exceeds the {cap} ft by-right cap" if cap else "is only a conditional use in this district"
+            res.reasons.append(f"Proposed {H:.0f} ft tower {why}; conditional use permit required "
+                               f"(§{d['conditional_prov'].section}).")
+    elif res.jurisdiction == "council_bluffs":
+        res.cites.append(ctx.cite_prov(cb.provision("cb_020_applicability")))
+        if H <= cb.raw["max_height_ft"]:
+            res.permission, res.level = "conditional", 4
+            res.reasons.append(f"Council Bluffs allows towers up to 200 ft in every district only by conditional "
+                               f"use permit (CBMC 15.31.020); proposed {H:.0f} ft.")
+        else:
+            res.permission, res.level = "exceeds_max", 4
+            res.reasons.append(f"Proposed {H:.0f} ft exceeds the 200 ft maximum in CBMC 15.31.020; "
+                               f"would need a height variance or a shorter tower.")
+
+    # ---- geometric fit
+    _fit(ctx, res, H, sh["bldgs"], sh["dwell_pins"], sh["flood"], sh["wet"])
+    return res
 
 
 def _city_without_layer(ctx, res: ParcelResult, j, H):
@@ -328,6 +368,10 @@ def _fit(ctx, res: ParcelResult, H, bldgs, dwell_pins, flood, wet):
                                                    ("NWI-mapped wetland", wet_hit)) if hit)
             res.conditions.append(f"Part of the buildable area is {what} - keep the compound and access road "
                                   f"outside it (verify in the field).")
+        elif wet is not None and not wet.is_empty and t_final.distance(wet) < m(150):
+            # SCIP training: NWI misses wetlands that the later environmental report finds near ponds/streams
+            res.conditions.append("An NWI wetland or water body lies within 150 ft of the buildable area - possible "
+                                  "unmapped wetlands; flag for the environmental review.")
 
     # Guyed tower: anchors at 80% of height must fit on land of the same owner (contiguous parcels count)
     if tower_type(H) == "guyed":

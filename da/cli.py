@@ -16,7 +16,7 @@ from pathlib import Path
 
 from . import pipeline, maps, report, zoning_kb
 from .inputs import load_rows, find_rows, load_supplements, InputError
-from .sources import http
+from .sources import http, fcc_asr
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,8 +37,17 @@ def _summary(ctx) -> dict:
         "dispositions": dict(Counter(r.disposition for r in ctx.results)),
         "parcels": [{"letter": r.letter, "pin": r.pin, "owner": r.owner, "district": r.district,
                      "jurisdiction": r.jurisdiction, "permission": r.permission, "disposition": r.disposition,
-                     "in_ring_acres": round(r.in_ring_acres, 2)} for r in ctx.results],
+                     "in_ring_acres": round(r.in_ring_acres, 2), "tower_h": r.tower_h,
+                     "ground_ft": None if r.candidate_elev_ft is None else round(r.candidate_elev_ft)} for r in ctx.results],
         "towers_2mi": len(ctx.towers),
+        "towers_2mi_split": fcc_asr.split_counts(ctx.towers),
+        "towers_gone_2mi": [{k: t[k] for k in ("reg", "status", "owner", "dist_ft")} for t in ctx.towers_gone],
+        "towers_edge": [{k: t[k] for k in ("reg", "status", "owner", "dist_ft")} for t in ctx.towers_edge],
+        "base_ground_ft": ctx.base_ground_ft,
+        "base_ground_src": ctx.base_ground_src,
+        "target_amsl": ctx.target_amsl,
+        "n_landlords_pursue": ctx.recommendation.get("n_landlords"),
+        "ranking": ctx.ranking,
         "towers_half_mi": sum(1 for t in ctx.towers if t["dist_ft"] <= 2640),
         "relo": next(({k: t[k] for k in ("reg", "owner", "type", "overall_agl_ft", "dist_ft")}
                       for t in ctx.towers if t["dist_ft"] <= 300), None),

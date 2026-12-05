@@ -57,10 +57,30 @@ class QueryResult:
     retrieved: str
     from_cache: bool
     query_desc: str
+    dropped: tuple = ()        # requested fields the layer no longer publishes
+
+
+def _fields(layer: Layer) -> tuple[str, tuple]:
+    """Request only fields the layer still publishes. Publishers change schemas without notice: on 2026-12-04 the
+    county dropped CityCode, NETACRES and PARCELAREA from the parcel layer, and asking for a missing field makes
+    ArcGIS fail the whole query ("Unable to complete operation")."""
+    if layer.out_fields == "*":
+        return "*", ()
+    try:
+        meta, _, _ = get_json(layer.url, {"f": "json"})
+        have = {f["name"].lower() for f in meta.get("fields", [])}
+    except Exception:  # noqa: BLE001 - fall back to the configured list
+        return layer.out_fields, ()
+    want = [f for f in layer.out_fields.split(",") if f]
+    if not have:
+        return layer.out_fields, ()
+    keep = [f for f in want if f.lower() in have]
+    return ",".join(keep), tuple(f for f in want if f.lower() not in have)
 
 
 def query(layer: Layer, geom_wgs, page: int = 1000, max_records: int = 20000) -> QueryResult:
     """Return all features intersecting geom_wgs (a shapely polygon in WGS84)."""
+    out_fields, dropped = _fields(layer)
     simple = geom_wgs.simplify(0.00002)
     if simple.geom_type == "Polygon":
         rings = [list(map(list, simple.exterior.coords))]
@@ -72,7 +92,7 @@ def query(layer: Layer, geom_wgs, page: int = 1000, max_records: int = 20000) ->
     while True:
         params = {
             "geometry": esri_geom, "geometryType": "esriGeometryPolygon", "inSR": 4326, "outSR": 4326,
-            "spatialRel": "esriSpatialRelIntersects", "outFields": layer.out_fields, "returnGeometry": "true",
+            "spatialRel": "esriSpatialRelIntersects", "outFields": out_fields, "returnGeometry": "true",
             "f": "geojson", "resultOffset": offset, "resultRecordCount": page,
         }
         data, retrieved, cached = get_json(layer.url + "/query", params, method="POST")
@@ -85,5 +105,7 @@ def query(layer: Layer, geom_wgs, page: int = 1000, max_records: int = 20000) ->
         if (not exceeded and len(batch) < page) or not batch or len(feats) >= max_records:
             break
         offset += page
-    desc = f"spatial intersect with search ring; outFields={layer.out_fields}"
-    return QueryResult(layer, feats, retrieved, cached_all, desc)
+    desc = f"spatial intersect with search ring; outFields={out_fields}"
+    if dropped:
+        desc += f"; fields no longer published by the layer and skipped: {', '.join(dropped)}"
+    return QueryResult(layer, feats, retrieved, cached_all, desc, dropped)

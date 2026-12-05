@@ -1,6 +1,6 @@
 {
   "opp_id": "TI-OPP-37954",
-  "tower_h_ft": 130.0,
+  "tower_h_ft": 125,
   "radius_ft": 979.0,
   "rad_ft": 120.0,
   "airport_flags": [
@@ -30,7 +30,7 @@
       "label": "City of Council Bluffs, IA",
       "share": 78.56609273944767,
       "n_parcels": 88,
-      "n_pursue": 9,
+      "n_pursue": 8,
       "level": 4,
       "district_source": "Council Bluffs zoning GIS",
       "districts": {
@@ -40,9 +40,9 @@
     }
   ],
   "dispositions": {
-    "Pursue": 13,
+    "Pursue": 12,
     "Do not pursue": 69,
-    "Unresolved": 11
+    "Unresolved": 12
   },
   "parcels": [
     {
@@ -53,7 +53,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 0.29
+      "in_ring_acres": 0.29,
+      "tower_h": 170,
+      "ground_ft": 1220
     },
     {
       "letter": "CM",
@@ -63,7 +65,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.01
+      "in_ring_acres": 0.01,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "CK",
@@ -73,7 +77,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 0.32
+      "in_ring_acres": 0.32,
+      "tower_h": 175,
+      "ground_ft": 1214
     },
     {
       "letter": "CH",
@@ -83,7 +89,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.0
+      "in_ring_acres": 0.0,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "CI",
@@ -93,7 +101,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.39
+      "in_ring_acres": 0.39,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "CJ",
@@ -103,7 +113,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 1.09
+      "in_ring_acres": 1.09,
+      "tower_h": 170,
+      "ground_ft": 1217
     },
     {
       "letter": "A",
@@ -113,7 +125,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 4.66
+      "in_ring_acres": 4.66,
+      "tower_h": 245,
+      "ground_ft": 1173
     },
     {
       "letter": "CL",
@@ -123,7 +137,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 5.37
+      "in_ring_acres": 5.37,
+      "tower_h": 160,
+      "ground_ft": 1228
     },
     {
       "letter": "B",
@@ -133,7 +149,9 @@
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 4.48
+      "in_ring_acres": 4.48,
+      "tower_h": 215,
+      "ground_ft": 1193
     },
     {
       "letter": "CG",
@@ -143,7 +161,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 5.96
+      "in_ring_acres": 5.96,
+      "tower_h": 220,
+      "ground_ft": 1166
     },
     {
       "letter": "CE",
@@ -153,7 +173,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 1.93
+      "in_ring_acres": 1.93,
+      "tower_h": 190,
+      "ground_ft": 1195
     },
     {
       "letter": "CD",
@@ -163,7 +185,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.91
+      "in_ring_acres": 0.91,
+      "tower_h": 225,
+      "ground_ft": 1164
     },
     {
       "letter": "CL",
@@ -173,7 +197,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 10.69
+      "in_ring_acres": 10.69,
+      "tower_h": 125,
+      "ground_ft": 1260
     },
     {
       "letter": "BZ",
@@ -183,7 +209,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 3.17
+      "in_ring_acres": 3.17,
+      "tower_h": 170,
+      "ground_ft": 1216
     },
     {
       "letter": "CC",
@@ -193,7 +221,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "CB",
@@ -203,7 +233,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "CA",
@@ -213,7 +245,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BX",
@@ -223,7 +257,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BT",
@@ -233,7 +269,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BQ",
@@ -243,7 +281,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BN",
@@ -253,7 +293,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BH",
@@ -263,7 +305,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BC",
@@ -273,7 +317,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.21
+      "in_ring_acres": 0.21,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AR",
@@ -283,7 +329,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.28
+      "in_ring_acres": 0.28,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AS",
@@ -293,7 +341,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AT",
@@ -303,7 +353,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "CF",
@@ -313,7 +365,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.01
+      "in_ring_acres": 0.01,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BY",
@@ -323,7 +377,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BW",
@@ -333,7 +389,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BU",
@@ -343,7 +401,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BS",
@@ -353,7 +413,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.14
+      "in_ring_acres": 0.14,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BP",
@@ -363,7 +425,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.14
+      "in_ring_acres": 0.14,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BM",
@@ -373,7 +437,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.14
+      "in_ring_acres": 0.14,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BI",
@@ -383,7 +449,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.13
+      "in_ring_acres": 0.13,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BE",
@@ -393,7 +461,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AZ",
@@ -403,7 +473,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.21
+      "in_ring_acres": 0.21,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BV",
@@ -413,7 +485,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BR",
@@ -423,7 +497,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BO",
@@ -433,7 +509,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BK",
@@ -443,7 +521,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BF",
@@ -453,7 +533,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BB",
@@ -463,7 +545,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.24
+      "in_ring_acres": 0.24,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AV",
@@ -473,7 +557,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AW",
@@ -483,7 +569,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.22
+      "in_ring_acres": 0.22,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AX",
@@ -493,7 +581,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.33
+      "in_ring_acres": 0.33,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AE",
@@ -503,7 +593,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AA",
@@ -513,7 +605,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "X",
@@ -523,7 +617,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "U",
@@ -533,7 +629,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "S",
@@ -543,7 +641,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "R",
@@ -553,7 +653,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "Q",
@@ -563,7 +665,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "P",
@@ -573,7 +677,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "O",
@@ -583,7 +689,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "M",
@@ -593,7 +701,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "N",
@@ -603,7 +713,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.17
+      "in_ring_acres": 0.17,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "H",
@@ -613,7 +725,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 6.67
+      "in_ring_acres": 6.67,
+      "tower_h": 150,
+      "ground_ft": 1235
     },
     {
       "letter": "AL",
@@ -623,7 +737,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.69
+      "in_ring_acres": 0.69,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AN",
@@ -633,7 +749,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.4
+      "in_ring_acres": 0.4,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AM",
@@ -643,7 +761,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 2.07
+      "in_ring_acres": 2.07,
+      "tower_h": 165,
+      "ground_ft": 1224
     },
     {
       "letter": "W",
@@ -653,7 +773,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.24
+      "in_ring_acres": 0.24,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "Z",
@@ -663,7 +785,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.2
+      "in_ring_acres": 0.2,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AC",
@@ -673,7 +797,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.25
+      "in_ring_acres": 0.25,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AG",
@@ -683,7 +809,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.26
+      "in_ring_acres": 0.26,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AH",
@@ -693,7 +821,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.26
+      "in_ring_acres": 0.26,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AJ",
@@ -703,7 +833,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.19
+      "in_ring_acres": 0.19,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AK",
@@ -713,7 +845,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.11
+      "in_ring_acres": 0.11,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AI",
@@ -723,7 +857,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Pursue",
-      "in_ring_acres": 2.71
+      "in_ring_acres": 2.71,
+      "tower_h": 165,
+      "ground_ft": 1223
     },
     {
       "letter": "AF",
@@ -733,7 +869,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.87
+      "in_ring_acres": 0.87,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BL",
@@ -743,7 +881,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.0
+      "in_ring_acres": 0.0,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BJ",
@@ -753,7 +893,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.02
+      "in_ring_acres": 0.02,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BG",
@@ -763,7 +905,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.04
+      "in_ring_acres": 0.04,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BD",
@@ -773,7 +917,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.06
+      "in_ring_acres": 0.06,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "BA",
@@ -783,7 +929,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.06
+      "in_ring_acres": 0.06,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AY",
@@ -793,7 +941,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.07
+      "in_ring_acres": 0.07,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AU",
@@ -803,7 +953,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.07
+      "in_ring_acres": 0.07,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AQ",
@@ -813,7 +965,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AP",
@@ -823,7 +977,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.02
+      "in_ring_acres": 0.02,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AO",
@@ -833,7 +989,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.0
+      "in_ring_acres": 0.0,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "D",
@@ -843,7 +1001,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.41
+      "in_ring_acres": 0.41,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "E",
@@ -853,7 +1013,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.11
+      "in_ring_acres": 0.11,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "F",
@@ -863,7 +1025,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Unresolved",
-      "in_ring_acres": 0.45
+      "in_ring_acres": 0.45,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "G",
@@ -873,7 +1037,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.16
+      "in_ring_acres": 0.16,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "CL",
@@ -882,8 +1048,10 @@
       "district": "R-1",
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
-      "disposition": "Pursue",
-      "in_ring_acres": 0.94
+      "disposition": "Unresolved",
+      "in_ring_acres": 0.94,
+      "tower_h": 175,
+      "ground_ft": 1214
     },
     {
       "letter": "I",
@@ -893,7 +1061,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.06
+      "in_ring_acres": 0.06,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "L",
@@ -903,7 +1073,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.24
+      "in_ring_acres": 0.24,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "K",
@@ -913,7 +1085,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "J",
@@ -923,7 +1097,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.14
+      "in_ring_acres": 0.14,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "T",
@@ -933,7 +1109,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.24
+      "in_ring_acres": 0.24,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "V",
@@ -943,7 +1121,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.18
+      "in_ring_acres": 0.18,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "Y",
@@ -953,7 +1133,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.12
+      "in_ring_acres": 0.12,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AB",
@@ -963,7 +1145,9 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.06
+      "in_ring_acres": 0.06,
+      "tower_h": 125,
+      "ground_ft": null
     },
     {
       "letter": "AD",
@@ -973,10 +1157,322 @@
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
       "disposition": "Do not pursue",
-      "in_ring_acres": 0.0
+      "in_ring_acres": 0.0,
+      "tower_h": 125,
+      "ground_ft": null
     }
   ],
   "towers_2mi": 15,
+  "towers_2mi_split": {
+    "constructed": 14,
+    "granted": 1,
+    "pending": 0,
+    "other": 0
+  },
+  "towers_gone_2mi": [
+    {
+      "reg": "1020795",
+      "status": "Dismissed",
+      "owner": "MIDAMERICAN ENERGY CO",
+      "dist_ft": 7087
+    },
+    {
+      "reg": "1212594",
+      "status": "Terminated",
+      "owner": "Alltel Communications of Nebraska, Inc.",
+      "dist_ft": 8413
+    }
+  ],
+  "towers_edge": [
+    {
+      "reg": "1269146",
+      "status": "Constructed",
+      "owner": "Pottawattamie, County of",
+      "dist_ft": 10773
+    },
+    {
+      "reg": "1221355",
+      "status": "Granted (not constructed)",
+      "owner": "Qwest Wireless, L.L.C.",
+      "dist_ft": 10841
+    },
+    {
+      "reg": "1201410",
+      "status": "Constructed",
+      "owner": "UNION PACIFIC RAILROAD COMPANY",
+      "dist_ft": 11226
+    }
+  ],
+  "base_ground_ft": 1260,
+  "base_ground_src": "usgs",
+  "target_amsl": 1380.0,
+  "n_landlords_pursue": 11,
+  "ranking": [
+    {
+      "letter": "H",
+      "owner": "MCKEE, DIANE S.",
+      "pin": "754319228014",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 150,
+      "score": 66,
+      "parts": {
+        "proximity": 0.8,
+        "zoning": 0.4,
+        "elevation": 0.58,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 0.66
+      },
+      "dist_ft": 196,
+      "ground_diff_ft": -25,
+      "acres": 2.85,
+      "n_pursue_parcels": 1,
+      "why": "2.8 ac buildable; borders the relo-tower parcel; no situs address - check access; 1 condition(s)",
+      "rank": 1
+    },
+    {
+      "letter": "CL",
+      "owner": "COUNCIL BLUFFS, CITY OF",
+      "pin": "754319226001",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 125,
+      "score": 49,
+      "parts": {
+        "proximity": 1.0,
+        "zoning": 0.4,
+        "elevation": 1.0,
+        "room": 1.0,
+        "access": 0.4,
+        "clean": 1.0
+      },
+      "dist_ft": 0,
+      "ground_diff_ft": 0,
+      "acres": 7.37,
+      "n_pursue_parcels": 2,
+      "why": "7.4 ac buildable; tower already on parcel (ASR 1228914, ASR 1206271; score x0.6); public owner - lease needs a council/board vote; no situs address - check access",
+      "rank": 2
+    },
+    {
+      "letter": "BZ",
+      "owner": "WEIKERT, BRET R-JESSIE L",
+      "pin": "754319226002",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 170,
+      "score": 47,
+      "parts": {
+        "proximity": 0.54,
+        "zoning": 0.4,
+        "elevation": 0.27,
+        "room": 0.14,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 447,
+      "ground_diff_ft": -44,
+      "acres": 0.14,
+      "n_pursue_parcels": 1,
+      "why": "0.1 ac buildable; borders the relo-tower parcel; 1 condition(s)",
+      "rank": 3
+    },
+    {
+      "letter": "B",
+      "owner": "MCKEE, DIANE S",
+      "pin": "754318476008",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 215,
+      "score": 40,
+      "parts": {
+        "proximity": 0.49,
+        "zoning": 0.4,
+        "elevation": 0.0,
+        "room": 0.48,
+        "access": 1.0,
+        "clean": 0.0
+      },
+      "dist_ft": 504,
+      "ground_diff_ft": -67,
+      "acres": 0.48,
+      "n_pursue_parcels": 1,
+      "why": "0.5 ac buildable; borders the relo-tower parcel; 4 condition(s)",
+      "rank": 4
+    },
+    {
+      "letter": "AI",
+      "owner": "JONES, SHAWN D-AMANDA N",
+      "pin": "754319229016",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 165,
+      "score": 39,
+      "parts": {
+        "proximity": 0.27,
+        "zoning": 0.4,
+        "elevation": 0.38,
+        "room": 0.05,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 713,
+      "ground_diff_ft": -37,
+      "acres": 0.05,
+      "n_pursue_parcels": 1,
+      "why": "0.0 ac buildable; 1 condition(s)",
+      "rank": 5
+    },
+    {
+      "letter": "A",
+      "owner": "CHRISTIAN, KEVIN J-MICHELLE M",
+      "pin": "754318476006",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 245,
+      "score": 39,
+      "parts": {
+        "proximity": 0.19,
+        "zoning": 0.4,
+        "elevation": 0.0,
+        "room": 1.0,
+        "access": 1.0,
+        "clean": 0.0
+      },
+      "dist_ft": 793,
+      "ground_diff_ft": -87,
+      "acres": 2.99,
+      "n_pursue_parcels": 1,
+      "why": "3.0 ac buildable; 4 condition(s)",
+      "rank": 6
+    },
+    {
+      "letter": "CJ",
+      "owner": "ZIMMER, MATTHEW LEE AND KACI",
+      "pin": "754318454007",
+      "jurisdiction": "council_bluffs",
+      "district": "R-3",
+      "level": 4,
+      "tower_h": 170,
+      "score": 36,
+      "parts": {
+        "proximity": 0.22,
+        "zoning": 0.4,
+        "elevation": 0.28,
+        "room": 0.05,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 760,
+      "ground_diff_ft": -43,
+      "acres": 0.05,
+      "n_pursue_parcels": 1,
+      "why": "0.0 ac buildable; borders the relo-tower parcel; 1 condition(s)",
+      "rank": 7
+    },
+    {
+      "letter": "AM",
+      "owner": "BURK, ARLO E JR-SANDRA D",
+      "pin": "754319229007",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 165,
+      "score": 35,
+      "parts": {
+        "proximity": 0.15,
+        "zoning": 0.4,
+        "elevation": 0.4,
+        "room": 0.0,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 837,
+      "ground_diff_ft": -36,
+      "acres": 0.0,
+      "n_pursue_parcels": 1,
+      "why": "0.0 ac buildable; 1 condition(s)",
+      "rank": 8
+    },
+    {
+      "letter": "CK",
+      "owner": "COLE, MATTHEW B",
+      "pin": "754318451021",
+      "jurisdiction": "council_bluffs",
+      "district": "R-3",
+      "level": 4,
+      "tower_h": 175,
+      "score": 30,
+      "parts": {
+        "proximity": 0.04,
+        "zoning": 0.4,
+        "elevation": 0.23,
+        "room": 0.01,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 936,
+      "ground_diff_ft": -46,
+      "acres": 0.01,
+      "n_pursue_parcels": 1,
+      "why": "0.0 ac buildable; 1 condition(s)",
+      "rank": 9
+    },
+    {
+      "letter": "CE",
+      "owner": "HAYMARKET RENTALS LLC",
+      "pin": "754319203028",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 190,
+      "score": 27,
+      "parts": {
+        "proximity": 0.05,
+        "zoning": 0.4,
+        "elevation": 0.0,
+        "room": 0.02,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 925,
+      "ground_diff_ft": -65,
+      "acres": 0.02,
+      "n_pursue_parcels": 1,
+      "why": "0.0 ac buildable; borders the relo-tower parcel; 1 condition(s)",
+      "rank": 10
+    },
+    {
+      "letter": "C",
+      "owner": "ABEL, LANNING K-VIRGINIA S",
+      "pin": "754317351003",
+      "jurisdiction": "pottawattamie_county",
+      "district": "R-2",
+      "level": 4,
+      "tower_h": 170,
+      "score": 23,
+      "parts": {
+        "proximity": 0.01,
+        "zoning": 0.4,
+        "elevation": 0.33,
+        "room": 0.0,
+        "access": 1.0,
+        "clean": 0.0
+      },
+      "dist_ft": 974,
+      "ground_diff_ft": -40,
+      "acres": 0.0,
+      "n_pursue_parcels": 1,
+      "why": "0.0 ac buildable; 3 condition(s)",
+      "rank": 11
+    }
+  ],
   "towers_half_mi": 2,
   "relo": {
     "reg": "1228914",
