@@ -10,3 +10,5 @@ inputs/archive/
 .claude/
 *.tmp
 ~$*
+client_data/
+output/_app_jobs/

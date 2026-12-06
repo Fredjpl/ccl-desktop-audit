@@ -13,8 +13,11 @@
       "text": "Private-use airfield 10,669 ft away (no Part 77 notice trigger for private fields, but check for local airport zoning)."
     }
   ],
+  "completeness": "COMPLETE",
+  "completeness_notes": [],
   "proceed": true,
   "reason": "",
+  "reco_summary": "26 parcel(s) can hold a tower of the height their ground needs (430-550 ft) inside the ring under the stated assumptions",
   "level": 2,
   "jurisdictions": [
     {
@@ -769,5 +772,102 @@
     "dist_ft": 3
   },
   "filled_inputs": {},
-  "warnings": []
+  "warnings": [],
+  "sources": {
+    "parcels": {
+      "status": "cache",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 51
+    },
+    "municipal": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 0
+    },
+    "county_zoning": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 1
+    },
+    "cb_zoning": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 0
+    },
+    "buildings": {
+      "status": "cache",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 27
+    },
+    "flood": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 2
+    },
+    "wetlands": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 25
+    },
+    "airports": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 1
+    },
+    "asr": {
+      "status": "live",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 1
+    },
+    "elevation": {
+      "status": "live",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 70
+    }
+  },
+  "coverage": 0.977,
+  "needs": [
+    {
+      "key": "anchors",
+      "what": "Room for guy anchors",
+      "why": "A guyed tower of 505 ft needs anchors about 404 ft out; they do not fit on this owner's land.",
+      "get": "landowner / neighbour; Tinlam construction",
+      "provide": "Yes / No answer with who confirmed it",
+      "put": "client_data/TI-OPP-35820/TI-OPP-35820_fill_in.xlsx, sheet 'Parcel questions'"
+    },
+    {
+      "key": "access",
+      "what": "Road access / frontage of candidate parcels",
+      "why": "Access was assumed, not tested; a landlocked parcel or a long access road can make a parcel unworkable.",
+      "get": "Ring drive (field visit)",
+      "provide": "Per parcel: road access OK (Yes / No), exclude (Yes), notes",
+      "put": "client_data/TI-OPP-35820/TI-OPP-35820_fill_in.xlsx, sheet 'Field visit'"
+    }
+  ],
+  "place": {
+    "county": "Pottawattamie County",
+    "retrieved": "2026-12-06",
+    "city": null
+  },
+  "kb_jurisdictions": [
+    "council_bluffs",
+    "iowa_8c",
+    "oakland",
+    "pottawattamie_county"
+  ],
+  "client": {
+    "files": {},
+    "values": {},
+    "problems": []
+  }
 }

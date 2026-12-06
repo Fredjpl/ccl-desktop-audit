@@ -9,8 +9,11 @@
       "text": "Tower height 275 ft > 200 ft AGL: FAA Form 7460-1 notice required (14 CFR 77.9(a)) regardless of airports."
     }
   ],
+  "completeness": "COMPLETE",
+  "completeness_notes": [],
   "proceed": true,
   "reason": "",
+  "reco_summary": "27 parcel(s) can hold a tower of the height their ground needs (275-380 ft) inside the ring under the stated assumptions",
   "level": 2,
   "jurisdictions": [
     {
@@ -790,5 +793,102 @@
     "dist_ft": 13
   },
   "filled_inputs": {},
-  "warnings": []
+  "warnings": [],
+  "sources": {
+    "parcels": {
+      "status": "cache",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 48
+    },
+    "municipal": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 0
+    },
+    "county_zoning": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 2
+    },
+    "cb_zoning": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 0
+    },
+    "buildings": {
+      "status": "cache",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 45
+    },
+    "flood": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 1
+    },
+    "wetlands": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 16
+    },
+    "airports": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 0
+    },
+    "asr": {
+      "status": "live",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 2
+    },
+    "elevation": {
+      "status": "live",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 70
+    }
+  },
+  "coverage": 0.907,
+  "needs": [
+    {
+      "key": "rf_lower",
+      "what": "RF tolerance for lower ground at this parcel",
+      "why": "At 275 ft the parcel passes every test, but its ground is 57 ft below the existing site, so holding the antenna AMSL needs 335 ft, where it fails: Every candida",
+      "get": "Tinlam RF engineering",
+      "provide": "Yes / No answer with who confirmed it",
+      "put": "client_data/TI-OPP-34659/TI-OPP-34659_fill_in.xlsx, sheet 'Parcel questions'"
+    },
+    {
+      "key": "access",
+      "what": "Road access / frontage of candidate parcels",
+      "why": "Access was assumed, not tested; a landlocked parcel or a long access road can make a parcel unworkable.",
+      "get": "Ring drive (field visit)",
+      "provide": "Per parcel: road access OK (Yes / No), exclude (Yes), notes",
+      "put": "client_data/TI-OPP-34659/TI-OPP-34659_fill_in.xlsx, sheet 'Field visit'"
+    }
+  ],
+  "place": {
+    "county": "Pottawattamie County",
+    "retrieved": "2026-12-06",
+    "city": null
+  },
+  "kb_jurisdictions": [
+    "council_bluffs",
+    "iowa_8c",
+    "oakland",
+    "pottawattamie_county"
+  ],
+  "client": {
+    "files": {},
+    "values": {},
+    "problems": []
+  }
 }

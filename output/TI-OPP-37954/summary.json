@@ -9,8 +9,11 @@
       "text": "Public-use airport 19,543 ft from ring centre (W); 100:1 notice surface allows ~195 ft at that distance."
     }
   ],
+  "completeness": "COMPLETE",
+  "completeness_notes": [],
   "proceed": true,
   "reason": "",
+  "reco_summary": "12 parcel(s) can hold a tower of the height their ground needs (125-245 ft) inside the ring under the stated assumptions",
   "level": 4,
   "jurisdictions": [
     {
@@ -1482,5 +1485,118 @@
     "dist_ft": 0
   },
   "filled_inputs": {},
-  "warnings": []
+  "warnings": [],
+  "sources": {
+    "parcels": {
+      "status": "cache",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 161
+    },
+    "municipal": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 1
+    },
+    "county_zoning": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 1
+    },
+    "cb_zoning": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 2
+    },
+    "buildings": {
+      "status": "cache",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 186
+    },
+    "flood": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 1
+    },
+    "wetlands": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 2
+    },
+    "airports": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 2
+    },
+    "asr": {
+      "status": "live",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 15
+    },
+    "elevation": {
+      "status": "live",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 70
+    }
+  },
+  "coverage": 0.949,
+  "needs": [
+    {
+      "key": "cb_relief",
+      "what": "Whether the Zoning Board of Adjustment would reduce the dwelling setback",
+      "why": "Every candidate base point is within 125 ft of 3 dwelling footprint(s) (CBMC 15.31.050(D)(1) (100% of tower height to residential dwellings; dwelling = building",
+      "get": "Council Bluffs Community Development (pre-application meeting)",
+      "provide": "Yes / No answer with who confirmed it",
+      "put": "client_data/TI-OPP-37954/TI-OPP-37954_fill_in.xlsx, sheet 'Parcel questions'"
+    },
+    {
+      "key": "rf_lower",
+      "what": "RF tolerance for lower ground at this parcel",
+      "why": "At 125 ft the parcel passes every test, but its ground is 94 ft below the existing site, so holding the antenna AMSL needs 220 ft, where it fails: Proposed 220 ",
+      "get": "Tinlam RF engineering",
+      "provide": "Yes / No answer with who confirmed it",
+      "put": "client_data/TI-OPP-37954/TI-OPP-37954_fill_in.xlsx, sheet 'Parcel questions'"
+    },
+    {
+      "key": "chapter",
+      "what": "CBMC Chapter 15.02 conditional use procedure details (notice, hearing schedule, fees)",
+      "why": "Governs the CUP hearing; not captured in this knowledge base.",
+      "get": "the city code website (manual copy)",
+      "provide": "Chapter text (PDF/TXT)",
+      "put": "client_data/_shared/ordinances/ - then ask the tool maintainer to add its limits"
+    },
+    {
+      "key": "access",
+      "what": "Road access / frontage of candidate parcels",
+      "why": "Access was assumed, not tested; a landlocked parcel or a long access road can make a parcel unworkable.",
+      "get": "Ring drive (field visit)",
+      "provide": "Per parcel: road access OK (Yes / No), exclude (Yes), notes",
+      "put": "client_data/TI-OPP-37954/TI-OPP-37954_fill_in.xlsx, sheet 'Field visit'"
+    }
+  ],
+  "place": {
+    "county": "Pottawattamie County",
+    "retrieved": "2026-12-06",
+    "city": "Council Bluffs"
+  },
+  "kb_jurisdictions": [
+    "council_bluffs",
+    "iowa_8c",
+    "oakland",
+    "pottawattamie_county"
+  ],
+  "client": {
+    "files": {},
+    "values": {},
+    "problems": []
+  }
 }

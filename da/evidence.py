@@ -24,6 +24,7 @@ class Evidence:
     retrieved: str = ""         # ISO date of retrieval
     derived_from: list[str] = field(default_factory=list)
     verified: Optional[bool] = None   # for documents: did the quote match the source text?
+    raw: list[str] = field(default_factory=list)   # raw responses on disk (data/cache/...) behind a dataset record
 
     def cite(self) -> str:
         return f"[{self.id}]"

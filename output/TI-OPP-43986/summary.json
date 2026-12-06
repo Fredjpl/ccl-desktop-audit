@@ -9,8 +9,11 @@
       "text": "Tower height 220 ft > 200 ft AGL: FAA Form 7460-1 notice required (14 CFR 77.9(a)) regardless of airports."
     }
   ],
+  "completeness": "COMPLETE",
+  "completeness_notes": [],
   "proceed": true,
   "reason": "",
+  "reco_summary": "25 parcel(s) can hold a tower of the height their ground needs (235-325 ft) inside the ring under the stated assumptions",
   "level": 4,
   "jurisdictions": [
     {
@@ -4074,5 +4077,126 @@
     "radius_ft": "TI-OPP-43986 Desktop Audit-with zoning_5.02.26 - MOST RECENT DA DOCUMENT.docx (client Drive, Desktop Audit folder)",
     "ground_ft": "10589537_Tinlam_HYDRA SCIP_Central_MI IN - MOST RECENT SCIP DOCUMENT.xlsx (client Drive, SCIP folder)"
   },
-  "warnings": []
+  "warnings": [],
+  "sources": {
+    "parcels": {
+      "status": "cache",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 424
+    },
+    "municipal": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 1
+    },
+    "county_zoning": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 2
+    },
+    "cb_zoning": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 0
+    },
+    "buildings": {
+      "status": "cache",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 544
+    },
+    "flood": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 5
+    },
+    "wetlands": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 32
+    },
+    "airports": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 0
+    },
+    "asr": {
+      "status": "live",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 2
+    },
+    "elevation": {
+      "status": "live",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "n": 70
+    }
+  },
+  "coverage": 0.946,
+  "needs": [
+    {
+      "key": "flood_policy",
+      "what": "Client policy on floodplain / wetland compounds",
+      "why": "The only base locations that meet zoning lie in a FEMA special flood hazard area or NWI wetland.",
+      "get": "Tinlam (client policy)",
+      "provide": "Allowed / Not allowed",
+      "put": "client_data/TI-OPP-43986/TI-OPP-43986_fill_in.xlsx, sheet 'Site values'"
+    },
+    {
+      "key": "district",
+      "what": "Zoning district of some parcels",
+      "why": "The district decides whether a tower is allowed and how (by right / conditional).",
+      "get": "Official zoning map from Oakland planning / clerk (GIS file if they have one, else PDF)",
+      "provide": "A zoning GIS file, or the district per parcel typed in the workbook",
+      "put": "client_data/TI-OPP-43986/zoning_map/ (GIS file) or client_data/TI-OPP-43986/TI-OPP-43986_fill_in.xlsx, sheet 'Parcel questions'"
+    },
+    {
+      "key": "oak_radio",
+      "what": "Whether a cellular tower counts as a 'Radio tower' special use (Oakland Sec. 5.A.7)",
+      "why": "If yes, a Council special use permit is available in any district; if no, only M-1 allows towers and elsewhere a text amendment is needed (the client's 2026 DA ",
+      "get": "City of Oakland Zoning Official (written interpretation)",
+      "provide": "Yes / No",
+      "put": "client_data/TI-OPP-43986/TI-OPP-43986_fill_in.xlsx, sheet 'Site values'"
+    },
+    {
+      "key": "anchors",
+      "what": "Room for guy anchors",
+      "why": "A guyed tower of 315 ft needs anchors about 252 ft out; they do not fit on this owner's land.",
+      "get": "landowner / neighbour; Tinlam construction",
+      "provide": "Yes / No answer with who confirmed it",
+      "put": "client_data/TI-OPP-43986/TI-OPP-43986_fill_in.xlsx, sheet 'Parcel questions'"
+    },
+    {
+      "key": "access",
+      "what": "Road access / frontage of candidate parcels",
+      "why": "Access was assumed, not tested; a landlocked parcel or a long access road can make a parcel unworkable.",
+      "get": "Ring drive (field visit)",
+      "provide": "Per parcel: road access OK (Yes / No), exclude (Yes), notes",
+      "put": "client_data/TI-OPP-43986/TI-OPP-43986_fill_in.xlsx, sheet 'Field visit'"
+    }
+  ],
+  "place": {
+    "county": "Pottawattamie County",
+    "retrieved": "2026-12-06",
+    "city": "Oakland"
+  },
+  "kb_jurisdictions": [
+    "council_bluffs",
+    "iowa_8c",
+    "oakland",
+    "pottawattamie_county"
+  ],
+  "client": {
+    "files": {},
+    "values": {},
+    "problems": []
+  }
 }

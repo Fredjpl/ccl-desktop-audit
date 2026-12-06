@@ -1,0 +1,336 @@
+{
+  "site": "TI-OPP-36565",
+  "mode": "auto",
+  "total_seconds": 4.736,
+  "stages": [
+    {
+      "name": "setup (KB load + quote check)",
+      "depth": 0,
+      "seconds": 0.071,
+      "order": 0
+    },
+    {
+      "name": "fetch all sources (parallel)",
+      "depth": 0,
+      "seconds": 0.374,
+      "order": 1
+    },
+    {
+      "name": "fetch parcels  [parallel]",
+      "depth": 1,
+      "seconds": 0.003,
+      "order": 2
+    },
+    {
+      "name": "fetch municipal  [parallel]",
+      "depth": 1,
+      "seconds": 0.006,
+      "order": 3
+    },
+    {
+      "name": "fetch county_zoning  [parallel]",
+      "depth": 1,
+      "seconds": 0.005,
+      "order": 4
+    },
+    {
+      "name": "fetch cb_zoning  [parallel]",
+      "depth": 1,
+      "seconds": 0.01,
+      "order": 5
+    },
+    {
+      "name": "fetch buildings  [parallel]",
+      "depth": 1,
+      "seconds": 0.004,
+      "order": 6
+    },
+    {
+      "name": "fetch flood  [parallel]",
+      "depth": 1,
+      "seconds": 0.359,
+      "order": 7
+    },
+    {
+      "name": "fetch wetlands  [parallel]",
+      "depth": 1,
+      "seconds": 0.013,
+      "order": 8
+    },
+    {
+      "name": "fetch airports  [parallel]",
+      "depth": 1,
+      "seconds": 0.014,
+      "order": 9
+    },
+    {
+      "name": "fcc_asr (bulk file + scan)  [parallel]",
+      "depth": 1,
+      "seconds": 0.334,
+      "order": 10
+    },
+    {
+      "name": "elevation grid (USGS)  [parallel]",
+      "depth": 1,
+      "seconds": 0.365,
+      "order": 11
+    },
+    {
+      "name": "census county / city  [parallel]",
+      "depth": 1,
+      "seconds": 0.31,
+      "order": 12
+    },
+    {
+      "name": "coverage check",
+      "depth": 0,
+      "seconds": 0.0,
+      "order": 13
+    },
+    {
+      "name": "analyse parcels",
+      "depth": 0,
+      "seconds": 0.0,
+      "order": 14
+    },
+    {
+      "name": "base ground (USGS at centre)",
+      "depth": 0,
+      "seconds": 0.0,
+      "order": 15
+    },
+    {
+      "name": "per-candidate height (USGS per candidate + re-test)",
+      "depth": 0,
+      "seconds": 0.0,
+      "order": 16
+    },
+    {
+      "name": "degrade + site level + ranking",
+      "depth": 0,
+      "seconds": 0.034,
+      "order": 17
+    },
+    {
+      "name": "maps",
+      "depth": 0,
+      "seconds": 3.421,
+      "order": 18
+    },
+    {
+      "name": "basemap tiles",
+      "depth": 1,
+      "seconds": 0.091,
+      "order": 19
+    },
+    {
+      "name": "draw + save site_aerial.png",
+      "depth": 1,
+      "seconds": 0.256,
+      "order": 20
+    },
+    {
+      "name": "basemap tiles",
+      "depth": 1,
+      "seconds": 0.084,
+      "order": 21
+    },
+    {
+      "name": "draw + save street.png",
+      "depth": 1,
+      "seconds": 0.206,
+      "order": 22
+    },
+    {
+      "name": "basemap tiles",
+      "depth": 1,
+      "seconds": 0.091,
+      "order": 23
+    },
+    {
+      "name": "draw + save topo.png",
+      "depth": 1,
+      "seconds": 0.268,
+      "order": 24
+    },
+    {
+      "name": "basemap tiles",
+      "depth": 1,
+      "seconds": 0.088,
+      "order": 25
+    },
+    {
+      "name": "draw + save parcels.png",
+      "depth": 1,
+      "seconds": 0.238,
+      "order": 26
+    },
+    {
+      "name": "basemap tiles",
+      "depth": 1,
+      "seconds": 0.059,
+      "order": 27
+    },
+    {
+      "name": "draw + save zoning.png",
+      "depth": 1,
+      "seconds": 0.139,
+      "order": 28
+    },
+    {
+      "name": "basemap tiles",
+      "depth": 1,
+      "seconds": 0.086,
+      "order": 29
+    },
+    {
+      "name": "draw + save towers_ring.png",
+      "depth": 1,
+      "seconds": 0.225,
+      "order": 30
+    },
+    {
+      "name": "basemap tiles",
+      "depth": 1,
+      "seconds": 0.128,
+      "order": 31
+    },
+    {
+      "name": "draw + save towers_2mi.png",
+      "depth": 1,
+      "seconds": 0.257,
+      "order": 32
+    },
+    {
+      "name": "basemap tiles",
+      "depth": 1,
+      "seconds": 0.082,
+      "order": 33
+    },
+    {
+      "name": "draw + save flood.png",
+      "depth": 1,
+      "seconds": 0.259,
+      "order": 34
+    },
+    {
+      "name": "basemap tiles",
+      "depth": 1,
+      "seconds": 0.088,
+      "order": 35
+    },
+    {
+      "name": "draw + save wetlands.png",
+      "depth": 1,
+      "seconds": 0.247,
+      "order": 36
+    },
+    {
+      "name": "report (.docx build)",
+      "depth": 0,
+      "seconds": 0.477,
+      "order": 37
+    },
+    {
+      "name": "write summary + trace",
+      "depth": 0,
+      "seconds": 0.049,
+      "order": 38
+    }
+  ],
+  "http": {
+    "gis.pottcounty-ia.gov": {
+      "calls": 8,
+      "cache": 8,
+      "network": 0,
+      "failed": 0,
+      "network_seconds": 0.0,
+      "max_seconds": 0.0,
+      "retries": 0,
+      "slept": 0.0,
+      "bytes": 0
+    },
+    "gispublic.councilbluffs-ia.gov": {
+      "calls": 2,
+      "cache": 2,
+      "network": 0,
+      "failed": 0,
+      "network_seconds": 0.0,
+      "max_seconds": 0.0,
+      "retries": 0,
+      "slept": 0.0,
+      "bytes": 0
+    },
+    "hazards.fema.gov": {
+      "calls": 2,
+      "cache": 2,
+      "network": 0,
+      "failed": 0,
+      "network_seconds": 0.0,
+      "max_seconds": 0.0,
+      "retries": 0,
+      "slept": 0.0,
+      "bytes": 0
+    },
+    "fwspublicservices.wim.usgs.gov": {
+      "calls": 2,
+      "cache": 2,
+      "network": 0,
+      "failed": 0,
+      "network_seconds": 0.0,
+      "max_seconds": 0.0,
+      "retries": 0,
+      "slept": 0.0,
+      "bytes": 0
+    },
+    "services6.arcgis.com": {
+      "calls": 2,
+      "cache": 2,
+      "network": 0,
+      "failed": 0,
+      "network_seconds": 0.0,
+      "max_seconds": 0.0,
+      "retries": 0,
+      "slept": 0.0,
+      "bytes": 0
+    },
+    "data.fcc.gov": {
+      "calls": 2,
+      "cache": 2,
+      "network": 0,
+      "failed": 0,
+      "network_seconds": 0.0,
+      "max_seconds": 0.0,
+      "retries": 0,
+      "slept": 0.0,
+      "bytes": 0
+    },
+    "tigerweb.geo.census.gov": {
+      "calls": 4,
+      "cache": 4,
+      "network": 0,
+      "failed": 0,
+      "network_seconds": 0.0,
+      "max_seconds": 0.0,
+      "retries": 0,
+      "slept": 0.0,
+      "bytes": 0
+    },
+    "epqs.nationalmap.gov": {
+      "calls": 69,
+      "cache": 69,
+      "network": 0,
+      "failed": 0,
+      "network_seconds": 0.0,
+      "max_seconds": 0.0,
+      "retries": 0,
+      "slept": 0.0,
+      "bytes": 0
+    }
+  },
+  "counts": {
+    "parcels": 0,
+    "buildings": 0,
+    "pursue": 0
+  }
+}

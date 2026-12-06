@@ -5,6 +5,127 @@ document, an e-mail, a training recording, or a bug found while checking results
 
 ---
 
+## v0.7 - Local app: generate, see what is missing, upload and answer in a browser (2026-12-05)
+
+Reason: v0.6 let a client supply data without code, but through folders, an Excel workbook and a .bat file. The user
+found that still too complicated for professionals who do not code, and asked for a simple front end. In it a client
+generates reports, sees which data the tool already has (nothing to upload) and which is missing (what type, from
+where), uploads it or answers in place, and is told at once whether an upload can be read. The MVP takes the
+client's data as correct; checking it online and an agent that searches for missing data are next steps
+(ARCHITECTURE.md section f).
+
+| # | Change | Why |
+|---|---|---|
+| 1 | **Local app** (`da/app.py`, one page `da/app_static/index.html`): site list with status, per-site page with three steps (generate / supply what is missing / generate again), recommendation, download of the .docx. `Start Desktop Audit app.bat` opens it. | One place to work, no folders or command line. |
+| 2 | **"Data for this site" checklist**: each kind of data (parcels, city limits, zoning rules per jurisdiction, districts, buildings, FEMA, USFWS, FAA, FCC, USGS, road access) shown as Built in / Yours / Needed / Waiting / Retry. | The client sees what not to supply: the tool already has it. |
+| 3 | **Task list = the report's "What to supply next"**, each with its action in place: a drop zone with the accepted formats and a choice "this site / every site it covers" for map files; three steps for a missing jurisdiction's rules (upload the ordinance, download the template, upload it filled); "Answer it below" for questions. | The list tells the client what to get, from where, and where it goes; the page does the "where". |
+| 4 | **Uploads checked before they are stored** (`da/intake.py`): readable by the generator; polygons, not points or lines; a shapefile's .dbf present (.prj missing is a warning); a district column in a zoning map; at least one shape at this site's ring (catches a file for another county); ordinance has text (a scanned PDF is a warning); a rules workbook has the template's sheets, a filled district row and `filled_by`, with how many quotes were found word for word. Refused files are not stored; the reason is shown. A replaced or removed file goes to `client_data/_removed/`, never deleted. Files copied into the folders by hand are checked too. | A client learns at upload time, not after the next report, that a file cannot be used. |
+| 5 | **Answers in the browser**, written to the same fill-in workbook, checked the same way the generator reads them (source required, numbers, allowed values). Questions that can change the result are shown first (Unresolved parcels; Pursue parcels for the field visit); the rest behind "show all". | 43986 has 308 parcel questions, 179 of them on parcels already decided. Excel and the app stay interchangeable. |
+| 6 | **"You added files or answers since this report"** banner when a client file or answer is newer than the last run. | The client knows when to generate again. |
+| 7 | **Generate runs `da.cli generate` in a separate process**, its log in `output/_app_jobs/`; progress from `run_status.json`; Word / Excel locks reported in plain words. | Same report as the command line; a crash cannot take the app down. |
+| 8 | **Local only, standard library only**: `http.server` on 127.0.0.1; requests to any other host name are refused (DNS rebinding); every write needs a custom header a page on another site cannot send without a pre-flight the app never approves; site ids and file names validated; uploads capped at 400 MB. | Client data is sensitive; no new packages without permission. |
+| 9 | **The road-access item closes** once the field visit confirmed access on every Pursue parcel (B23). | It stayed on the list after the client had answered it. |
+| 10 | `summary.json` records the to-do list, place, built-in jurisdictions and client files; `--client-dir` / `DA_CLIENT_DIR` point the app and the generator at another client folder (demo, training). | The app reads these; a demo must not touch real client data. |
+
+Results:
+- 36565 walked through the app with synthetic data marked DEMO (scratch folders, not `client_data/`): INCOMPLETE (4
+  items) -> parcels and the rules workbook uploaded -> PROVISIONAL (2 items) -> buildings uploaded, field visit
+  answered -> COMPLETE, 2 Pursue, "Nothing is missing". A file for another county, a points file and a PDF map were
+  refused with their reasons; a rules quote copied wrong was flagged "not verified".
+- Dispositions on the five calibration sites are unchanged.
+- 237 tests pass (23 new in `test_app.py`). Bugs found: B21-B24 in docs/TEST_REPORT.md.
+
+---
+
+## v0.6 - Client data intake: what is missing, where to get it, where to put it (2026-12-05)
+
+Reason: the tool serves professionals who may not read code. They take a report into the field or to a planning
+office, come back with new data, and need to put it in and re-run without editing `supplements.yaml`,
+`overrides.yaml` or the code. What they supply may change the tool's assumptions; it must win. 36565 (Woodbury
+County, outside the covered area) was the case: the report said "INCOMPLETE" but not what to fetch or where to put
+it.
+
+| # | Change | Why |
+|---|---|---|
+| 1 | **`client_data/` folders**: one per site and `_shared/`, each with `parcels/`, `city_limits/`, `zoning_map/`, `buildings/`, `ordinances/` and a `_WHAT_GOES_HERE.txt`; `client_data/README.txt`. Created on a site's first run. | A place to drop files that needs no explanation. |
+| 2 | **GeoJSON / Shapefile (.shp+.dbf+.prj or .zip) / KML / KMZ reader** (`da/sources/geofiles.py`), written without new packages; any coordinate system with a `.prj` or GeoJSON CRS; column names matched by synonyms (PIN / PARCELID / APN ...). | These are what county GIS offices and Google Earth export. No downloads without permission, so no pyshp / fiona. |
+| 3 | **Fill-in workbook** per site (`client_data/<id>/<id>_fill_in.xlsx`): "Start here" (the to-do list), "Site values", "Parcel questions", "Field visit". Answers need a source; answers are carried over when the workbook is rewritten. | Replaces hand-editing YAML. A source per answer keeps the evidence chain intact. |
+| 4 | **Zoning-rules workbook** for a jurisdiction without rules (`client_data/_shared/zoning_rules/`): general rules (height, setback, separations as ft / H / n%H), one row per district, quotes word for word. Used only with `filled_by`; every quote is checked against the ordinance file supplied. The jurisdiction is then analysed like a built-in one. | Sioux City and Woodbury County have no rules in the tool; a client can now add them without code, and wrong quotes are caught. |
+| 5 | **Client data wins.** Client files replace the public layer of the same kind. Site values replace sheet values and defaults (ground, radius, RAD, a fixed tower height, compound size). Answers decide open questions (district, guy anchors, RF tolerance, Board of Adjustment relief, flood policy, Oakland "radio tower"). Field-visit exclusions override desk findings. Each one is an input evidence item. | User requirement. |
+| 6 | **Report**: "What to supply next" (what / why / where to get it / what to provide / where to put it); "Client-supplied data used in this report" (each file, value, answer and rules workbook, and anything not used with the reason); a section per client-ruled jurisdiction; new source statuses "client file", "Census fallback", "not covered"; the status box points to the workbook. | The client reads the report, not the code. |
+| 7 | **Outside Pottawattamie County**: the US Census names the county and city. Census places stand in for city limits. The county's unincorporated land is its own jurisdiction. The public building layer is "not covered" (B17). The site stays INCOMPLETE while half the ring has no zoning rules (B18). | 36565: the report can now name Woodbury County and Sioux City, and no test counts as passed on data that does not exist. |
+| 8 | **`Generate report.bat`**: double-click, type site numbers (or ALL), opens the output and client_data folders. | No command line needed. |
+
+The legacy `supplements.yaml` / `overrides.yaml` still work; where both give a value, the workbook wins.
+
+Results:
+- Dispositions on the five calibration sites are unchanged (real-data regression).
+- 36565 now lists 4 items: Woodbury County parcels, City of Sioux City rules, buildings, and road access.
+- The 36565 path was run end to end with synthetic files, clearly marked DEMO. Parcels alone: INCOMPLETE (no rules).
+  Adding rules, buildings and one field-visit exclusion: COMPLETE, 1 Pursue, 3 Do not pursue, as supplied.
+- 214 tests pass (28 new in `test_client_data.py`).
+- Four defects found and fixed while building it (B17-B20 in docs/TEST_REPORT.md).
+
+---
+
+## v0.5.1 - 36565 run problems, timing profile, parallel execution (2026-12-05)
+
+Reason: the user ran TI-OPP-36565 (Sioux City, Woodbury County) and reported an error and a long run (304 s), and
+asked for a per-stage timing report and for parallelism to cut latency. Re-running 36565 cold found four defects
+(B12-B16 in docs/TEST_REPORT.md). The timing profile showed that USGS elevation took 85-97% of a cold run.
+
+| # | Change | Why |
+|---|---|---|
+| 1 | **Timing profile.** Each site gets `profile.json`: stage and sub-stage seconds, HTTP calls per host (cache / network / failed / retries / back-off / MB). Each run writes `output/profile_report.md`, which checks every stage against a warm / cold budget. `da.cli profile` rebuilds the report. | User request: where does the time go, and is it reasonable? |
+| 2 | **USGS elevation by batch.** 3DEP ImageServer `getSamples` takes up to 200 points per request; cached points are reused; on failure, EPQS point queries run 16 at a time. | 68-440 one-point calls at 1-30 s each (20-30 s with 504s on 2026-12-05). Same DEM: identical to 0.01 ft on 100 cached points. |
+| 3 | **Per-candidate heights round by round**, with one batch per round. | Re-tests had been queried one point at a time: 257 s on 35482. |
+| 4 | **All 10 sources fetched in parallel**; evidence registered in a fixed order. | A cold run waited for the sum of all sources. Evidence ids unchanged (checked). |
+| 5 | **`--jobs N`**: sites run in N processes; the FCC file is fetched once first. | Batches of cold sites are network-bound. Warm: 6 sites in 44 s serial, 29 s with 4 jobs. |
+| 6 | **Circuit breaker counts only host-level failures.** | On 36565 the county server rejected one query, and the breaker then skipped three other county layers (B12). |
+| 7 | A cache-write failure keeps the answer; refresh mode reads each query and download once per run; the basemap zoom is capped at the provider's maximum. | B13, B15, B16. The zoom warning printed in red on 36565. |
+
+Results:
+- Cold runs: 36565 152 s → 20 s; 35482 689 s → 63 s; 43986 66 s (not run to the end on v0.5; estimated 20-40 min).
+- Warm runs: 5-11 s per site. Maps are now the largest share of a warm run (4-6.5 s).
+- Dispositions on all five calibration sites are unchanged.
+- 186 tests pass.
+
+36565 itself is INCOMPLETE by design: the ring is in Woodbury County, outside the parcel data this tool covers.
+
+---
+
+## v0.5 - Flow documentation, tests, fault tolerance (2026-12-04)
+
+Reason for the whole version: the client asked five questions about reliability. What if a source cannot be
+trusted? What if one of three API calls times out? What about missing, conflicting or expired data? What if a run
+stops halfway? How is a wrong answer traced and explained? v0.4 had no answer to most of them. Checking v0.4
+against injected failures found that several failures produced a wrong conclusion and did not just stop the run
+(table below). No disposition changed on the five calibration sites, which have complete data.
+
+| # | Change | Why |
+|---|---|---|
+| 1 | **docs/FLOW.md**: overall and per-parcel flow charts (Mermaid, plus PNG copies), the function and checks behind each of 20 steps, and the path taken by 15 kinds of input (county, Council Bluffs, split ring, Oakland, unknown city, blank cell, tall tower, ring outside the county, split parcel, zoning conflict, reviewer facts, source failure, interrupted run). | Client request 1: what checks and functions an input passes through, by kind of input. |
+| 2 | **Result status** COMPLETE / PROVISIONAL / INCOMPLETE, shown as a banner above the recommendation. INCOMPLETE ticks neither box. | v0.4 turned "no data" into a negative finding: with the parcel service down, or a ring outside the county (34620), it said "Do not proceed - Preclusive Zoning". |
+| 3 | **A check that could not run is never counted as passed** (`pipeline._degrade`). Buildings missing -> Pursue becomes Unresolved. Flood/wetland/zoning layer missing -> "not checked" condition. Airports/ASR missing -> open item. City limits or parcels missing -> INCOMPLETE. | v0.4 read a missing layer as "nothing there": no buildings meant separation passed; no city layer meant county rules applied. |
+| 4 | **Parcel coverage of the ring**: below 80% -> open item; below 30% -> INCOMPLETE. | 34620 lies outside Pottawattamie County; an empty answer is not evidence that no parcel fits. |
+| 5 | **HTTP layer**: retries only for timeouts, 429 and 5xx (a 404 is no longer retried); cache entries older than 30 days are re-fetched, and are used only with a "stale" flag when the source is down; circuit breaker after 3 failures per host; atomic cache writes; a corrupt cache file is treated as missing. | A corrupt cache file crashed a whole site; a dead host cost 3 retries on every call; old data was used with no date warning. |
+| 6 | **USGS no-data value (-1,000,000 ft) rejected.** | v0.4 used it as ground: target AMSL -999,905 ft. |
+| 7 | **Parcel split by a city limit**: the tower base is searched only in the part under the assigned jurisdiction; the other part is named; the parcel is Unresolved if its own part fails and the other part is 0.25 ac or more. | Client's edge case. v0.4 could place the base on the city side while applying county rules. |
+| 8 | **Zoning layer vs parcel record conflict**: same permission outcome -> the harder path (CUP) plus a condition; different outcome -> Unresolved. | v0.4 used the layer silently. A first v0.5 rule made every conflict Unresolved; that removed the client's own SCIP picks in 43986 (M, N, P: R-2 vs A-2, both allow a tower), so the rule only blocks when the conflict changes the outcome. |
+| 9 | **Reviewer overrides** (`inputs/overrides.yaml`): per-parcel facts such as an Oakland district, each with a required source, cited in the report as input evidence. Oakland M-1 -> by right, Level 2. | Several Unresolved items can only be closed by a person (the Oakland zoning map is on paper). There was no way to feed the answer back in. |
+| 10 | **Report**: "Human input needed to finalise" (fact, who supplies it, how many Unresolved parcels it could decide, how), "Data source status" (live / cache / stale / failed, records, date, effect), "Run record" evidence item (code version, cache mode). | The user must see how far the conclusion goes and what is needed to finish it. |
+| 11 | **trace.json** per site: each parcel's statements and evidence ids, each evidence item's raw cached response file, and a manifest (git version, mode, input row, overrides, KB problems). | Client question 5: a wrong answer must be traceable to input, data, rule or code. |
+| 12 | **Interrupted runs**: `run_status.json` records the stage; `--resume` skips sites completed with the same inputs; Ctrl+C exits 130; report/summary/trace written to temp files and moved into place; a .docx open in Word keeps the new version as `.new.docx` with a clear message; one failing site no longer stops the batch. | A crash could leave a half-written report that looked finished; a locked file stopped the batch. |
+| 13 | **Input checks**: swapped lat/lon (the check was unreachable before), positive longitude, outside the US, radius 100-26,400 ft, RAD <= 2,000 ft, duplicate id; exit code 1 when a requested id is rejected. | Unit errors (miles, inches) and swapped columns would have produced a plausible-looking wrong audit. |
+| 14 | **Ranking**: the public-owner pattern contained backspace characters in place of `\b` (an escaping error when the v0.3 file was written), so only ", CITY OF" matched. Fixed; all files scanned for control characters. | Found by a new test. Affected only the "Also note" text. |
+| 15 | **Tests** (`tests/`, 186: 176 offline + 10 live) and **docs/TEST_REPORT.md**, **docs/FAULT_TOLERANCE.md**. | Client requests 2 and 3. |
+
+Results: 176 passed, 10 live skipped offline; with `RUN_NETWORK=1` the 10 live checks pass. The five calibration
+sites give the v0.4 counts and are COMPLETE (parcel coverage 91-98%). 34620 is now INCOMPLETE with no
+recommendation.
+
+---
+
 ## v0.4 - Layout and readability (2026-12-04)
 
 Layout only: no rule, number or disposition changed (all five sites give the same Pursue / Unresolved / Do not pursue

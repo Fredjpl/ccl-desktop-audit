@@ -1,0 +1,7 @@
+# Facts supplied by a reviewer after a first run (docs/FAULT_TOLERANCE.md, section 5).
+# Every entry MUST name its source; it appears in the report as input evidence.
+# Example (not active):
+# TI-OPP-43986:
+#   parcels:
+#     "754012476019": {district: M-1, source: "Oakland zoning map from the City Clerk, received 2026-12-10"}
+{}

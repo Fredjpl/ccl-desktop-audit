@@ -66,21 +66,36 @@ def _ring(ctx, ax, color="#ff2d2d"):
     ax.plot(cp.x, cp.y, marker="+", color=color, markersize=12, mew=2, zorder=31)
 
 
+def _zoom(ax, source):
+    """contextily's automatic zoom, capped at the provider's deepest level. Small rings (e.g. 740 ft) ask for zoom 17,
+    which Esri's grey canvas does not have: contextily then warns and the tiles can come back blank."""
+    from pyproj import Transformer
+    x0, x1 = ax.get_xlim(); y0, y1 = ax.get_ylim()
+    t = Transformer.from_crs(3857, 4326, always_xy=True)
+    w, s_ = t.transform(x0, y0); e, n = t.transform(x1, y1)
+    z = cx.tile._calculate_zoom(w, s_, e, n)
+    return int(min(z, (source or {}).get("max_zoom", 19)))
+
+
 def _basemap(ax, source, note_list):
     if cx is None:
         note_list.append("basemap library unavailable")
         return
     try:
-        cx.add_basemap(ax, source=source, crs="EPSG:3857", attribution_size=5, zoom="auto")
+        from . import profile
+        with profile.stage("basemap tiles"):
+            cx.add_basemap(ax, source=source, crs="EPSG:3857", attribution_size=5, zoom=_zoom(ax, source))
     except Exception as e:  # noqa: BLE001
         note_list.append(f"basemap tiles failed: {e}")
         log.warning("basemap failed: %s", e)
 
 
 def _save(fig, path):
-    fig.tight_layout()
-    fig.savefig(path, bbox_inches="tight")
-    plt.close(fig)
+    from . import profile
+    with profile.stage(f"draw + save {Path(path).name}"):
+        fig.tight_layout()
+        fig.savefig(path, bbox_inches="tight")
+        plt.close(fig)
     return str(path)
 
 

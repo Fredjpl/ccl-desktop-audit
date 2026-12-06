@@ -303,18 +303,23 @@ def build(ctx, maps: dict, out_path: Path) -> Path:
             f"[{ctx.ev_parcels.id}].", size=7, italic=True)
 
     # ---------------------------------------------------------- recommendation
+    _status_banner(doc, ctx)
     _h(doc, "Recommendation", 1)
     rec = ctx.recommendation
     box = lambda on: "__X__" if on else "_____"  # noqa: E731
-    _p(doc, f"{box(rec['proceed'])} Proceed to SCIP", size=10).paragraph_format.space_after = Pt(1)
-    _p(doc, f"{box(not rec['proceed'])} Do not proceed to SCIP because:", size=10).paragraph_format.space_after = Pt(1)
+    undecided = rec["proceed"] is None       # INCOMPLETE: neither box is ticked
+    _p(doc, f"{box(rec['proceed'] is True)} Proceed to SCIP", size=10).paragraph_format.space_after = Pt(1)
+    _p(doc, f"{box(rec['proceed'] is False)} Do not proceed to SCIP because:", size=10).paragraph_format.space_after = Pt(1)
     for reason in ("Preclusive Zoning", "No parcels that meet zoning requirements", "No parcels with space available for a tower",
                    "Terrain in the search area unsuitable for towers (e.g., mountainous areas or wetlands)", "Other"):
-        on = (not rec["proceed"]) and rec["reason"] == reason
+        on = rec["proceed"] is False and rec["reason"] == reason
         q = _p(doc, f"{box(on)} {reason}" + (f": {rec['summary']}" if on and reason == "Other" else ""), size=9)
         q.paragraph_format.left_indent = Inches(0.35); q.paragraph_format.space_after = Pt(0)
-    _p(doc, rec["summary"] + ".", bold_prefix="Basis: ", size=9)
+    _p(doc, rec["summary"] + ".", bold_prefix="No recommendation: " if undecided else "Basis: ", size=9)
     _primary_block(doc, ctx)
+    _human_input_block(doc, ctx)
+    _supply_block(doc, ctx)
+    _client_used_block(doc, ctx)
 
     # ---------------------------------------------------------- summary
     _h(doc, "Summary Area Review", 1)
@@ -397,6 +402,7 @@ def build(ctx, maps: dict, out_path: Path) -> Path:
         "Closest buildable point = the point of the buildable area nearest ring centre (RF preference proxy).",
     ]:
         _bullet(doc, a)
+    _sources_block(doc, ctx)
     _h(doc, "Evidence", 1)
     _table(doc, ["ID", "Kind", "Title", "Source", "Locator", "Quote / values", "Retrieved", "Verified"],
            [[e.id, e.kind, e.title, e.source, e.locator, e.quote, e.retrieved,
@@ -469,12 +475,15 @@ def _zoning_section(doc, ctx, maps):
             _county_block(doc, ctx, j)
         elif jk == "council_bluffs":
             _cb_block(doc, ctx, j)
+        elif jk in ctx.kb and ctx.kb[jk].kind.startswith("generic"):
+            _generic_block(doc, ctx, j)
         elif jk in ctx.kb:
             _city_block(doc, ctx, j)
         else:
             _h(doc, j["label"], 2)
-            _p(doc, "This municipality is not in the knowledge base. Its zoning cannot be determined by this tool; "
-                    "see Unresolved Issues.", size=9)
+            _p(doc, "This jurisdiction's zoning rules are not in the tool and none were supplied, so its zoning cannot "
+                    "be determined; see 'What to supply next' (a zoning-rules workbook to fill is in "
+                    "client_data/_shared/zoning_rules/).", size=9)
     _state_block(doc, ctx)
     _faa_block(doc, ctx)
     _unresolved_block(doc, ctx)
@@ -517,8 +526,14 @@ def _template_tail(doc, ctx, j, level, other=""):
         _p(doc, f"{ct['text']} ({ct['status']})", bold_prefix=f"    {ct['role']}: ", size=9)
     _p(doc, pm.get("zoning_map", "-"), bold_prefix="Zoning Map: ", size=9)
     _p(doc, _level_text(level), bold_prefix="Zoning Level: ", size=9)
-    _p(doc, "Permit, timeframe and contact lines are practitioner estimates carried over from the client's prior DAs "
-            "for this jurisdiction (not ordinance text); confirm with staff before relying on them.", size=7, italic=True)
+    if j.kind.startswith("generic"):
+        _p(doc, "Rules, contacts and the approval body above are as the client entered them in the zoning-rules "
+                "workbook; permit lines not given there are left blank. Confirm with staff before relying on them.",
+           size=7, italic=True)
+    else:
+        _p(doc, "Permit, timeframe and contact lines are practitioner estimates carried over from the client's prior "
+                "DAs for this jurisdiction (not ordinance text); confirm with staff before relying on them.", size=7,
+           italic=True)
 
 
 def _county_block(doc, ctx, jrow):
@@ -690,6 +705,110 @@ def _letters_txt(ctx, letters, missing_key=None):
     return f"{len(hit)} parcels ({len(letters)} owners), e.g. {', '.join(letters[:6])} ... - see the parcel table"
 
 
+STATUS_TEXT = {
+    "COMPLETE": ("Result status: COMPLETE", "D9F2E1",
+                 "Every data source answered and every ordinance quote was verified. Open questions that remain are "
+                 "facts no public source holds (see Human input needed)."),
+    "PROVISIONAL": ("Result status: PROVISIONAL", "FFF3C4",
+                    "Some checks could not run. Affected parcels are capped at Unresolved or carry a 'not checked' "
+                    "condition; nothing that could not be tested is counted as passed."),
+    "INCOMPLETE": ("Result status: INCOMPLETE - no recommendation", "F8D7D2",
+                   "A source the audit cannot do without failed, or the ring lies mostly outside the covered area. "
+                   "No recommendation is given; the items below say what is missing."),
+}
+
+
+def _status_banner(doc, ctx):
+    title, fill, text = STATUS_TEXT[ctx.completeness]
+    t = doc.add_table(rows=1, cols=1); t.style = "Table Grid"
+    c = t.rows[0].cells[0]; c.text = ""
+    _cell_para(c, title, 10, bold=True)
+    q = c.add_paragraph(); q.paragraph_format.space_after = Pt(0)
+    _runs(q, text, 8.5)
+    for n in ctx.completeness_notes:
+        q = c.add_paragraph(style="List Bullet"); q.paragraph_format.space_after = Pt(0)
+        _runs(q, n, 8)
+    if ctx.completeness != "COMPLETE" and getattr(ctx, "needs", None):
+        q = c.add_paragraph(); q.paragraph_format.space_after = Pt(0)
+        _runs(q, f"To complete it: open client_data/{ctx.row.opp_id}/{ctx.row.opp_id}_fill_in.xlsx (sheet 'Start "
+                 f"here' lists the {len(ctx.needs)} missing item(s), where to get each and which folder it goes in), "
+                 f"then re-run the report.", 8, bold=True)
+    _shade(c, fill)
+    _fix_widths(t, [USABLE_IN])
+    gap = doc.add_paragraph().paragraph_format
+    gap.space_after = Pt(0); gap.line_spacing = Pt(6)
+
+
+# who can supply each kind of missing fact (keyword in the 'missing' text -> role)
+WHO = [("RF", "RF engineering"), ("Oakland", "City of Oakland (Clerk / Zoning Official)"),
+       ("Council Bluffs", "Council Bluffs Community Development"), ("Zoning Board", "Council Bluffs Community Development"),
+       ("County", "Pottawattamie County Planning & Development"), ("district", "the jurisdiction's planning staff"),
+       ("floodplain", "Tinlam (client policy)"), ("guy anchors", "landowner / Tinlam construction"),
+       ("Road access", "field visit (ring drive)"), ("unavailable", "re-run later (source outage) or check by hand"),
+       ("Parcels for part", "GIS of the neighbouring county / state"), ("Airport", "FAA Notice Criteria Tool"),
+       ("towers", "FCC ASR search"), ("part of the parcel in", "the other jurisdiction's ordinance")]
+
+
+def _who(missing: str) -> str:
+    for k, v in WHO:
+        if k.lower() in missing.lower():
+            return v
+    return "reviewer"
+
+
+def _human_input_block(doc, ctx):
+    """What a person must supply before the result is final, and what each answer would unlock."""
+    items = defaultdict(lambda: {"letters": set(), "pursue_if": 0})
+    for u in ctx.site_unresolved:
+        if u["missing"] == "Data source problem":
+            continue
+        items[u["missing"]]["next"] = u["next"]
+        items[u["missing"]]["site"] = True
+    for r in ctx.results:
+        for u in r.unresolved:
+            it = items[u["missing"]]
+            it["next"] = u["next"]
+            it["letters"].add(r.letter)
+            if r.disposition == "Unresolved":
+                it["pursue_if"] += 1
+    if not items:
+        return
+    _h(doc, "Human input needed to finalise", 2)
+    _p(doc, "Facts no public source could supply. Each row says who can answer and how many Unresolved parcels the "
+            "answer could decide. Answers go into the site's fill-in workbook "
+            f"(client_data/{ctx.row.opp_id}/{ctx.row.opp_id}_fill_in.xlsx) - see 'What to supply next' below; after a "
+            "re-run each answer appears in the Evidence appendix as an input.", size=8, italic=True)
+    rows = []
+    for missing, it in sorted(items.items(), key=lambda kv: -kv[1]["pursue_if"]):
+        scope = "whole ring" if it.get("site") else _letters_txt(ctx, it["letters"])
+        rows.append([missing, _who(missing), scope, it["pursue_if"] or "-", it.get("next", "")])
+    _table(doc, ["Missing fact", "Who can supply it", "Applies to", "Unresolved parcels it could decide",
+                 "How to obtain"], rows, widths=[2.0, 1.3, 1.2, 0.7, 1.9], font=7.5)
+
+
+def _sources_block(doc, ctx):
+    if not ctx.sources:
+        return
+    _h(doc, "Data source status", 1)
+    _p(doc, "How each source answered on this run. 'cache' = an earlier answer of the same query (its date is the "
+            "retrieval date); 'stale cache' = older than 30 days, used because the source was unreachable; 'client file' = "
+            "replaced by a file in client_data/; 'Census fallback' = US Census city limits, used outside the county "
+            "the built-in GIS covers; 'not covered' = the public layer does not cover this ring.", size=8,
+       italic=True)
+    names = {"parcels": "County parcels", "municipal": "City limits", "county_zoning": "County zoning",
+             "cb_zoning": "Council Bluffs zoning", "buildings": "Building footprints", "flood": "FEMA flood zones",
+             "wetlands": "NWI wetlands", "airports": "FAA airports", "asr": "FCC ASR towers",
+             "elevation": "USGS elevation"}
+    fills, rows = [], []
+    for k, v in ctx.sources.items():
+        rows.append([names.get(k, k), v["status"], v["role"], "" if v["n"] is None else v["n"], v["retrieved"],
+                     v["effect"] or (v["error"][:160] if v["error"] else "")])
+        fills.append({"failed": "F8D7D2", "stale cache": "FFF3C4", "client file": "DCE8F7",
+                      "Census fallback": "FFF3C4", "not covered": "F8D7D2"}.get(v["status"]))
+    _table(doc, ["Source", "Status", "If missing", "Records", "Retrieved", "Effect on this audit / error"], rows,
+           widths=[1.2, 0.8, 0.8, 0.6, 0.8, 2.9], font=7.5, fills=fills)
+
+
 def _unresolved_block(doc, ctx):
     _h(doc, "Unresolved Issues", 2)
     rows = [[u["missing"], u["why"], u["next"], "site"] for u in ctx.site_unresolved]
@@ -722,8 +841,11 @@ def _cites_txt(cites):
 def _juris_txt(r):
     dist = r.district
     ds = r.district_sources
-    if ds.get("spatial") and ds.get("parcel_attr") and ds["spatial"] != ds["parcel_attr"]:
-        dist += f" (record: {ds['parcel_attr']})"
+    if ds.get("override"):
+        dist += " (reviewer-supplied)"
+    elif ds.get("spatial") and ds.get("parcel_attr") and ds["spatial"] != ds["parcel_attr"]:
+        dist = f"{ds['spatial']} (layer) / {ds['parcel_attr']} (record)" + ("" if not ds.get("conservative") else
+                                                                          f", {r.district} assumed")
     juris = {"pottawattamie_county": "County", "council_bluffs": "Council Bluffs"}.get(r.jurisdiction, r.city)
     return f"{juris} {dist}"
 
@@ -878,3 +1000,77 @@ def _height_note(doc, ctx, jk):
         _bullet(doc, f"Heights above use the existing-site value ({ctx.tower_h:.0f} ft). Candidates here need "
                      f"{hs[0]:.0f}-{hs[-1]:.0f} ft to hold the antenna AMSL from their own ground; each parcel's use "
                      f"permission, setback and separation were tested at its own height (parcel notes).")
+
+
+def _supply_block(doc, ctx):
+    """Missing data in the client's terms: what, where to get it, what to provide, where to put it."""
+    needs = getattr(ctx, "needs", None) or []
+    if not needs:
+        return
+    opp = ctx.row.opp_id
+    _h(doc, "What to supply next", 2)
+    _p(doc, f"Put each item in the place named, then re-run the report (double-click 'Generate report.bat', or "
+            f"'python -m da.cli generate ... --ids {opp.replace('TI-OPP-', '')}'). Files and answers you supply replace "
+            f"the public data and the tool's defaults, and are cited in the Evidence appendix. The same list, with "
+            f"cells to type answers into, is in client_data/{opp}/{opp}_fill_in.xlsx.", size=8, italic=True)
+    rows = [[i + 1, n["what"], n["why"], n["get"], n["provide"], n["put"]] for i, n in enumerate(needs)]
+    _table(doc, ["#", "What is missing", "Why it matters", "Where to get it", "What to provide", "Where to put it"],
+           rows, widths=[0.25, 1.2, 1.45, 1.45, 1.4, 1.35], font=7)
+
+
+def _client_used_block(doc, ctx):
+    """Everything the client supplied that this run used (or could not use), so a reader sees what replaced what."""
+    rows = []
+    for kind, lay in (getattr(ctx, "client_layers", None) or {}).items():
+        for f in lay.files:
+            rows.append(["file", f"{kind.replace('_', ' ')}: {f['path']}",
+                         f"{f['n']} of {f['n_file']} features near the ring ({f['format']}, {f['crs']})",
+                         "replaces the public layer"])
+    for k, v in (getattr(ctx, "client_values", None) or {}).items():
+        rows.append(["value", k.replace("_", " "), f"{v['value']} - source: {v['source']}", f"replaces {v['replaced']}"])
+    ans = getattr(ctx, "answers", None)
+    if ans:
+        for pin, kinds in ans.parcels.items():
+            for kind, a in kinds.items():
+                rows.append(["answer", f"parcel {pin}: {kind.replace('_', ' ')}", f"{a['value']} - source: {a['source']}",
+                             "used in the parcel test"])
+        for pin, a in ans.field_visit.items():
+            what = ", ".join(x for x in (("exclude" if a.get("exclude") else ""),
+                                         (f"access {a['access']}" if a.get("access") else ""),
+                                         (a.get("note") or "")) if x)
+            rows.append(["field visit", f"parcel {pin}", f"{what} - {a.get('source', '')}", "used in the parcel test"])
+    for jk, j in ctx.kb.items():
+        if j.kind.startswith("generic") and any(x["key"] == jk for x in ctx.jurisdictions):
+            nv = sum(1 for p in [*j.general.values(), *(d["by_right_prov"] for d in j.districts.values())] if p.verified)
+            nt = len(j.general) + len(j.districts)
+            rows.append(["zoning rules", j.name, f"{j.raw.get('client_file')} - filled by {j.raw.get('filled_by')}; "
+                         f"{nv} of {nt} quotes found in the ordinance files", "rules for this jurisdiction"])
+    probs = getattr(ctx, "client_problems", None) or []
+    if not rows and not probs:
+        return
+    _h(doc, "Client-supplied data used in this report", 2)
+    if rows:
+        _table(doc, ["Kind", "Item", "Content / source", "Effect"], rows, widths=[0.7, 2.2, 3.0, 1.2], font=7.5)
+    if probs:
+        _p(doc, "Not used (fix and re-run): " + "; ".join(probs), size=8, italic=True)
+
+
+def _generic_block(doc, ctx, jrow):
+    """A jurisdiction whose rules come from a client-filled zoning-rules workbook."""
+    j = ctx.kb[jrow["key"]]
+    c = ctx.cite_prov
+    _jur_intro(doc, ctx, jrow, j, f"Rules from the client-supplied zoning-rules workbook ({j.raw.get('client_file')}, "
+                                  f"filled by {j.raw.get('filled_by')}); quotes are checked word for word against the "
+                                  f"ordinance files supplied.")
+    rows = [[p.topic, p.anchor or "(no quote given)", c(p)] for p in j.general.values()]
+    for code, d in j.districts.items():
+        p = d["by_right_prov"]
+        allow = ("not allowed" if not d.get("listed") else "by right" if d.get("by_right_max_ft", 0) >= 1e8 else
+                 f"by right up to {d['by_right_max_ft']:.0f} ft, else conditional" if d.get("by_right_max_ft") else
+                 "conditional")
+        rows.append([f"{d['name']}: towers {allow}", p.anchor or "(no quote given)", c(p)])
+    _h(doc, "Relevant requirements", 3); _req_table(doc, rows)
+    if j.problems:
+        _p(doc, "Not verified against the ordinance files: " + "; ".join(j.problems) + ". Treat those rows as "
+                "unconfirmed until the quote is fixed.", size=8, italic=True)
+    _template_tail(doc, ctx, j, jrow["level"] or 4)

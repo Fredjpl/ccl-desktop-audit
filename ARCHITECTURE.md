@@ -53,6 +53,13 @@ Ambiguities are resolved conservatively and stated: the county's "designed fall 
 both at full tower height and at the district yard setback, and parcels that only work in the second case
 carry the condition "needs an engineered fall-zone letter".
 
+## d2. Failure handling and traceability
+
+Failed, stale or conflicting sources never turn into a finding: each conclusion is capped at the data that arrived,
+and the report carries a result status (COMPLETE / PROVISIONAL / INCOMPLETE), a source status table and a list of
+facts a person must supply. Details: [docs/FAULT_TOLERANCE.md](docs/FAULT_TOLERANCE.md); tests:
+[docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+
 ## e. Left unfinished / next
 * Road access/frontage is assumed, not tested. The ranking uses a situs address as a stand-in for frontage; the next
   step is a frontage check against a county road layer.
@@ -63,5 +70,43 @@ carry the condition "needs an engineered fall-zone letter".
 * Dwelling vs. accessory-building distinction in the county (all mapped buildings are treated as structures,
   which is conservative).
 * Contacts are placeholders flagged "unverified".
-* An optional LLM pass to draft the summary paragraph, constrained to cite only evidence IDs, and a reviewer
-  UI that lets a person override a disposition with a note.
+* An optional LLM pass to draft the summary paragraph, constrained to cite only evidence IDs.
+* A reviewer control in the app to override a disposition with a note (today: a field-visit exclusion, or an answer
+  to the open question, with its source).
+
+## f. The local app (v0.7): what the MVP optimises, and what it leaves for later
+
+The app exists so that a professional who does not code can do the whole loop: generate, see what is missing,
+supply it, generate again. The MVP is held to six things, in this order: the basic requirement (a correct report
+per ring), accuracy, efficiency and low latency, fault tolerance, a readable report, and ease of use.
+
+**Decisions and their trade-offs**
+
+| Decision | Chosen because | Given up |
+|---|---|---|
+| Runs on the user's computer (`127.0.0.1`), started by a .bat | client data stays on the machine; nothing to host, log in to, or secure on the internet; the tool already runs there | no shared team view, no access from a phone in the field; each user installs the tool |
+| Python standard library server + one HTML page, no framework, no build step | no new packages (none downloaded without permission); nothing to compile; one file to read | hand-written UI code; no component library; no automated browser tests yet |
+| The app is a layer over v0.6, not a second system: uploads go to the same `client_data/` folders, answers to the same Excel workbook, generating calls the same `da.cli generate` | one code path for the report: the app, Excel and the command line give the same result and can be mixed | the workbook is the answer store, so an answer cannot be saved while the workbook is open in Excel (the app says so) |
+| Generate in a separate process, progress read from `run_status.json` | a crash or a long run cannot take the app down; the CLI's resume and lock handling are reused | ~1 s process start; progress is per stage, not a percentage |
+| Upload checks are about **usability**: readable, polygons, a district column, covers this ring, ordinance has text, rules workbook filled and quotes found in the ordinance | catches the mistakes that would silently do nothing (a shapefile without its .dbf, a file for another county, a PDF map) at upload time, in milliseconds | the content is not checked against the world (below) |
+| **Client data is taken as correct** and wins over public data and defaults; every item needs a source and is cited as the client's in the report | the client holds facts no public source has (field visits, the clerk's paper map, RF answers); citing it keeps the responsibility visible | a wrong upload gives a wrong report; the only guard is that the report says which facts came from the client |
+| Only questions that can change the result are shown first | 43986 has 308 parcel questions, 179 on parcels already decided | a reviewer who wants every question clicks "show all" |
+| No AI in the app or the pipeline | deterministic, reproducible, no invented facts in a document used for real-estate decisions | missing data is never fetched on the client's behalf |
+
+**Next steps (not in the MVP)**
+
+1. **Verify uploads online.** Compare a parcel file with the county's public parcel service or the Iowa statewide
+   layer where one exists (same PINs, owners, shapes within a tolerance); check that a zoning-rules workbook's
+   ordinance file matches the current version on the city's code site (title, date, hash); check a city-limit file
+   against Census places. Report a mismatch as a conflict (same rules as in FAULT_TOLERANCE.md section 4), never a
+   silent replacement.
+2. **An agent to find missing data** the client has not supplied: search the county GIS / open-data portals for a
+   parcel or zoning download, the city's code site for the ordinance, and draft the zoning-rules workbook from it.
+   Everything it finds goes through the same checks as a client upload (every quote verified word for word against
+   the fetched ordinance) and is marked "found by the agent, confirm", so a person approves it before it counts as
+   the client's data. Hosts that refuse automated access (the Council Bluffs code host) stay manual.
+3. **Shared deployment** for a team (a server with sign-in and per-client folders) once the single-user flow is
+   settled; until then the data stays on each user's machine.
+4. Upload a new tranche sheet from the app (today: replace the file in `inputs/` and reload).
+5. An automated browser test of the page (Playwright), once installing it is approved.
+6. A map preview of an uploaded file over the ring, so the client sees it landed in the right place.

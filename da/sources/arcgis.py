@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from shapely.geometry import shape
 
-from .http import get_json
+from .http import get_json, fetch_json
 
 
 @dataclass(frozen=True)
@@ -49,6 +49,16 @@ LAYERS = {
                       "U.S. Fish & Wildlife Service", "OBJECTID,ATTRIBUTE,WETLAND_TYPE,ACRES"),
 }
 
+# US Census TIGERweb (nationwide): which county and city a ring is in. Used to name the place in the report and in
+# the client's to-do list, and as a fallback for city limits outside the counties whose GIS this tool reads.
+CENSUS = {
+    "county": Layer("us_county", "US Census TIGERweb Counties",
+                    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1",
+                    "U.S. Census Bureau", "NAME,STATE,COUNTY,GEOID"),
+    "places": Layer("us_places", "US Census TIGERweb Incorporated Places",
+                    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+                    "U.S. Census Bureau", "NAME,BASENAME,GEOID,LSADC"),
+}
 
 @dataclass
 class QueryResult:
@@ -58,6 +68,10 @@ class QueryResult:
     from_cache: bool
     query_desc: str
     dropped: tuple = ()        # requested fields the layer no longer publishes
+    stale: bool = False        # some page came from a cache entry older than http.CACHE_MAX_AGE_DAYS
+    truncated: bool = False    # stopped at max_records - more features exist than were read
+    cache_files: tuple = ()    # raw responses on disk, for tracing a result back to the source
+    network_error: str = ""    # set when the network failed and a cached copy was served instead
 
 
 def _fields(layer: Layer) -> tuple[str, tuple]:
@@ -89,23 +103,34 @@ def query(layer: Layer, geom_wgs, page: int = 1000, max_records: int = 20000) ->
         rings = [[[minx, miny], [minx, maxy], [maxx, maxy], [maxx, miny], [minx, miny]]]
     esri_geom = json.dumps({"rings": rings, "spatialReference": {"wkid": 4326}})
     feats, offset, retrieved, cached_all = [], 0, "", True
+    stale, truncated, files, err = False, False, [], ""
     while True:
         params = {
             "geometry": esri_geom, "geometryType": "esriGeometryPolygon", "inSR": 4326, "outSR": 4326,
             "spatialRel": "esriSpatialRelIntersects", "outFields": out_fields, "returnGeometry": "true",
             "f": "geojson", "resultOffset": offset, "resultRecordCount": page,
         }
-        data, retrieved, cached = get_json(layer.url + "/query", params, method="POST")
-        cached_all = cached_all and cached
+        fr = fetch_json(layer.url + "/query", params, method="POST")
+        data, retrieved, cached = fr.data, fr.retrieved, fr.from_cache
+        cached_all, stale = cached_all and cached, stale or fr.stale
+        files.append(fr.cache_file); err = err or fr.error
+        if not isinstance(data, dict) or ("features" not in data and "type" not in data):
+            from .http import SourceUnavailable
+            raise SourceUnavailable(f"{layer.url}: unexpected response (no 'features'): {str(data)[:200]}")
         batch = data.get("features", []) or []
         for f in batch:
             if f.get("geometry"):
                 feats.append({"props": f.get("properties") or {}, "geom": shape(f["geometry"])})
         exceeded = data.get("exceededTransferLimit") or (data.get("properties") or {}).get("exceededTransferLimit")
-        if (not exceeded and len(batch) < page) or not batch or len(feats) >= max_records:
+        if (not exceeded and len(batch) < page) or not batch:
+            break
+        if len(feats) >= max_records:
+            truncated = True
             break
         offset += page
     desc = f"spatial intersect with search ring; outFields={out_fields}"
     if dropped:
         desc += f"; fields no longer published by the layer and skipped: {', '.join(dropped)}"
-    return QueryResult(layer, feats, retrieved, cached_all, desc, dropped)
+    if truncated:
+        desc += f"; TRUNCATED at {max_records} features"
+    return QueryResult(layer, feats, retrieved, cached_all, desc, dropped, stale, truncated, tuple(files), err)

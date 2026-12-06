@@ -1,0 +1,2066 @@
+{
+  "manifest": {
+    "generated_utc": "2026-12-06T03:36:34Z",
+    "code_version": "e126981-dirty",
+    "cache_mode": "auto",
+    "python": "3.11.9",
+    "input": {
+      "file": "Tinlam Tranche Release.xlsx",
+      "sheet": "Sheet1",
+      "row": 13,
+      "opp_id": "TI-OPP-34659",
+      "lat": 41.4935,
+      "lon": -95.7713056,
+      "rad_ft": 270.0,
+      "radius_ft": 3281.0,
+      "ground_ft": null,
+      "filled_from_supplements": {}
+    },
+    "overrides": {},
+    "kb_problems": []
+  },
+  "result": {
+    "completeness": "COMPLETE",
+    "completeness_notes": [],
+    "recommendation": {
+      "proceed": true,
+      "reason": "",
+      "level": 2,
+      "summary": "27 parcel(s) can hold a tower of the height their ground needs (275-380 ft) inside the ring under the stated assumptions",
+      "n_landlords": 12
+    },
+    "tower_h_ft": 275,
+    "base_ground_ft": 1308,
+    "target_amsl": 1578.0,
+    "coverage": 0.9070689236092834,
+    "warnings": [],
+    "site_unresolved": [
+      {
+        "missing": "Road access / frontage for each Pursue parcel",
+        "why": "Access was assumed, not tested; a landlocked parcel or a long access road can make a parcel unworkable.",
+        "next": "Check frontage on the aerial and confirm during the ring drive."
+      }
+    ]
+  },
+  "sources": {
+    "parcels": {
+      "status": "cache",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "role": "critical",
+      "effect": "",
+      "n": 48,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\a37b972bfae46bee11f6447fe29d469bd2402036.json"
+      ]
+    },
+    "municipal": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "role": "critical",
+      "effect": "",
+      "n": 0,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\e6f61b44a532919d3f99fd9779d944cb4b5d3f91.json"
+      ]
+    },
+    "county_zoning": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 2,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\ca26646bea4203cd5c1f9a909d108b2818882592.json"
+      ]
+    },
+    "cb_zoning": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 0,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\4a2d7155e61e8ecf7f1e8b874e57e4cb5f3bf9b3.json"
+      ]
+    },
+    "buildings": {
+      "status": "cache",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 45,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\e2a36468061987a8491a0210518b6d7514890459.json"
+      ]
+    },
+    "flood": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 1,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\fb176a913938454ee796fb8df651e73ed0b7e6d4.json"
+      ]
+    },
+    "wetlands": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 16,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\fdd791339ac2365e16997711f5b08b0fe29a7784.json"
+      ]
+    },
+    "airports": {
+      "status": "cache",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 0,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\721da3736eed5768d1694222490cb6c91a3f8f8a.json"
+      ]
+    },
+    "asr": {
+      "status": "live",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 2,
+      "cache_files": []
+    },
+    "elevation": {
+      "status": "live",
+      "retrieved": "2026-12-03",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 70,
+      "cache_files": []
+    }
+  },
+  "parcels": [
+    {
+      "letter": "A",
+      "pin": "774302100005",
+      "owner": "WOHLERS, DAVID G-AMY L",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 290,
+      "rad_ft": 285,
+      "candidate_ground_ft": 1293,
+      "setback_ft": 290,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (290 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 0.284,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 290 ft fits."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "D",
+      "pin": "774302300001",
+      "owner": "J J WITT LLC",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 310,
+      "rad_ft": 305,
+      "candidate_ground_ft": 1280,
+      "setback_ft": 310,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (310 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 4.982,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 310 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "The buildable point shifts with tower height; the tallest height tried (310 ft) is used - confirm the point and height in the SCIP."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "D",
+      "pin": "774302300002",
+      "owner": "J J WITT LLC",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 335,
+      "rad_ft": 330,
+      "candidate_ground_ft": 1252,
+      "setback_ft": 75,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (335 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 0.658,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 335 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "Needs an engineered fall-zone (breakpoint) letter to use the reduced setback (county \u00a78.004.220.12 measures the setback by the manufacturer's designed fall distance)."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 56 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 335 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "E",
+      "pin": "774302300005",
+      "owner": "GOODELL, RICHARD-ALICE TRUST",
+      "disposition": "Do not pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 275,
+      "rad_ft": 270,
+      "candidate_ground_ft": null,
+      "setback_ft": 75,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 0.0,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 275 ft fits."
+        },
+        {
+          "kind": "evidence",
+          "text": "Every candidate base point is within 275 ft of 6 building footprint(s) (county \u00a78.004.220.13 (tower height from adjacent dwellings or structures; all mapped buildings used))."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8"
+      ]
+    },
+    {
+      "letter": "E",
+      "pin": "774302300008",
+      "owner": "GOODELL, RICHARD-ALICE TRUST",
+      "disposition": "Do not pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 275,
+      "rad_ft": 270,
+      "candidate_ground_ft": null,
+      "setback_ft": 75,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 0.0,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 275 ft fits."
+        },
+        {
+          "kind": "evidence",
+          "text": "Every candidate base point is within 275 ft of 8 building footprint(s) (county \u00a78.004.220.13 (tower height from adjacent dwellings or structures; all mapped buildings used))."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8"
+      ]
+    },
+    {
+      "letter": "D",
+      "pin": "774302300009",
+      "owner": "J J WITT LLC",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 380,
+      "rad_ft": 375,
+      "candidate_ground_ft": 1209,
+      "setback_ft": 380,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (380 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 11.133,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 380 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "Part of the buildable area is NWI-mapped wetland - keep the compound and access road outside it (verify in the field)."
+        },
+        {
+          "kind": "condition",
+          "text": "The buildable point shifts with tower height; the tallest height tried (380 ft) is used - confirm the point and height in the SCIP."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 99 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 380 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "R",
+      "pin": "774303100005",
+      "owner": "WITT, DUANE-SHARON TRUST",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 370,
+      "rad_ft": 365,
+      "candidate_ground_ft": 1217,
+      "setback_ft": 370,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (370 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 0.824,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 370 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 91 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 370 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "A",
+      "pin": "774303200004",
+      "owner": "WOHLERS, DAVID G-AMY L",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 325,
+      "rad_ft": 320,
+      "candidate_ground_ft": 1258,
+      "setback_ft": 325,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (325 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 6.871,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 325 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 50 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 325 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "A",
+      "pin": "774303200006",
+      "owner": "WOHLERS, DAVID G-AMY L",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 360,
+      "rad_ft": 355,
+      "candidate_ground_ft": 1227,
+      "setback_ft": 360,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (360 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 4.382,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 360 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 81 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 360 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "B",
+      "pin": "774303200007",
+      "owner": "BROWN TRUST",
+      "disposition": "Do not pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 275,
+      "rad_ft": 270,
+      "candidate_ground_ft": null,
+      "setback_ft": 75,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 0.0,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 275 ft fits."
+        },
+        {
+          "kind": "evidence",
+          "text": "Every candidate base point is within 275 ft of 5 building footprint(s) (county \u00a78.004.220.13 (tower height from adjacent dwellings or structures; all mapped buildings used))."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8"
+      ]
+    },
+    {
+      "letter": "C",
+      "pin": "774303300002",
+      "owner": "MORGAN, JEFFREY L-KATHLEEN R TRUST",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 325,
+      "rad_ft": 320,
+      "candidate_ground_ft": 1258,
+      "setback_ft": 325,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (325 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 2.898,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 325 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 50 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 325 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "C",
+      "pin": "774303300003",
+      "owner": "MORGAN, JEFFREY L-KATHLEEN R TRUST",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 340,
+      "rad_ft": 335,
+      "candidate_ground_ft": 1252,
+      "setback_ft": 340,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (340 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 5.238,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 340 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "An NWI wetland or water body lies within 150 ft of the buildable area - possible unmapped wetlands; flag for the environmental review."
+        },
+        {
+          "kind": "condition",
+          "text": "The buildable point shifts with tower height; the tallest height tried (340 ft) is used - confirm the point and height in the SCIP."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 56 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 340 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "C",
+      "pin": "774303300004",
+      "owner": "MORGAN, JEFFREY L-KATHLEEN R TRUST",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 340,
+      "rad_ft": 335,
+      "candidate_ground_ft": 1243,
+      "setback_ft": 340,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (340 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 8.017,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 340 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "An NWI wetland or water body lies within 150 ft of the buildable area - possible unmapped wetlands; flag for the environmental review."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 65 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 340 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "Q",
+      "pin": "774303300005",
+      "owner": "SCHMIDT, BARBARA M",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 320,
+      "rad_ft": 315,
+      "candidate_ground_ft": 1273,
+      "setback_ft": 320,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (320 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 9.986,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 320 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "The buildable point shifts with tower height; the tallest height tried (320 ft) is used - confirm the point and height in the SCIP."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 35 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 320 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "C",
+      "pin": "774303400001",
+      "owner": "MORGAN, JEFFREY L-KATHLEEN R TRUST",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 285,
+      "rad_ft": 280,
+      "candidate_ground_ft": 1302,
+      "setback_ft": 285,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (285 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 7.941,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 285 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "C",
+      "pin": "774303400002",
+      "owner": "MORGAN, JEFFREY L-KATHLEEN R TRUST",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 320,
+      "rad_ft": 315,
+      "candidate_ground_ft": 1268,
+      "setback_ft": 320,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (320 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 5.863,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 320 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "The buildable point shifts with tower height; the tallest height tried (320 ft) is used - confirm the point and height in the SCIP."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 40 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 320 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "Q",
+      "pin": "774303400003",
+      "owner": "SCHMIDT, BARBARA M",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 275,
+      "rad_ft": 270,
+      "candidate_ground_ft": 1312,
+      "setback_ft": 275,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 9.307,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 275 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "Q",
+      "pin": "774303400004",
+      "owner": "SCHMIDT, BARBARA M",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 280,
+      "rad_ft": 275,
+      "candidate_ground_ft": 1306,
+      "setback_ft": 280,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (280 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 11.746,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 280 ft fits."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "G",
+      "pin": "774303400901",
+      "owner": "AMERICAN TOWER",
+      "disposition": "Do not pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 275,
+      "rad_ft": 270,
+      "candidate_ground_ft": null,
+      "setback_ft": 0,
+      "setback_basis": "sliver",
+      "buildable_acres": 0.0,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 275 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "evidence",
+          "text": "Only a sliver of this parcel is inside the ring (0.01 ac); it cannot hold a 100x100 ft compound."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17"
+      ]
+    },
+    {
+      "letter": "R",
+      "pin": "774310100001",
+      "owner": "WITT, DUANE-SHARON TRUST",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 365,
+      "rad_ft": 360,
+      "candidate_ground_ft": 1226,
+      "setback_ft": 365,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (365 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 4.409,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 365 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "Part of the buildable area is NWI-mapped wetland - keep the compound and access road outside it (verify in the field)."
+        },
+        {
+          "kind": "condition",
+          "text": "The buildable point shifts with tower height; the tallest height tried (365 ft) is used - confirm the point and height in the SCIP."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 82 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 365 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "O",
+      "pin": "774310100002",
+      "owner": "SCHMIDT, JOYCE E",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 290,
+      "rad_ft": 285,
+      "candidate_ground_ft": 1293,
+      "setback_ft": 290,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (290 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 11.236,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 290 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "P",
+      "pin": "774310100004",
+      "owner": "J-J WITT LLC",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 290,
+      "rad_ft": 285,
+      "candidate_ground_ft": 1295,
+      "setback_ft": 50,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (290 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 1.497,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 290 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "Needs an engineered fall-zone (breakpoint) letter to use the reduced setback (county \u00a78.004.220.12 measures the setback by the manufacturer's designed fall distance)."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "M",
+      "pin": "774310100005",
+      "owner": "MCEVOY, ROGER T",
+      "disposition": "Unresolved",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 335,
+      "rad_ft": 330,
+      "candidate_ground_ft": 1251,
+      "setback_ft": 50,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 0.018,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 275 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "Needs an engineered fall-zone (breakpoint) letter to use the reduced setback (county \u00a78.004.220.12 measures the setback by the manufacturer's designed fall distance)."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 57 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 335 ft tower is needed to hold the antenna AMSL."
+        },
+        {
+          "kind": "unresolved",
+          "missing": "RF tolerance for lower ground at this parcel",
+          "why": "At 275 ft the parcel passes every test, but its ground is 57 ft below the existing site, so holding the antenna AMSL needs 335 ft, where it fails: Every candidate base point is within 335 ft of 4 building footprint(s) (county \u00a78.004.220.13 (tower height from adjacent dwellings or structures; all mapped buildings used)).",
+          "next": "Ask RF engineering whether a lower antenna is acceptable here; at 275 ft the parcel would be Pursue."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "O",
+      "pin": "774310100006",
+      "owner": "SCHMIDT, JOYCE E",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 310,
+      "rad_ft": 305,
+      "candidate_ground_ft": 1277,
+      "setback_ft": 310,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (310 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 3.675,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 310 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "An NWI wetland or water body lies within 150 ft of the buildable area - possible unmapped wetlands; flag for the environmental review."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 31 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 310 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "J",
+      "pin": "774310200002",
+      "owner": "DAWSON, DAVID-KATHY J",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 285,
+      "rad_ft": 280,
+      "candidate_ground_ft": 1301,
+      "setback_ft": 285,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (285 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 12.073,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 285 ft fits."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "K",
+      "pin": "774310200004",
+      "owner": "R B R FARMS LLC",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 320,
+      "rad_ft": 315,
+      "candidate_ground_ft": 1264,
+      "setback_ft": 320,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (320 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 10.615,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 320 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "An NWI wetland or water body lies within 150 ft of the buildable area - possible unmapped wetlands; flag for the environmental review."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 44 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 320 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "M",
+      "pin": "774310200005",
+      "owner": "MCEVOY, ROGER T",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 285,
+      "rad_ft": 280,
+      "candidate_ground_ft": 1298,
+      "setback_ft": 285,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (285 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 11.052,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 285 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "Part of the buildable area is NWI-mapped wetland - keep the compound and access road outside it (verify in the field)."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "N",
+      "pin": "774310200006",
+      "owner": "DAWSON, DANIEL J-CHRYSTAL M",
+      "disposition": "Do not pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 275,
+      "rad_ft": 270,
+      "candidate_ground_ft": null,
+      "setback_ft": 50,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 0.0,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 275 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "evidence",
+          "text": "Every candidate base point is within 275 ft of 4 building footprint(s) (county \u00a78.004.220.13 (tower height from adjacent dwellings or structures; all mapped buildings used))."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8"
+      ]
+    },
+    {
+      "letter": "K",
+      "pin": "774310200007",
+      "owner": "R B R FARMS LLC",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 295,
+      "rad_ft": 290,
+      "candidate_ground_ft": 1289,
+      "setback_ft": 295,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (295 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 11.554,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 295 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "Part of the buildable area is NWI-mapped wetland - keep the compound and access road outside it (verify in the field)."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "L",
+      "pin": "774310400001",
+      "owner": "M J G TRUST",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-4",
+      "district_sources": {
+        "spatial": "A-4",
+        "parcel_attr": "A-4"
+      },
+      "permission": "conditional",
+      "level": 4,
+      "tower_h_ft": 285,
+      "rad_ft": 280,
+      "candidate_ground_ft": 1302,
+      "setback_ft": 50,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (285 ft), with engineered fall-zone letter = district yard setback (50 ft, \u00a78.014.070)",
+      "buildable_acres": 0.822,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Proposed 285 ft tower is only a conditional use in this district; conditional use permit required (\u00a78.014.030.15)."
+        },
+        {
+          "kind": "condition",
+          "text": "Needs an engineered fall-zone (breakpoint) letter to use the reduced setback (county \u00a78.004.220.12 measures the setback by the manufacturer's designed fall distance)."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E17",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "L",
+      "pin": "774310400002",
+      "owner": "M J G TRUST",
+      "disposition": "Unresolved",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 315,
+      "rad_ft": 310,
+      "candidate_ground_ft": 1271,
+      "setback_ft": 75,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 0.001,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 275 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "Needs an engineered fall-zone (breakpoint) letter to use the reduced setback (county \u00a78.004.220.12 measures the setback by the manufacturer's designed fall distance)."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 37 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 315 ft tower is needed to hold the antenna AMSL."
+        },
+        {
+          "kind": "unresolved",
+          "missing": "RF tolerance for lower ground at this parcel",
+          "why": "At 275 ft the parcel passes every test, but its ground is 37 ft below the existing site, so holding the antenna AMSL needs 315 ft, where it fails: Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 315 ft fits.",
+          "next": "Ask RF engineering whether a lower antenna is acceptable here; at 275 ft the parcel would be Pursue."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "H",
+      "pin": "774311100001",
+      "owner": "ROCKWELL, JEFFERY L-BEVERLY J",
+      "disposition": "Unresolved",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 375,
+      "rad_ft": 370,
+      "candidate_ground_ft": 1219,
+      "setback_ft": 75,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 2.064,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 275 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "Needs an engineered fall-zone (breakpoint) letter to use the reduced setback (county \u00a78.004.220.12 measures the setback by the manufacturer's designed fall distance)."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 89 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 375 ft tower is needed to hold the antenna AMSL."
+        },
+        {
+          "kind": "unresolved",
+          "missing": "RF tolerance for lower ground at this parcel",
+          "why": "At 275 ft the parcel passes every test, but its ground is 89 ft below the existing site, so holding the antenna AMSL needs 375 ft, where it fails: Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 375 ft fits.",
+          "next": "Ask RF engineering whether a lower antenna is acceptable here; at 275 ft the parcel would be Pursue."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "F",
+      "pin": "774311100002",
+      "owner": "EBERT, JAMES L-BERNADETTE I",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 355,
+      "rad_ft": 350,
+      "candidate_ground_ft": 1231,
+      "setback_ft": 75,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (355 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 5.166,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 355 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "Needs an engineered fall-zone (breakpoint) letter to use the reduced setback (county \u00a78.004.220.12 measures the setback by the manufacturer's designed fall distance)."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 77 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 355 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "I",
+      "pin": "774311100003",
+      "owner": "WILLIAMS, V DENNIS-CHERYL A",
+      "disposition": "Do not pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 275,
+      "rad_ft": 270,
+      "candidate_ground_ft": null,
+      "setback_ft": 75,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 0.0,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 275 ft fits."
+        },
+        {
+          "kind": "evidence",
+          "text": "No point in the in-ring portion is at least 75 ft inside the parcel lines (setback basis: county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)); the compound/tower cannot fit."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15"
+      ]
+    },
+    {
+      "letter": "L",
+      "pin": "774311100004",
+      "owner": "M J G TRUST",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 325,
+      "rad_ft": 320,
+      "candidate_ground_ft": 1258,
+      "setback_ft": 325,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (325 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 2.147,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 325 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 50 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 325 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "letter": "F",
+      "pin": "774311100005",
+      "owner": "EBERT, JAMES L-BERNADETTE I",
+      "disposition": "Do not pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 275,
+      "rad_ft": 270,
+      "candidate_ground_ft": null,
+      "setback_ft": 75,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 0.0,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 275 ft fits."
+        },
+        {
+          "kind": "evidence",
+          "text": "No point in the in-ring portion is at least 75 ft inside the parcel lines (setback basis: county \u00a78.004.220.12: fall-distance setback; conservative = tower height (275 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)); the compound/tower cannot fit."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15"
+      ]
+    },
+    {
+      "letter": "F",
+      "pin": "774311100006",
+      "owner": "EBERT, JAMES L-BERNADETTE I",
+      "disposition": "Pursue",
+      "jurisdiction": "pottawattamie_county",
+      "district": "A-2",
+      "district_sources": {
+        "spatial": "A-2",
+        "parcel_attr": "A-2"
+      },
+      "permission": "by_right",
+      "level": 2,
+      "tower_h_ft": 370,
+      "rad_ft": 365,
+      "candidate_ground_ft": 1242,
+      "setback_ft": 75,
+      "setback_basis": "county \u00a78.004.220.12: fall-distance setback; conservative = tower height (370 ft), with engineered fall-zone letter = district yard setback (75 ft, \u00a78.010.070)",
+      "buildable_acres": 0.334,
+      "straddle": null,
+      "district_conflict": false,
+      "statements": [
+        {
+          "kind": "evidence",
+          "text": "Towers up to 500 ft are a principal (by-right) use in A-2 (\u00a78.010.020.06); proposed 370 ft fits."
+        },
+        {
+          "kind": "condition",
+          "text": "Needs an engineered fall-zone (breakpoint) letter to use the reduced setback (county \u00a78.004.220.12 measures the setback by the manufacturer's designed fall distance)."
+        },
+        {
+          "kind": "condition",
+          "text": "The buildable point shifts with tower height; the tallest height tried (370 ft) is used - confirm the point and height in the SCIP."
+        },
+        {
+          "kind": "condition",
+          "text": "Elevation concern: ground at the candidate point is 66 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 370 ft tower is needed to hold the antenna AMSL."
+        }
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E14",
+        "E15",
+        "E16",
+        "E8",
+        "E18"
+      ]
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "id": "E1",
+      "kind": "input",
+      "title": "Tranche row TI-OPP-34659",
+      "source": "Tinlam Tranche Release.xlsx",
+      "locator": "sheet Sheet1, row 13",
+      "quote": "lat 41.4935, lon -95.7713056, Requested RAD 270 ft, Search Ring Radius 3281 ft, FA 10083536"
+    },
+    "E2": {
+      "id": "E2",
+      "kind": "derived",
+      "title": "Run record",
+      "source": "this tool",
+      "locator": "code version e126981-dirty; cache mode auto",
+      "quote": "Data-source requests and raw responses for this run are in data/cache (see trace.json); re-running with --mode offline replays them exactly."
+    },
+    "E3": {
+      "id": "E3",
+      "kind": "assumption",
+      "title": "Design assumptions",
+      "quote": "Tower height at ring-centre ground = RAD rounded up to 5 ft + 5 ft = 275 ft (client SCIP 'Max Allowed Tower Height'); each candidate is re-tested at the height its own ground needs to hold the target antenna AMSL (SCIP 'Proposed RAD'); lightning rod excluded; type self-support or guyed; 100x100 ft compound centred on the tower; guy anchors at 80% of height for guyed towers; access assumed from the nearest public road (not tested); building footprints stand in for 'dwellings or structures'."
+    },
+    "E4": {
+      "id": "E4",
+      "kind": "dataset",
+      "title": "Pottawattamie County Parcels",
+      "source": "https://gis.pottcounty-ia.gov/arcgis/rest/services/PublicDataEnterprise/PublicData_Parcels/FeatureServer/0",
+      "locator": "parcels within ring + 425 ft; 48 features (served from local cache)",
+      "quote": "spatial intersect with search ring; outFields=PIN,OWNER,ADDRESS,TaxAddress,PROPCLASS,DWELLVALUE,BLDGVALUE,PRIMARYRURALZONING,PRIMARYCBZONING,PRIMARYCBZONINGDESCRIPTION,PINLINK,LEGAL; fields no longer published by the layer and skipped: CityCode, NETACRES, PARCELAREA",
+      "retrieved": "2026-12-05",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\a37b972bfae46bee11f6447fe29d469bd2402036.json"
+      ]
+    },
+    "E5": {
+      "id": "E5",
+      "kind": "dataset",
+      "title": "Municipal Boundaries",
+      "source": "https://gis.pottcounty-ia.gov/arcgis/rest/services/PublicDataEnterprise/PublicData_Municipal_Boundaries/FeatureServer/0",
+      "locator": "municipal boundaries near ring; 0 features (served from local cache)",
+      "quote": "spatial intersect with search ring; outFields=OBJECTID,City",
+      "retrieved": "2026-12-03",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\e6f61b44a532919d3f99fd9779d944cb4b5d3f91.json"
+      ]
+    },
+    "E6": {
+      "id": "E6",
+      "kind": "dataset",
+      "title": "Pottawattamie County Zoning",
+      "source": "https://gis.pottcounty-ia.gov/arcgis/rest/services/Hosted/Zoning_Pottawattamie/FeatureServer/0",
+      "locator": "county zoning near ring; 2 features (served from local cache)",
+      "quote": "spatial intersect with search ring; outFields=objectid,zoningcode,zoningdescriptionlink",
+      "retrieved": "2026-12-03",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\ca26646bea4203cd5c1f9a909d108b2818882592.json"
+      ]
+    },
+    "E7": {
+      "id": "E7",
+      "kind": "dataset",
+      "title": "Council Bluffs Zoning Districts",
+      "source": "https://gispublic.councilbluffs-ia.gov/publicserver/rest/services/CommDev_Public/cbZoningDistricts_Public/FeatureServer/0",
+      "locator": "Council Bluffs zoning near ring; 0 features (served from local cache)",
+      "quote": "spatial intersect with search ring; outFields=OBJECTID,Zoning,Description,OrdinanceNumber,MunicodeLink",
+      "retrieved": "2026-12-03",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\4a2d7155e61e8ecf7f1e8b874e57e4cb5f3bf9b3.json"
+      ]
+    },
+    "E8": {
+      "id": "E8",
+      "kind": "dataset",
+      "title": "Pottawattamie County Building Footprints 2024",
+      "source": "https://gis.pottcounty-ia.gov/arcgis/rest/services/Hosted/Building_Footprints_2024/FeatureServer/0",
+      "locator": "building footprints within ring + 425 ft; 45 features (served from local cache)",
+      "quote": "spatial intersect with search ring; outFields=objectid,taxpin,status",
+      "retrieved": "2026-12-05",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\e2a36468061987a8491a0210518b6d7514890459.json"
+      ]
+    },
+    "E9": {
+      "id": "E9",
+      "kind": "dataset",
+      "title": "FEMA National Flood Hazard Layer - Flood Hazard Zones",
+      "source": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28",
+      "locator": "flood hazard zones near ring; 1 features (served from local cache)",
+      "quote": "spatial intersect with search ring; outFields=FLD_AR_ID,FLD_ZONE,ZONE_SUBTY,SFHA_TF,DFIRM_ID",
+      "retrieved": "2026-12-03",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\fb176a913938454ee796fb8df651e73ed0b7e6d4.json"
+      ]
+    },
+    "E10": {
+      "id": "E10",
+      "kind": "dataset",
+      "title": "USFWS National Wetlands Inventory",
+      "source": "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer/0",
+      "locator": "wetlands near ring; 16 features (served from local cache)",
+      "quote": "spatial intersect with search ring; outFields=OBJECTID,ATTRIBUTE,WETLAND_TYPE,ACRES",
+      "retrieved": "2026-12-03",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\fdd791339ac2365e16997711f5b08b0fe29a7784.json"
+      ]
+    },
+    "E11": {
+      "id": "E11",
+      "kind": "dataset",
+      "title": "FAA ADDS US Airports",
+      "source": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/US_Airport/FeatureServer/0",
+      "locator": "airports within 20,000 ft of ring centre; 0 features (served from local cache)",
+      "quote": "spatial intersect with search ring; outFields=IDENT,NAME,TYPE_CODE,PRIVATEUSE,MIL_CODE",
+      "retrieved": "2026-12-03",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\721da3736eed5768d1694222490cb6c91a3f8f8a.json"
+      ]
+    },
+    "E12": {
+      "id": "E12",
+      "kind": "dataset",
+      "title": "FCC Antenna Structure Registration (weekly bulk file r_tower.zip)",
+      "source": "https://data.fcc.gov/download/pub/uls/complete/r_tower.zip",
+      "locator": "registrations in IA within 2 mi of ring centre; dismantled/terminated excluded",
+      "quote": "2 structures",
+      "retrieved": "2026-12-05"
+    },
+    "E13": {
+      "id": "E13",
+      "kind": "dataset",
+      "title": "USGS 3DEP 1 m elevation (Point Query Service / 3DEP ImageServer getSamples)",
+      "source": "https://epqs.nationalmap.gov/v1/json ; https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/getSamples",
+      "locator": "70 of 70 grid samples inside the ring returned a value",
+      "retrieved": "2026-12-03"
+    },
+    "E14": {
+      "id": "E14",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.010.020.06",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=70",
+      "locator": "\u00a7 8.010.020.06, PDF page 70",
+      "quote": "Tower with a height not exceeding five hundred (500) feet, subject to the requirements of Section 8.004.220.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E15": {
+      "id": "E15",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.12",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
+      "locator": "\u00a7 8.004.220.12, PDF page 55",
+      "quote": "Towers in excess of fifty (50) feet in height shall be set back a distance equal to the manufacturer's designed fall distance.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E16": {
+      "id": "E16",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.13",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
+      "locator": "\u00a7 8.004.220.13, PDF page 55",
+      "quote": "All towers shall be located a minimum distance of equal to or greater than the height of the tower from adjacent dwellings or structures other than those associated with the tower facility.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E17": {
+      "id": "E17",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.014.030.15",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=79",
+      "locator": "\u00a7 8.014.030.15, PDF page 79",
+      "quote": "Towers, subject to the requirements of Section 8.004.220.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E18": {
+      "id": "E18",
+      "kind": "dataset",
+      "title": "Existing ground elevation (AMSL) - USGS 3DEP at ring centre",
+      "source": "https://epqs.nationalmap.gov/v1/json",
+      "locator": "ring-centre point; tranche sheet has no ground-elevation column",
+      "quote": "1,308.1 ft"
+    },
+    "E19": {
+      "id": "E19",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.010.030.20",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=72",
+      "locator": "\u00a7 8.010.030.20, PDF page 72",
+      "quote": "Towers with a height exceeding five hundred (500) feet, subject to the requirements of Section 8.004.220.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E20": {
+      "id": "E20",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.010.070",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=73",
+      "locator": "\u00a7 8.010.070, PDF page 73",
+      "quote": "The minimum setback for any yard which abuts a highway or county road shall be seventy-five (75) feet.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E21": {
+      "id": "E21",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=54",
+      "locator": "\u00a7 8.004.220, PDF page 54",
+      "quote": "The applicant for construction of a tower or placement of a commercial telecommunications antenna on an existing structure other than a tower previously permitted shall when submitting an application for a conditional use permit and/or a building permit file an application which includes the following documents.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E22": {
+      "id": "E22",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.06",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=54",
+      "locator": "\u00a7 8.004.220.06, PDF page 54",
+      "quote": "Written evidence by the applicant in regards to the reasoning for choosing the proposed location and the reason the applicant did not choose collocation.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E23": {
+      "id": "E23",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.11",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
+      "locator": "\u00a7 8.004.220.11, PDF page 55",
+      "quote": "All towers and telecommunication facilities shall be of camouflage design standards.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E24": {
+      "id": "E24",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.14",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
+      "locator": "\u00a7 8.004.220.14, PDF page 55",
+      "quote": "To limit climbing access to the tower, a fence six (6) feet in height with a locking portal or an anti-climbing device is required around the tower base.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E25": {
+      "id": "E25",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.10",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
+      "locator": "\u00a7 8.004.220.10, PDF page 55",
+      "quote": "Documentation that the proposed tower site and height have been approved by the appropriate Airport authority.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E26": {
+      "id": "E26",
+      "kind": "document",
+      "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.15",
+      "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
+      "locator": "\u00a7 8.004.220.15, PDF page 55",
+      "quote": "No tower shall be constructed in a manner which will interfere with emergency communication transmissions of the County.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E27": {
+      "id": "E27",
+      "kind": "document",
+      "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.4",
+      "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=5",
+      "locator": "\u00a7 8C.4, PDF page 5",
+      "quote": "The authority's timeframe of one hundred fifty days for review of the application begins running again",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E28": {
+      "id": "E28",
+      "kind": "document",
+      "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(a)",
+      "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",
+      "locator": "\u00a7 8C.3(2)(a), PDF page 4",
+      "quote": "Evaluate an application based on the availability of other potential locations for the placement or construction of a tower or transmission equipment.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E29": {
+      "id": "E29",
+      "kind": "document",
+      "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(b)",
+      "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",
+      "locator": "\u00a7 8C.3(2)(b), PDF page 4",
+      "quote": "Require the applicant to establish other options for collocation instead of the construction of a new tower",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E30": {
+      "id": "E30",
+      "kind": "document",
+      "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(c)",
+      "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",
+      "locator": "\u00a7 8C.3(2)(c), PDF page 4",
+      "quote": "an authority shall require an applicant applying for the construction of a new tower to provide an explanation regarding the reason for choosing the proposed location and the reason the applicant did not choose collocation.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    }
+  }
+}

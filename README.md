@@ -16,7 +16,23 @@ Each audit also gives:
   Each candidate is tested at its own height.
 - **Tower counts within 2 mi and 0.5 mi**, split into constructed / granted / pending.
 
+**A local app for people who do not code.** Double-click `Start Desktop Audit app.bat`: the browser opens on a
+list of the sheet's sites. Per site the page generates the report, shows which data the tool already has (nothing to
+upload) and which is missing, with what type of data, where to get it, and a drop zone or question for each item.
+Each upload is checked before it is stored (readable, polygons, covers this ring ...); a file the generator could
+not use is refused with the reason. Client data wins over public data and tool defaults, and the report lists every
+item it used. The app runs on this computer only. Guide: [docs/CLIENT_DATA.md](docs/CLIENT_DATA.md).
+Without the app the same works through `client_data/` folders, the generated Excel workbook and
+`Generate report.bat`.
+
 Changes per version, and the reason for each, are in [HISTORY.md](HISTORY.md).
+
+Further documents:
+- [docs/CLIENT_DATA.md](docs/CLIENT_DATA.md): for users: how to add parcels, zoning, rules and field-visit answers, and re-run.
+- [docs/FLOW.md](docs/FLOW.md): processing flow charts, the function behind each step, and the path each kind of input takes.
+- [docs/FAULT_TOLERANCE.md](docs/FAULT_TOLERANCE.md): what can fail, how the audit degrades (COMPLETE / PROVISIONAL / INCOMPLETE), the rules for conflicting data, what a person must supply, and how every conclusion traces back to raw data.
+- [docs/TEST_REPORT.md](docs/TEST_REPORT.md): what is tested, how, bugs found and fixed.
+- [docs/PERFORMANCE.md](docs/PERFORMANCE.md): time per stage, before / after, what runs in parallel and why.
 
 ## Setup
 
@@ -39,6 +55,9 @@ python -m venv .venv
 # check a sheet without generating (reports rows it rejects, e.g. a missing latitude)
 .venv\Scripts\python -m da.cli validate --xlsx path\to\new.xlsx
 
+# the local app (http://127.0.0.1:8765/); same as double-clicking "Start Desktop Audit app.bat"
+.venv\Scripts\python -m da.app
+
 # re-verify every ordinance quote in kb/ against the source documents
 .venv\Scripts\python -m da.cli kb-check
 
@@ -55,7 +74,33 @@ is given, the USGS elevation at ring centre is used.
 `--mode auto|refresh|offline` (before the sub-command) controls the cache: `auto` reuses cached API responses,
 `refresh` re-queries everything, `offline` never touches the network (for a demo with bad Wi-Fi).
 
-Output: `output/<TI-OPP-id>/<id>_Desktop_Audit.docx`, `maps/*.png`, and `summary.json`.
+`--jobs N` runs N sites at the same time in separate processes; the gain is largest on first (cold) runs, which
+mostly wait on the network.
+
+`--resume` skips sites whose last run completed with the same inputs (after a crash, Ctrl+C or a locked file).
+`--overrides inputs/overrides.yaml` (default) holds facts a reviewer obtained after a first run, such as an Oakland
+parcel's district from the City Clerk. Each entry must name its source, and it is cited in the report.
+
+Output in `output/<TI-OPP-id>/`:
+- `<id>_Desktop_Audit.docx`
+- `maps/*.png`
+- `summary.json`: counts, result status, source status
+- `trace.json`: each parcel's statements and evidence ids, each evidence item's raw cached response, and the run
+  manifest (code version, cache mode, input row, overrides)
+- `run_status.json`: last stage reached, error, input hash
+- `profile.json`: seconds per stage and per-host HTTP counts (cache / network / retries); every `generate` also
+  writes `output/profile_report.md` for the sites it ran, with each stage checked against its expected budget.
+  `python -m da.cli profile` rebuilds that report from every site's last `profile.json`. See
+  [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
+## Tests
+
+```powershell
+.venv\Scripts\python -m pip install pytest
+.venv\Scripts\python -m pytest                    # offline: unit, fault-injection, end-to-end, real-data regression
+.venv\Scripts\python -m pytest -m "not slow"      # without the real-data regression
+$env:RUN_NETWORK=1; .venv\Scripts\python -m pytest tests/test_live.py -s   # live checks of every public source
+```
 
 ## Data sources (all free, public)
 
@@ -89,11 +134,26 @@ da/pipeline.py     orchestration, evidence log, per-candidate tower height, site
 da/ranking.py      primary pursuit ranking of Pursue landlords
 da/maps.py         map rendering
 da/report.py       .docx writer
+da/client_data.py client intake: client_data/ folders, fill-in workbook, zoning-rules workbooks, "what to supply next"
+da/sources/geofiles.py  reads client GeoJSON / Shapefile / KML / KMZ (no GIS library)
+da/app.py          local app: HTTP server (standard library), site data, generate jobs
+da/app_static/     the app's page (one HTML file, no build step)
+da/intake.py       checks an uploaded file before it is stored in client_data/
+da/profile.py      per-stage timing (profile.json, profile_report.md)
+da/trace.py        trace.json (statement -> evidence -> raw response) and run manifest
+tests/             pytest suite (see docs/TEST_REPORT.md)
+docs/              flow, fault tolerance, test report
 kb/                zoning knowledge base (one YAML per jurisdiction)
+client_data/       files and answers supplied by the client (not in git; see docs/CLIENT_DATA.md)
+Start Desktop Audit app.bat  double-click: opens the local app in the browser
+Generate report.bat  double-click: generate from a console window (no browser)
 calibration/       human baselines, comparison script, SCIP tower-height formula check
 ```
 
 ## Adding a jurisdiction
+
+Without code: in the app, the missing jurisdiction's task offers the rules template; fill it and upload it with the
+ordinance (or put both in `client_data/_shared/`; docs/CLIENT_DATA.md section 4). Built in (for a jurisdiction used often):
 
 1. Save the ordinance (PDF or captured text) in `data/ordinances/`.
 2. Write `kb/<name>.yaml` with the district rules; every rule needs an `anchor` copied verbatim from the source.

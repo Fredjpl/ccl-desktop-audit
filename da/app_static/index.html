@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop Audit</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #fff; --ink: #1d2330; --muted: #5d6675; --line: #e2e5ea; --accent: #1f5fbf;
+    --accent-soft: #e8f0fc; --ok: #1e7a46; --ok-soft: #e5f4ea; --warn: #9a5b00; --warn-soft: #fdf2dc;
+    --bad: #b3261e; --bad-soft: #fbe9e7; --you: #1f5fbf; --you-soft: #e8f0fc; --grey-soft: #eef0f3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: #16233a; color: #fff; padding: 12px 22px; display: flex; align-items: baseline; gap: 16px; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header .sub { color: #aab4c5; font-size: 12.5px; }
+  .wrap { display: grid; grid-template-columns: 290px 1fr; height: calc(100vh - 46px); }
+  aside { border-right: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; min-height: 0; }
+  aside .search { padding: 12px; border-bottom: 1px solid var(--line); }
+  aside input { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+  #sites { overflow-y: auto; flex: 1; }
+  .site { padding: 10px 14px; border-bottom: 1px solid #f0f1f4; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .site:hover { background: #f7f9fc; }
+  .site.sel { background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
+  .site .id { font-weight: 600; }
+  .site .mk { color: var(--muted); font-size: 12px; }
+  main { overflow-y: auto; padding: 22px 28px 60px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+  h2 { font-size: 20px; margin: 0 0 2px; }
+  h3 { font-size: 15.5px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  h3 .count { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 1px 9px; font-size: 12.5px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+  .pill { display: inline-block; border-radius: 12px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .p-none { background: var(--grey-soft); color: var(--muted); }
+  .p-COMPLETE { background: var(--ok-soft); color: var(--ok); }
+  .p-PROVISIONAL { background: var(--warn-soft); color: var(--warn); }
+  .p-INCOMPLETE { background: var(--bad-soft); color: var(--bad); }
+  .p-run { background: var(--accent-soft); color: var(--accent); }
+  .p-failed { background: var(--bad-soft); color: var(--bad); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .between { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  button, .btn { font: inherit; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 7px 14px; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; }
+  button:hover, .btn:hover { border-color: #b9c1cd; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button.primary:hover { background: #194f9f; }
+  button:disabled { opacity: .55; cursor: default; }
+  button.link { border: none; background: none; color: var(--accent); padding: 0; }
+  .steps { display: flex; gap: 0; margin: 14px 0 4px; }
+  .step { flex: 1; padding: 8px 12px; background: var(--grey-soft); color: var(--muted); font-size: 12.5px; position: relative; }
+  .step:first-child { border-radius: 6px 0 0 6px; } .step:last-child { border-radius: 0 6px 6px 0; }
+  .step.on { background: var(--accent); color: #fff; font-weight: 600; }
+  .step.done { background: var(--ok-soft); color: var(--ok); }
+  .banner { border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+  .b-warn { background: var(--warn-soft); color: #6b4000; }
+  .b-bad { background: var(--bad-soft); color: #7d1a14; }
+  .b-info { background: var(--accent-soft); color: #173f7d; }
+  .b-ok { background: var(--ok-soft); color: #14532f; }
+  .reco { font-size: 15px; margin-top: 10px; }
+  .task { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .task .t { font-weight: 600; font-size: 14.5px; display: flex; gap: 10px; }
+  .task .n { background: var(--ink); color: #fff; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
+  .task dl { display: grid; grid-template-columns: 130px 1fr; gap: 3px 12px; margin: 10px 0 12px 32px; font-size: 13px; }
+  .task dt { color: var(--muted); }
+  .task dd { margin: 0; }
+  .act { margin-left: 32px; }
+  .drop { border: 2px dashed #c5ccd7; border-radius: 8px; padding: 14px; text-align: center; color: var(--muted); background: #fafbfc; cursor: pointer; }
+  .drop.over { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .drop b { color: var(--ink); }
+  .result { margin-top: 8px; border-radius: 6px; padding: 8px 12px; font-size: 13px; overflow-wrap: anywhere; }
+  .result ul { margin: 4px 0 0 18px; padding: 0; }
+  .r-ok { background: var(--ok-soft); color: #14532f; }
+  .r-bad { background: var(--bad-soft); color: #7d1a14; }
+  .r-busy { background: var(--grey-soft); color: var(--muted); }
+  .scope { font-size: 13px; margin: 0 0 8px; display: flex; gap: 16px; }
+  .substep { display: grid; grid-template-columns: 22px 1fr; gap: 8px; margin-bottom: 12px; }
+  .substep .k { color: var(--muted); font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; }
+  th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding: 6px 8px; }
+  td { border-bottom: 1px solid #f0f1f4; padding: 7px 8px; vertical-align: top; }
+  td input, td select { font: inherit; padding: 5px 7px; border: 1px solid var(--line); border-radius: 5px; width: 100%; background: #fffdf3; }
+  .st { font-weight: 600; white-space: nowrap; }
+  .st-built_in { color: var(--ok); } .st-yours { color: var(--you); } .st-missing { color: var(--warn); }
+  .st-waiting, .st-retry { color: var(--muted); }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tab { padding: 7px 14px; cursor: pointer; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; color: var(--muted); }
+  .tab.on { border-color: var(--line); background: #fff; color: var(--ink); font-weight: 600; margin-bottom: -1px; }
+  .saved { color: var(--ok); font-size: 12.5px; } .err { color: var(--bad); font-size: 12.5px; }
+  .empty { color: var(--muted); padding: 30px; text-align: center; }
+  .file { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f0f1f4; }
+  .file:last-child { border-bottom: none; }
+  .tag { background: var(--grey-soft); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; color: var(--muted); margin-left: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+  .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: s .8s linear infinite; vertical-align: -1px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  details summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
+  code { background: var(--grey-soft); padding: 0 4px; border-radius: 3px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<header><h1>Desktop Audit</h1><span class="sub" id="sheet"></span></header>
+<div class="wrap">
+  <aside>
+    <div class="search"><input id="q" placeholder="Find a site (e.g. 36565)" autocomplete="off"></div>
+    <div id="sites"></div>
+  </aside>
+  <main id="main"><div class="empty">Choose a site on the left.</div></main>
+</div>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const H = {"X-Desktop-Audit": "1", "Content-Type": "application/json"};
+let SITES = [], CUR = null, DETAIL = null, POLL = null, TAB = "site", ALL = false;
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: H, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({error: "The app did not answer. Is its window still open?"}));
+  if (!r.ok && !("ok" in j)) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+function statusPill(s) {
+  if (s.running) return '<span class="pill p-run">Generating…</span>';
+  if (s.stage && s.stage !== "complete") return '<span class="pill p-failed">Last run failed</span>';
+  if (!s.completeness) return '<span class="pill p-none">Not generated</span>';
+  return `<span class="pill p-${esc(s.completeness)}">${esc(s.completeness[0] + s.completeness.slice(1).toLowerCase())}</span>`;
+}
+
+// ------------------------------------------------------------------ site list
+async function loadSites() {
+  try {
+    const d = await api("/api/sites");
+    SITES = d.sites;
+    $("#sheet").textContent = "Tranche sheet: " + d.sheet + " · " + d.sites.length + " sites";
+    drawSites();
+  } catch (e) { $("#sites").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+}
+function drawSites() {
+  const q = $("#q").value.trim().toLowerCase();
+  const order = s => s.running || s.stage ? 0 : 1;
+  $("#sites").innerHTML = [...SITES].sort((a, b) => order(a) - order(b)).filter(s => !q || s.id.toLowerCase().includes(q) || (s.market || "").toLowerCase().includes(q))
+    .map(s => `<div class="site ${s.id === CUR ? "sel" : ""}" data-id="${esc(s.id)}">
+        <div><div class="id">${esc(s.short)}</div><div class="mk">${esc(s.market || "")}</div></div>
+        <div style="text-align:right">${statusPill(s)}${s.needs ? `<div class="mk">${s.needs} to supply</div>` : ""}</div></div>`).join("");
+}
+$("#q").addEventListener("input", drawSites);
+$("#sites").addEventListener("click", e => { const el = e.target.closest(".site"); if (el) openSite(el.dataset.id); });
+
+// ------------------------------------------------------------------ one site
+async function openSite(id, keepScroll) {
+  if (id !== CUR) ALL = false;
+  CUR = id; drawSites();
+  const y = $("#main").scrollTop;
+  try { DETAIL = await api("/api/site/" + id); } catch (e) { $("#main").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  draw();
+  if (keepScroll) $("#main").scrollTop = y; else $("#main").scrollTop = 0;
+  location.hash = id;
+}
+
+function draw() {
+  const d = DETAIL, s = d.summary, run = d.run || {};
+  const running = d.running || POLL;
+  const gen = !!s;   // the last finished report, even if a later run failed
+  const nTasks = d.tasks.length;
+  const step = !gen ? 1 : (nTasks ? 2 : 3);
+  let html = `<div class="card">
+    <div class="between">
+      <div><h2>${esc(d.id)}</h2>
+        <div class="muted small">${esc(d.row.market)} · FA ${esc(d.row.fa)} · ${d.row.lat.toFixed(5)}, ${d.row.lon.toFixed(5)} · ring ${Math.round(d.row.radius_ft)} ft · RAD ${Math.round(d.row.rad_ft)} ft</div></div>
+      <div>${statusPill({...run, completeness: s && s.completeness, running})}</div>
+    </div>
+    <div class="steps">
+      <div class="step ${step === 1 ? "on" : "done"}">1 · Generate the report</div>
+      <div class="step ${step === 2 ? "on" : step > 2 ? "done" : ""}">2 · Supply what is missing</div>
+      <div class="step ${step === 3 ? "on" : ""}">3 · Generate again</div>
+    </div>`;
+  if (gen) {
+    const unres = (s.dispositions || {}).Unresolved || 0;
+    const reco = s.proceed === true ? "Recommendation: proceed" : s.proceed === false ? (unres ? "Do not proceed yet" : "Recommendation: do not proceed") : "No recommendation yet";
+    const why = s.proceed === null ? "see why below" : (s.reason && !["Other", "Cannot conclude"].includes(s.reason) ? s.reason : s.reco_summary);
+    html += `<div class="reco"><b>${esc(reco)}</b>${why ? ` <span class="muted">— ${esc(why)}</span>` : ""}</div>`;
+    const disp = Object.entries(s.dispositions || {}).map(([k, v]) => `${v} ${esc(k)}`).join(" · ");
+    if (disp) html += `<div class="muted small" style="margin-top:4px">Parcels: ${disp}</div>`;
+    if (s.completeness !== "COMPLETE" && (s.completeness_notes || []).length)
+      html += `<details style="margin-top:8px" ${s.completeness === "INCOMPLETE" ? "open" : ""}><summary>Why ${esc(s.completeness.toLowerCase())}?</summary><ul class="small">${s.completeness_notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></details>`;
+  } else if (!running) {
+    html += `<div class="banner b-info">Generate the report first. The tool uses the data it already has (county GIS, FEMA, FAA, FCC, USGS …) and then lists here exactly what is still missing for this site.</div>`;
+  }
+  if (run.stage && run.stage !== "complete" && !running)
+    html += `<div class="banner b-bad"><b>The last run did not finish</b> (step “${esc(run.failed_stage || run.stage)}”)${run.error ? ": " + esc(run.error) : ""}. Generate again; if it fails again, send output/${esc(d.id)}/run_status.json to the tool maintainer.</div>`;
+  if (d.stale && !running) html += `<div class="banner b-warn"><b>You added files or answers since this report.</b> Generate again to use them.</div>`;
+  if (d.report_locked) html += `<div class="banner b-warn">A newer report could not replace the old one because it is open in Word. Close Word and generate again.</div>`;
+  html += `<div id="job"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="gen" ${running ? "disabled" : ""}>${running ? '<span class="spinner"></span> Generating…' : gen ? "Generate again" : "Generate report"}</button>
+      ${d.has_report ? `<a class="btn" href="/api/site/${esc(d.id)}/report">Download report (.docx)</a>` : ""}
+      ${d.has_report ? `<button id="openrep">Open report folder</button>` : ""}
+      ${d.workbook ? `<a class="btn" href="/api/site/${esc(d.id)}/workbook" title="The same answers as on this page, as an Excel file">Answers as Excel</a>` : ""}
+    </div></div>`;
+
+  if (gen) {
+    html += `<div class="card"><h3>What the report still needs from you ${nTasks ? `<span class="count">${nTasks}</span>` : ""}</h3>`;
+    if (d.old_summary) html += `<div class="banner b-warn">This report was made by an older version of the tool, which did not record what is missing. Click <b>Generate again</b> to see the list.</div>`;
+    else if (!nTasks) html += `<div class="banner b-ok">Nothing is missing. Everything this report needs is built in or supplied by you.</div>`;
+    else html += `<p class="muted small" style="margin-top:-6px">Data the tool already has is not asked for. For each item: get it from the source named, then upload it or answer it here. What you supply replaces the tool's own data and default assumptions, and the report says so.</p>`;
+    d.tasks.forEach((t, i) => html += taskCard(t, i + 1));
+    html += `</div>`;
+    html += `<div class="grid2"><div class="card"><h3>Data for this site</h3>${checklistTable(d.checklist)}</div>
+             <div class="card"><h3>Your files</h3>${filesBlock(d.files)}</div></div>`;
+    html += answersCard();
+    const probs = s.client_problems || [];
+    if (probs.length) html += `<div class="card"><h3>Not used in the last report</h3><ul class="small">${probs.map(p => `<li>${esc(p)}</li>`).join("")}</ul><div class="muted small">Fix and generate again.</div></div>`;
+  }
+  $("#main").innerHTML = html;
+  wire();
+}
+
+const KIND_LABEL = {parcels: "Parcel boundaries", city_limits: "City limits", zoning_map: "Zoning map", buildings: "Building footprints", ordinances: "Ordinance", zoning_rules: "Zoning-rules workbook"};
+const MAP_TYPES = "GeoJSON, zipped Shapefile (or .shp + .dbf + .shx + .prj together), KML / KMZ";
+const ACCEPT = {ordinances: ".pdf,.txt,.html,.htm", zoning_rules: ".xlsx"};
+
+let DZ = 0;
+function dropzone(kind, scope, label) {
+  const g = "sc" + (++DZ);
+  const types = kind === "ordinances" ? "PDF, TXT or HTML" : kind === "zoning_rules" ? "the filled .xlsx" : MAP_TYPES;
+  const scopeSel = ["parcels", "buildings", "city_limits", "zoning_map"].includes(kind) ? `
+    <div class="scope"><label><input type="radio" name="${g}" value="site" ${scope === "site" ? "checked" : ""}> This site only</label>
+    <label><input type="radio" name="${g}" value="shared" ${scope === "shared" ? "checked" : ""}> Every site it covers (e.g. a whole county)</label></div>` : "";
+  return `<div class="up" data-kind="${kind}">${scopeSel}
+    <div class="drop"><b>${esc(label || "Drop the file here")}</b> or click to choose<br><span class="small">${types}</span>
+    <input type="file" hidden multiple accept="${ACCEPT[kind] || ".geojson,.json,.zip,.shp,.dbf,.shx,.prj,.cpg,.kml,.kmz"}"></div><div class="res"></div></div>`;
+}
+
+function taskCard(t, n) {
+  const a = t.action || {};
+  let act = "";
+  if (a.type === "upload") act = dropzone(a.kind, a.scope) + (a.or_retry ? `<div class="muted small" style="margin-top:6px">Or just generate again later: the public source may be back.</div>` : "");
+  else if (a.type === "upload_or_answer") act = dropzone(a.kind, a.scope, "Drop a zoning map file here") +
+      `<div class="small" style="margin-top:8px">Only a PDF or paper map? <button class="link go" data-tab="parcel">Type the district per parcel instead →</button></div>`;
+  else if (a.type === "answer") act = `<button class="go" data-tab="${a.sheet === "Site values" ? "site" : a.sheet === "Field visit" ? "field" : "parcel"}">Answer it below →</button>`;
+  else if (a.type === "rules") act = `
+    <div class="substep"><span class="k">1</span><div>Upload the ordinance (so every quote can be checked word for word)${dropzone("ordinances", "shared")}</div></div>
+    <div class="substep"><span class="k">2</span><div><a class="btn" href="/api/rules-template?name=${encodeURIComponent(a.name)}">Download the rules template (.xlsx)</a>
+      <div class="muted small" style="margin-top:4px">Fill one row per district (towers allowed? section, quote copied exactly), the general rules, and “filled_by”. Name the ordinance file on the first sheet.</div></div></div>
+    <div class="substep"><span class="k">3</span><div>Upload the filled template${dropzone("zoning_rules", "shared", "Drop the filled rules workbook here")}</div></div>`;
+  else if (a.type === "fix") act = `<div class="muted small">Fix it as described, then generate again (or remove the file below).</div>`;
+  return `<div class="task"><div class="t"><span class="n">${n}</span><span>${esc(t.what)}</span></div>
+    <dl><dt>Why it matters</dt><dd>${esc(t.why)}</dd><dt>Where to get it</dt><dd>${esc(t.get)}</dd><dt>What to provide</dt><dd>${esc(t.provide)}</dd></dl>
+    <div class="act">${act}</div></div>`;
+}
+
+function checklistTable(rows) {
+  const lab = {built_in: "✓ Built in", yours: "✓ Yours", missing: "! Needed", waiting: "… Waiting", retry: "↻ Retry"};
+  return `<table><tr><th>Data</th><th>Status</th><th></th></tr>${rows.map(r => `<tr><td>${esc(r.label)}</td>
+    <td class="st st-${r.state}">${lab[r.state] || esc(r.state)}</td><td class="small">${esc(r.text)}</td></tr>`).join("")}</table>
+    <div class="muted small" style="margin-top:8px">“Built in” means the tool already has it — nothing to upload. Anything you upload replaces it.</div>`;
+}
+
+function filesBlock(files) {
+  if (!files.length) return `<div class="muted small">No files yet. Upload them where a task asks for them, or replace built-in data:</div>
+      <details style="margin-top:8px"><summary>Upload other data (replaces the built-in data)</summary>${otherUploads()}</details>`;
+  return files.map(f => `<div class="file"><div>
+      <div><b>${esc(f.name)}</b><span class="tag">${esc(KIND_LABEL[f.kind] || f.kind)}</span><span class="tag">${f.scope === "shared" ? "all sites" : "this site"}</span></div>
+      ${f.error ? `<div class="err">${esc(f.error)}</div>` : ""}
+      <div class="muted small">${esc((f.details || []).join(" · "))}</div>
+      ${(f.warnings || []).map(w => `<div class="small" style="color:var(--warn)">${esc(w)}</div>`).join("")}
+      </div><div><button class="rm small" data-kind="${esc(f.kind)}" data-scope="${esc(f.scope)}" data-name="${esc(f.name)}">Remove</button></div></div>`).join("")
+    + `<details style="margin-top:10px"><summary>Upload other data (replaces the built-in data)</summary>${otherUploads()}</details>`;
+}
+function otherUploads() {
+  return `<div class="small muted" style="margin:6px 0">Choose the kind of data:</div><select id="otherKind" style="font:inherit;padding:5px">
+    ${["parcels", "city_limits", "zoning_map", "buildings", "ordinances"].map(k => `<option value="${k}">${KIND_LABEL[k]}</option>`).join("")}</select>
+    <div id="otherDrop" style="margin-top:8px">${dropzone("parcels", "site")}</div>`;
+}
+
+// ------------------------------------------------------------------ answers
+function answersCard() {
+  const a = DETAIL.answers;
+  if (!a) return "";
+  const t = (k, label, n) => `<div class="tab ${TAB === k ? "on" : ""}" data-tab="${k}">${label}${n ? ` (${n})` : ""}</div>`;
+  let body = "";
+  if (TAB === "site") body = siteTable(a.site);
+  else if (TAB === "parcel") body = parcelTable(a.parcel);
+  else body = fieldTable(a.field);
+  return `<div class="card" id="answers"><h3>Your answers</h3>
+    <p class="muted small" style="margin-top:-6px">Each answer needs its source (document, person, date) — an answer without one is not used. Saved answers are used the next time you generate.</p>
+    <div class="tabs">${t("site", "Site values", 0)}${t("parcel", "Parcel questions", a.parcel.length)}${t("field", "Field visit", a.field.length)}</div>${body}</div>`;
+}
+const SEL = {flood_policy: ["Allowed", "Not allowed"], oak_radio: ["Yes", "No"]};
+function input(name, val, opts) {
+  if (opts) return `<select name="${name}"><option value=""></option>${opts.map(o => `<option ${String(val) === o ? "selected" : ""}>${o}</option>`).join("")}</select>`;
+  return `<input name="${name}" value="${esc(val ?? "")}">`;
+}
+function siteTable(rows) {
+  return `<table><tr><th style="width:30%">Value</th><th>Used in the last report</th><th style="width:14%">Your value</th><th style="width:26%">Source</th><th></th></tr>
+    ${rows.map(r => `<tr data-sheet="Site values" data-key="${esc(r.key)}"><td>${esc(r.item)}<div class="muted small">${esc(r.unit)}</div></td>
+      <td class="small">${esc(r.used)}<div class="muted">${esc(r.used_from)}</div></td>
+      <td>${input("value", r.value, SEL[r.key])}</td><td>${input("source", r.source)}</td><td><button class="save small">Save</button><div class="msg"></div></td></tr>`).join("")}</table>`;
+}
+// Only questions that can still change the result are shown first; answered rows always stay visible.
+function focus(rows, keep, what, rest) {
+  const answered = r => r.value || r.exclude || r.access || r.note;
+  const shown = ALL ? rows : rows.filter(r => keep(r) || answered(r));
+  const more = rows.length - shown.length;
+  const note = ALL ? (rows.some(r => !keep(r)) ? `<div class="small muted" style="margin-bottom:8px">Showing all ${rows.length}. <button class="link" id="all">Show only ${what}</button></div>` : "")
+    : more ? `<div class="small muted" style="margin-bottom:8px">Showing the ${shown.length} ${what}. ${more} more are on ${rest} — <button class="link" id="all">show all</button></div>` : "";
+  return [shown, note];
+}
+function parcelTable(all) {
+  if (!all.length) return `<div class="muted">No open questions on parcels.</div>`;
+  const [rows, note] = focus(all, r => r.disposition === "Unresolved", "questions that can change the result (Unresolved parcels)", "parcels already decided");
+  return note + `<table><tr><th>Parcel</th><th>Question</th><th style="width:14%">Answer</th><th style="width:24%">Source</th><th></th></tr>
+    ${rows.map(r => `<tr data-sheet="Parcel questions" data-key="${esc(r.key)}"><td><b>${esc(r.letter)}</b> ${esc(r.owner)}<div class="muted small">${esc(r.pin)} · ${esc(r.disposition)}</div></td>
+      <td class="small">${esc(r.question)}</td><td>${input("value", r.value, r.allowed === "text" ? null : ["Yes", "No"])}</td>
+      <td>${input("source", r.source)}</td><td><button class="save small">Save</button><div class="msg"></div></td></tr>`).join("")}</table>`;
+}
+function fieldTable(all) {
+  if (!all.length) return `<div class="muted">No candidate parcels to visit yet.</div>`;
+  const [rows, note] = focus(all, r => r.disposition === "Pursue", "Pursue parcels to check on the ring drive", "Unresolved parcels");
+  return note + `<table><tr><th>Parcel</th><th style="width:10%">Exclude?</th><th style="width:11%">Road access?</th><th>Note</th><th style="width:18%">Who / date</th><th></th></tr>
+    ${rows.map(r => `<tr data-sheet="Field visit" data-key="${esc(r.key)}"><td><b>${esc(r.letter)}</b> ${esc(r.owner)}<div class="muted small">${esc(r.pin)} · ${esc(r.disposition)}</div></td>
+      <td>${input("exclude", r.exclude, ["Yes"])}</td><td>${input("access", r.access, ["Yes", "No"])}</td><td>${input("note", r.note)}</td>
+      <td>${input("source", r.source)}</td><td><button class="save small">Save</button><div class="msg"></div></td></tr>`).join("")}</table>`;
+}
+
+// ------------------------------------------------------------------ events
+function wire() {
+  const g = $("#gen"); if (g) g.onclick = () => generate([DETAIL.id]);
+  const o = $("#openrep"); if (o) o.onclick = () => api(`/api/site/${DETAIL.id}/open-folder`, {which: "report"});
+  document.querySelectorAll(".go").forEach(b => b.onclick = () => { TAB = b.dataset.tab; draw(); $("#answers").scrollIntoView({behavior: "smooth"}); });
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { TAB = b.dataset.tab; const y = $("#main").scrollTop; draw(); $("#main").scrollTop = y; });
+  document.querySelectorAll(".up").forEach(wireDrop);
+  document.querySelectorAll(".save").forEach(b => b.onclick = () => saveRow(b.closest("tr")));
+  const al = $("#all"); if (al) al.onclick = () => { ALL = !ALL; const y = $("#main").scrollTop; draw(); $("#main").scrollTop = y; };
+  document.querySelectorAll(".rm").forEach(b => b.onclick = async () => {
+    if (!confirm(`Remove ${b.dataset.name}? It is moved to client_data/_removed/ (not deleted) and no longer used.`)) return;
+    const r = await api(`/api/site/${DETAIL.id}/remove`, {kind: b.dataset.kind, scope: b.dataset.scope, name: b.dataset.name}).catch(e => ({error: e.message}));
+    if (r.error) alert(r.error); openSite(DETAIL.id, true);
+  });
+  const ok = $("#otherKind");
+  if (ok) ok.onchange = () => { $("#otherDrop").innerHTML = dropzone(ok.value, "site"); wireDrop($("#otherDrop .up")); };
+}
+
+function wireDrop(up) {
+  const drop = $(".drop", up), inp = $("input[type=file]", up), res = $(".res", up);
+  drop.onclick = () => inp.click();
+  inp.onchange = () => send([...inp.files]);
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); send([...e.dataTransfer.files]); };
+  async function send(files) {
+    if (!files.length) return;
+    const kind = up.dataset.kind;
+    const sc = $('input[type=radio]:checked', up);
+    res.innerHTML = `<div class="result r-busy"><span class="spinner"></span> Checking ${esc(files.map(f => f.name).join(", "))} …</div>`;
+    const payload = await Promise.all(files.map(f => new Promise((ok, bad) => {
+      const r = new FileReader(); r.onload = () => ok({name: f.name, data: String(r.result).split(",")[1] || ""}); r.onerror = bad; r.readAsDataURL(f);
+    })));
+    let r;
+    try { r = await api(`/api/site/${DETAIL.id}/upload`, {kind, scope: sc ? sc.value : "site", files: payload}); }
+    catch (e) { r = {ok: false, error: e.message}; }
+    if (!r.ok) { res.innerHTML = `<div class="result r-bad"><b>Not accepted.</b> ${esc(r.error)}</div>`; return; }
+    res.innerHTML = `<div class="result r-ok"><b>Accepted: ${esc(r.main)}</b> → ${esc(r.folder)}<ul>${r.details.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${r.warnings.length ? `<div style="color:var(--warn);margin-top:4px">${r.warnings.map(esc).join("<br>")}</div>` : ""}
+      <div style="margin-top:4px">Generate again to use it.</div></div>`;
+    const keep = res.innerHTML;
+    DETAIL = await api("/api/site/" + DETAIL.id); const y = $("#main").scrollTop;
+    // redraw everything except this result, which stays visible where the user dropped the file
+    const idx = [...document.querySelectorAll(".up")].indexOf(up);
+    draw(); $("#main").scrollTop = y;
+    const ups = document.querySelectorAll(".up"); if (ups[idx]) $(".res", ups[idx]).innerHTML = keep;
+  }
+}
+
+async function saveRow(tr) {
+  const fields = {}; tr.querySelectorAll("input,select").forEach(i => fields[i.name] = i.value);
+  const msg = $(".msg", tr);
+  msg.innerHTML = '<span class="muted small">Saving…</span>';
+  const r = await api(`/api/site/${DETAIL.id}/answer`, {sheet: tr.dataset.sheet, key: tr.dataset.key, fields}).catch(e => ({ok: false, error: e.message}));
+  msg.innerHTML = r.ok ? '<span class="saved">Saved ✓</span>' : `<span class="err">${esc(r.error)}</span>`;
+  if (r.ok) { const d = await api("/api/site/" + DETAIL.id); DETAIL.stale = d.stale; }
+}
+
+async function generate(ids) {
+  let j;
+  try { j = await api("/api/generate", {ids}); } catch (e) { alert(e.message); return; }
+  POLL = j.job; draw();
+  const t0 = Date.now();
+  const tick = async () => {
+    let s; try { s = await api("/api/job/" + j.job); } catch (e) { setTimeout(tick, 2000); return; }
+    const st = s.sites[ids[0]] || {};
+    const box = $("#job");
+    if (box && s.running) box.innerHTML = `<div class="banner b-info"><span class="spinner"></span> Generating — step: ${esc(st.stage || "starting")} (${s.seconds}s). The first run of a site fetches public data and can take a minute.</div>`;
+    if (s.running) { setTimeout(tick, 1500); return; }
+    POLL = null;
+    await loadSites(); await openSite(ids[0], true);
+    const b = $("#job");
+    if (b) b.innerHTML = s.exit_code === 0
+      ? `<div class="banner b-ok">Report generated in ${s.seconds}s.</div>`
+      : `<div class="banner b-bad"><b>The report was not generated.</b> ${s.problems.map(esc).join(" ") || "See " + esc("output/_app_jobs/" + s.job + ".log")}</div>`;
+  };
+  setTimeout(tick, 800);
+}
+
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== CUR) openSite(h); });
+loadSites().then(() => { const h = location.hash.slice(1); if (h) openSite(h); });
+</script>
+</body>
+</html>

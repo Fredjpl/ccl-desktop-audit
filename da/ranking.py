@@ -26,7 +26,7 @@ WEIGHTS = {            # sum = 1.0
 }
 TOP_N = 3
 TOWER_ON_PARCEL_FACTOR = 0.6   # whole score scaled down when a registered tower already stands on the parcel
-PUBLIC = re.compile(r"(CITY OF|COUNTY|STATE OF|SCHOOL|DISTRICT|TOWNSHIP|UNITED STATES|DEPT|DEPARTMENT)|, CITY O", re.I)
+PUBLIC = re.compile(r"\b(CITY OF|COUNTY|STATE OF|SCHOOL|DISTRICT|TOWNSHIP|UNITED STATES|DEPT|DEPARTMENT)\b|, CITY O", re.I)
 
 
 def _score(ctx, r, centre_parcel_geom) -> dict:
