@@ -25,7 +25,7 @@ import webbrowser
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 
 from . import client_data as cd, intake
 from .inputs import load_rows, load_supplements, InputError
@@ -33,7 +33,7 @@ from .inputs import load_rows, load_supplements, InputError
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = Path(__file__).resolve().parent / "app_static"
 log = logging.getLogger("da.app")
-OPP_RE = re.compile(r"^TI-OPP-\d{3,8}$")
+OPP_RE = re.compile(r"^[A-Z0-9][A-Z0-9._-]{0,40}$")     # any id a tranche sheet may use; no path characters
 
 
 class Config:
@@ -138,6 +138,60 @@ def site_list(cfg: Config) -> dict:
     return {"sheet": cd._rel(cfg.xlsx), "sites": out, "rejected_rows": errors}
 
 
+def _inputs_dir(cfg: Config) -> Path:
+    return ROOT / "inputs"
+
+
+def list_sheets(cfg: Config) -> dict:
+    d = _inputs_dir(cfg)
+    names = sorted(p.name for p in d.glob("*.xlsx") if not p.name.startswith(("~$", "_")))
+    return {"current": cfg.xlsx.name, "sheets": names}
+
+
+def use_sheet(cfg: Config, name: str) -> dict:
+    p = _inputs_dir(cfg) / intake.safe_name(name)
+    if p.suffix.lower() != ".xlsx" or not p.exists():
+        return {"ok": False, "error": f"{name} is not a tranche sheet in inputs/"}
+    try:
+        rows, errors = load_rows(p, load_supplements(cfg.supplements))
+    except InputError as e:
+        return {"ok": False, "error": str(e)}
+    cfg.xlsx = p
+    return {"ok": True, "sheet": p.name, "n": len(rows), "rejected_rows": errors}
+
+
+def upload_sheet(cfg: Config, name: str, data: bytes) -> dict:
+    """Check a tranche sheet before it is kept: it must load, with at least one valid row. Rows it rejects are
+    listed with the reason (never guessed). A sheet with the same name is moved to inputs/_replaced/."""
+    import tempfile
+    try:
+        n = intake.safe_name(name)
+    except intake.Rejected as e:
+        return {"ok": False, "error": str(e)}
+    if not n.lower().endswith(".xlsx"):
+        return {"ok": False, "error": "a tranche sheet is an Excel .xlsx file"}
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp) / n
+        t.write_bytes(data)
+        try:
+            rows, errors = load_rows(t, load_supplements(cfg.supplements))
+        except InputError as e:
+            return {"ok": False, "error": str(e)}
+        except Exception as e:  # noqa: BLE001 - not an Excel file, or a damaged one
+            return {"ok": False, "error": f"{n} could not be read as an Excel workbook ({type(e).__name__})"}
+        if not rows:
+            return {"ok": False, "error": "no valid row in the sheet: " + "; ".join(errors[:5])}
+        dest = _inputs_dir(cfg) / n
+        if dest.exists():
+            old = _inputs_dir(cfg) / "_replaced" / f"{datetime.now():%Y%m%d-%H%M%S}-{n}"
+            old.parent.mkdir(parents=True, exist_ok=True)
+            dest.replace(old)
+        dest.write_bytes(data)
+    cfg.xlsx = dest
+    return {"ok": True, "sheet": n, "n": len(rows), "rejected_rows": errors,
+            "ids": [r.opp_id for r in rows]}
+
+
 DATA_ROWS = [  # key, label, national?
     ("parcels", "Parcel boundaries & owners", False), ("municipal", "City limits", False),
     ("rules", "Zoning rules (ordinance)", False), ("districts", "Zoning district of each parcel", False),
@@ -209,7 +263,7 @@ def checklist(summ: dict) -> list[dict]:
         elif key == "buildings":
             if files.get("buildings"):
                 row(key, label, "yours", "Your file")
-            elif s.get("status") in ("not covered", "failed"):
+            elif s.get("status") in ("not covered", "failed", "suspect"):
                 row(key, label, "missing", f"Not available for {county}" if s.get("status") == "not covered"
                     else "Public source failed - generate again, or upload", "buildings")
             else:
@@ -235,7 +289,7 @@ ACTIONS = {  # needs key (or its prefix) -> how the client resolves it in the ap
     "buildings": {"type": "upload", "kind": "buildings", "scope": "shared"},
     "district": {"type": "upload_or_answer", "kind": "zoning_map", "scope": "site", "sheet": cd.WB_PARCEL},
     "anchors": {"type": "answer", "sheet": cd.WB_PARCEL}, "rf_lower": {"type": "answer", "sheet": cd.WB_PARCEL},
-    "cb_relief": {"type": "answer", "sheet": cd.WB_PARCEL},
+    "cb_relief": {"type": "answer", "sheet": cd.WB_PARCEL}, "dwelling_sep": {"type": "answer", "sheet": cd.WB_PARCEL},
     "flood_policy": {"type": "answer", "sheet": cd.WB_SITE}, "oak_radio": {"type": "answer", "sheet": cd.WB_SITE},
     "access": {"type": "answer", "sheet": cd.WB_FIELD},
     "chapter": {"type": "upload", "kind": "ordinances", "scope": "shared"},
@@ -296,6 +350,18 @@ CFG: Config | None = None
 JOBS: Jobs | None = None
 
 
+def _attachment(name: str) -> str:
+    """Content-Disposition for any file name (an HTTP header must be Latin-1; the UTF-8 form carries the real name)."""
+    plain = re.sub(r'[^A-Za-z0-9 ._()-]', "_", name)
+    return f"attachment; filename=\"{plain}\"; filename*=UTF-8''{quote(name)}"
+
+
+FILE_TYPES = {".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".pdf": "application/pdf",
+              ".txt": "text/plain; charset=utf-8", ".htm": "text/html; charset=utf-8", ".html": "text/html; charset=utf-8",
+              ".geojson": "application/geo+json", ".json": "application/json", ".kml": "application/vnd.google-earth.kml+xml",
+              ".kmz": "application/vnd.google-earth.kmz", ".zip": "application/zip", ".csv": "text/csv; charset=utf-8"}
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "DesktopAudit/1"
 
@@ -342,6 +408,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if not parts or parts == ["index.html"]:
                 return self._file(STATIC / "index.html", "text/html; charset=utf-8")
+            if parts == ["api", "sheets"]:
+                return self._send(200, list_sheets(CFG))
             if parts == ["api", "sites"]:
                 return self._send(200, site_list(CFG))
             if parts[:2] == ["api", "job"] and len(parts) == 3:
@@ -354,6 +422,14 @@ class Handler(BaseHTTPRequestHandler):
                     return self._file(CFG.out / opp / f"{opp}_Desktop_Audit.docx",
                                       "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                                       f"{opp}_Desktop_Audit.docx")
+                if parts[3] == "file":
+                    q = parse_qs(u.query)
+                    try:
+                        data, name = intake.stored_file(opp, *((q.get(k) or [""])[0] for k in ("kind", "scope", "name")))
+                    except intake.Rejected as e:
+                        return self._err(404, str(e))
+                    return self._send(200, data, FILE_TYPES.get(Path(name).suffix.lower(), "application/octet-stream"),
+                                      {"Content-Disposition": _attachment(name)})
                 if parts[3] == "workbook":
                     return self._file(cd.workbook_path(opp),
                                       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -391,6 +467,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._err(400, "bad request")
         parts = [p for p in urlparse(self.path).path.split("/") if p]
         try:
+            if parts == ["api", "sheet"]:              # switch to another tranche sheet in inputs/
+                return self._send(200, use_sheet(CFG, body.get("name", "")))
+            if parts == ["api", "sheet-upload"]:       # a new tranche sheet (e.g. the evaluation rings)
+                return self._send(200, upload_sheet(CFG, body.get("name", ""), base64.b64decode(body.get("data", ""))))
             if parts == ["api", "generate"]:
                 ids = [self._opp(i) for i in body.get("ids") or []]
                 rows, _ = load_sites(CFG)

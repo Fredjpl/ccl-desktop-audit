@@ -231,6 +231,8 @@ PARCEL_Q = {   # question kind -> (question text, allowed answers or None for fr
     "anchors": ("Can the guy anchors be placed (easement from owner / neighbour)?", ["Yes", "No"]),
     "rf_lower": ("Does RF accept the lower antenna this parcel's ground would give?", ["Yes", "No"]),
     "cb_relief": ("Will the Board of Adjustment reduce the dwelling setback (pre-application meeting)?", ["Yes", "No"]),
+    "dwelling_sep": ("A house the footprint map misses is near the tower spot: is it at least the tower height away "
+                     "(measure on the aerial / ring drive)?", ["Yes", "No"]),
 }
 
 
@@ -511,6 +513,7 @@ def classify(missing: str) -> str:
                        ("anchors", ("guy anchors",)), ("rf_lower", ("rf tolerance",)),
                        ("flood_policy", ("floodplain",)), ("oak_radio", ("radio tower",)),
                        ("cb_relief", ("board of adjustment would reduce",)),
+                       ("dwelling_sep", ("footprint layer does not show",)),
                        ("access", ("road access",)), ("buildings", ("separation not tested", "building footprints")),
                        ("airports", ("airport",)), ("towers", ("registered towers",)),
                        ("outage", ("unavailable", "not checked", "data source problem")),
@@ -567,9 +570,10 @@ def needs(ctx) -> list[dict]:
                     f"Official zoning map from {r.city or county} planning / clerk (GIS file if they have one, else PDF)",
                     "A zoning GIS file, or the district per parcel typed in the workbook",
                     f"client_data/{opp}/zoning_map/ (GIS file) or {wb}, sheet '{WB_PARCEL}'")
-            elif k in ("anchors", "rf_lower", "cb_relief"):
+            elif k in ("anchors", "rf_lower", "cb_relief", "dwelling_sep"):
                 who = {"anchors": "landowner / neighbour; Tinlam construction", "rf_lower": "Tinlam RF engineering",
-                       "cb_relief": "Council Bluffs Community Development (pre-application meeting)"}[k]
+                       "cb_relief": "Council Bluffs Community Development (pre-application meeting)",
+                       "dwelling_sep": "aerial imagery (Google / county Beacon) or the ring drive"}[k]
                 add(k, u["missing"], u["why"][:160], who, "Yes / No answer with who confirmed it",
                     f"{wb}, sheet '{WB_PARCEL}'")
             elif k == "flood_policy":
@@ -597,6 +601,10 @@ def needs(ctx) -> list[dict]:
                 "Pursue parcels stay Unresolved until it is.",
                 f"{county} GIS office, or Microsoft US Building Footprints (free download, by state)",
                 f"Building polygons. {FILE_TYPES}.", f"client_data/{opp}/buildings/ or client_data/_shared/buildings/")
+        if v["status"] == "suspect" and s == "buildings":
+            add("buildings", "Building footprints (the public layer looks incomplete here)", v.get("error", "")[:160],
+                f"{county} GIS office, or Microsoft US Building Footprints; or re-run later",
+                f"Building polygons. {FILE_TYPES}.", f"client_data/{opp}/buildings/")
         if v["status"] == "failed" and s in ("parcels", "municipal", "buildings", "county_zoning"):
             kind = {"parcels": "parcels", "municipal": "city_limits", "buildings": "buildings",
                     "county_zoning": "zoning_map"}[s]

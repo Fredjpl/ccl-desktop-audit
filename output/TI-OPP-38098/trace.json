@@ -1,0 +1,396 @@
+{
+  "manifest": {
+    "generated_utc": "2026-12-07T04:13:51Z",
+    "code_version": "6685925-dirty",
+    "cache_mode": "auto",
+    "python": "3.11.9",
+    "input": {
+      "file": "Tinlam Tranche Release.xlsx",
+      "sheet": "Sheet1",
+      "row": 34,
+      "opp_id": "TI-OPP-38098",
+      "lat": 42.014778,
+      "lon": -93.175583,
+      "rad_ft": 160.0,
+      "radius_ft": 3281.0,
+      "ground_ft": null,
+      "filled_from_supplements": {}
+    },
+    "overrides": {},
+    "kb_problems": []
+  },
+  "result": {
+    "completeness": "INCOMPLETE",
+    "completeness_notes": [
+      "Only 0% of the ring has county parcel data - the ring is mostly outside the area this tool covers."
+    ],
+    "recommendation": {
+      "proceed": null,
+      "reason": "Cannot conclude",
+      "level": null,
+      "summary": "no recommendation - Only 0% of the ring has county parcel data - the ring is mostly outside the area this tool covers.",
+      "n_landlords": 0
+    },
+    "tower_h_ft": 165,
+    "base_ground_ft": 1038,
+    "target_amsl": 1198.0,
+    "coverage": 0.0,
+    "warnings": [
+      "The ring is in Marshall County (US Census). This tool's built-in GIS covers Pottawattamie County only; parcels, zoning and buildings there must be supplied in client_data/."
+    ],
+    "site_unresolved": [
+      {
+        "missing": "Parcels for part of the ring",
+        "why": "County parcel data covers only 0% of the ring. The rest may be outside Pottawattamie County or Iowa, or water; it was not analysed, so candidates there are unknown.",
+        "next": "Check the ring on the aerial; for land outside the county, obtain that county's parcel data and zoning ordinance."
+      },
+      {
+        "missing": "Data source problem",
+        "why": "The ring is in Marshall County (US Census). This tool's built-in GIS covers Pottawattamie County only; parcels, zoning and buildings there must be supplied in client_data/.",
+        "next": "Re-run with --refresh later or supply the data manually."
+      },
+      {
+        "missing": "Road access / frontage for each Pursue parcel",
+        "why": "Access was assumed, not tested; a landlocked parcel or a long access road can make a parcel unworkable.",
+        "next": "Check frontage on the aerial and confirm during the ring drive."
+      }
+    ]
+  },
+  "sources": {
+    "parcels": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "role": "critical",
+      "effect": "",
+      "n": 0,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\a7daf27098dbb6a3f5bfc678f3cb7d352286e78b.json"
+      ]
+    },
+    "municipal": {
+      "status": "Census fallback",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "role": "critical",
+      "effect": "",
+      "n": 1,
+      "cache_files": []
+    },
+    "county_zoning": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 0,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\f2115d2b974077583c9a49efcda8a9cd304de34d.json"
+      ]
+    },
+    "cb_zoning": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 0,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\3737b818df223674e3a8364de54d8d5cca7e62c7.json"
+      ]
+    },
+    "buildings": {
+      "status": "not covered",
+      "retrieved": "2026-12-07",
+      "error": "the public layer covers Pottawattamie County only; the ring is in Marshall County",
+      "role": "degrading",
+      "effect": "Separation from dwellings/structures not tested: Pursue parcels become Unresolved.",
+      "n": 0,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\be16770f777e35109899a3f3d93e2906497be668.json"
+      ]
+    },
+    "flood": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 8,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\0e643a53c642853afd017f4e610876d15119142e.json"
+      ]
+    },
+    "wetlands": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 10,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\37bb722aa704512f9cc2a5cdb25ebbdaecc8cd76.json"
+      ]
+    },
+    "airports": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 0,
+      "cache_files": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\524a2c35dcc4cc30674b0ced7db7baf8ffb5f58d.json"
+      ]
+    },
+    "asr": {
+      "status": "live",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 1,
+      "cache_files": []
+    },
+    "elevation": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "role": "degrading",
+      "effect": "",
+      "n": 70,
+      "cache_files": []
+    }
+  },
+  "parcels": [],
+  "evidence": {
+    "E1": {
+      "id": "E1",
+      "kind": "input",
+      "title": "Tranche row TI-OPP-38098",
+      "source": "Tinlam Tranche Release.xlsx",
+      "locator": "sheet Sheet1, row 34",
+      "quote": "lat 42.014778, lon -93.175583, Requested RAD 160 ft, Search Ring Radius 3281 ft, FA 10082595"
+    },
+    "E2": {
+      "id": "E2",
+      "kind": "derived",
+      "title": "Run record",
+      "source": "this tool",
+      "locator": "code version 6685925-dirty; cache mode auto",
+      "quote": "Data-source requests and raw responses for this run are in data/cache (see trace.json); re-running with --mode offline replays them exactly."
+    },
+    "E3": {
+      "id": "E3",
+      "kind": "assumption",
+      "title": "Design assumptions",
+      "quote": "Tower height at ring-centre ground = RAD rounded up to 5 ft + 5 ft = 165 ft (client SCIP 'Max Allowed Tower Height'); each candidate is re-tested at the height its own ground needs to hold the target antenna AMSL (SCIP 'Proposed RAD'); lightning rod excluded; type self-support; 100x100 ft compound centred on the tower; guy anchors at 80% of height for guyed towers; access assumed from the nearest public road (not tested); building footprints stand in for 'dwellings or structures'."
+    },
+    "E4": {
+      "id": "E4",
+      "kind": "dataset",
+      "title": "Pottawattamie County Parcels",
+      "source": "https://gis.pottcounty-ia.gov/arcgis/rest/services/PublicDataEnterprise/PublicData_Parcels/FeatureServer/0",
+      "locator": "parcels within ring + 315 ft; 0 features",
+      "quote": "spatial intersect with search ring; outFields=PIN,OWNER,ADDRESS,TaxAddress,PROPCLASS,DWELLVALUE,BLDGVALUE,PRIMARYRURALZONING,PRIMARYCBZONING,PRIMARYCBZONINGDESCRIPTION,PINLINK,LEGAL; fields no longer published by the layer and skipped: CityCode, NETACRES, PARCELAREA",
+      "retrieved": "2026-12-07",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\a7daf27098dbb6a3f5bfc678f3cb7d352286e78b.json"
+      ]
+    },
+    "E5": {
+      "id": "E5",
+      "kind": "dataset",
+      "title": "Municipal Boundaries",
+      "source": "https://gis.pottcounty-ia.gov/arcgis/rest/services/PublicDataEnterprise/PublicData_Municipal_Boundaries/FeatureServer/0",
+      "locator": "municipal boundaries near ring; 0 features",
+      "quote": "spatial intersect with search ring; outFields=OBJECTID,City",
+      "retrieved": "2026-12-07",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\1f00a0cd363d289b8a21b060c0999b06788387e0.json"
+      ]
+    },
+    "E6": {
+      "id": "E6",
+      "kind": "dataset",
+      "title": "Pottawattamie County Zoning",
+      "source": "https://gis.pottcounty-ia.gov/arcgis/rest/services/Hosted/Zoning_Pottawattamie/FeatureServer/0",
+      "locator": "county zoning near ring; 0 features",
+      "quote": "spatial intersect with search ring; outFields=objectid,zoningcode,zoningdescriptionlink",
+      "retrieved": "2026-12-07",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\f2115d2b974077583c9a49efcda8a9cd304de34d.json"
+      ]
+    },
+    "E7": {
+      "id": "E7",
+      "kind": "dataset",
+      "title": "Council Bluffs Zoning Districts",
+      "source": "https://gispublic.councilbluffs-ia.gov/publicserver/rest/services/CommDev_Public/cbZoningDistricts_Public/FeatureServer/0",
+      "locator": "Council Bluffs zoning near ring; 0 features",
+      "quote": "spatial intersect with search ring; outFields=OBJECTID,Zoning,Description,OrdinanceNumber,MunicodeLink",
+      "retrieved": "2026-12-07",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\3737b818df223674e3a8364de54d8d5cca7e62c7.json"
+      ]
+    },
+    "E8": {
+      "id": "E8",
+      "kind": "dataset",
+      "title": "Pottawattamie County Building Footprints 2024",
+      "source": "https://gis.pottcounty-ia.gov/arcgis/rest/services/Hosted/Building_Footprints_2024/FeatureServer/0",
+      "locator": "building footprints within ring + 315 ft; 0 features",
+      "quote": "spatial intersect with search ring; outFields=objectid,taxpin,status",
+      "retrieved": "2026-12-07",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\be16770f777e35109899a3f3d93e2906497be668.json"
+      ]
+    },
+    "E9": {
+      "id": "E9",
+      "kind": "dataset",
+      "title": "FEMA National Flood Hazard Layer - Flood Hazard Zones",
+      "source": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28",
+      "locator": "flood hazard zones near ring; 8 features",
+      "quote": "spatial intersect with search ring; outFields=FLD_AR_ID,FLD_ZONE,ZONE_SUBTY,SFHA_TF,DFIRM_ID",
+      "retrieved": "2026-12-07",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\0e643a53c642853afd017f4e610876d15119142e.json"
+      ]
+    },
+    "E10": {
+      "id": "E10",
+      "kind": "dataset",
+      "title": "USFWS National Wetlands Inventory",
+      "source": "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer/0",
+      "locator": "wetlands near ring; 10 features",
+      "quote": "spatial intersect with search ring; outFields=OBJECTID,ATTRIBUTE,WETLAND_TYPE,ACRES",
+      "retrieved": "2026-12-07",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\37bb722aa704512f9cc2a5cdb25ebbdaecc8cd76.json"
+      ]
+    },
+    "E11": {
+      "id": "E11",
+      "kind": "dataset",
+      "title": "FAA ADDS US Airports",
+      "source": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/US_Airport/FeatureServer/0",
+      "locator": "airports within 20,000 ft of ring centre; 0 features",
+      "quote": "spatial intersect with search ring; outFields=IDENT,NAME,TYPE_CODE,PRIVATEUSE,MIL_CODE",
+      "retrieved": "2026-12-07",
+      "raw": [
+        "C:\\Users\\12812\\OneDrive - The University of Chicago\\Attachments\\\u684c\u9762\\Witlore\\data\\cache\\524a2c35dcc4cc30674b0ced7db7baf8ffb5f58d.json"
+      ]
+    },
+    "E12": {
+      "id": "E12",
+      "kind": "dataset",
+      "title": "US Census TIGERweb incorporated places (city limits outside Pottawattamie County)",
+      "source": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+      "locator": "1 places near the ring",
+      "quote": "State Center",
+      "retrieved": "2026-12-07"
+    },
+    "E13": {
+      "id": "E13",
+      "kind": "dataset",
+      "title": "FCC Antenna Structure Registration (weekly bulk file r_tower.zip)",
+      "source": "https://data.fcc.gov/download/pub/uls/complete/r_tower.zip",
+      "locator": "registrations in IA within 2 mi of ring centre; dismantled/terminated excluded",
+      "quote": "1 structures",
+      "retrieved": "2026-12-05"
+    },
+    "E14": {
+      "id": "E14",
+      "kind": "dataset",
+      "title": "USGS 3DEP 1 m elevation (Point Query Service / 3DEP ImageServer getSamples)",
+      "source": "https://epqs.nationalmap.gov/v1/json ; https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/getSamples",
+      "locator": "70 of 70 grid samples inside the ring returned a value",
+      "retrieved": "2026-12-07"
+    },
+    "E15": {
+      "id": "E15",
+      "kind": "dataset",
+      "title": "Existing ground elevation (AMSL) - USGS 3DEP at ring centre",
+      "source": "https://epqs.nationalmap.gov/v1/json",
+      "locator": "ring-centre point; tranche sheet has no ground-elevation column",
+      "quote": "1,037.8 ft"
+    },
+    "E16": {
+      "id": "E16",
+      "kind": "dataset",
+      "title": "Esri WorldImagery basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
+      "retrieved": "2026-12-06"
+    },
+    "E17": {
+      "id": "E17",
+      "kind": "dataset",
+      "title": "Esri WorldStreetMap basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012",
+      "retrieved": "2026-12-06"
+    },
+    "E18": {
+      "id": "E18",
+      "kind": "dataset",
+      "title": "Esri WorldTopoMap basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community",
+      "retrieved": "2026-12-06"
+    },
+    "E19": {
+      "id": "E19",
+      "kind": "dataset",
+      "title": "Esri WorldGrayCanvas basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Esri, DeLorme, NAVTEQ",
+      "retrieved": "2026-12-06"
+    },
+    "E20": {
+      "id": "E20",
+      "kind": "document",
+      "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(a)",
+      "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",
+      "locator": "\u00a7 8C.3(2)(a), PDF page 4",
+      "quote": "Evaluate an application based on the availability of other potential locations for the placement or construction of a tower or transmission equipment.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E21": {
+      "id": "E21",
+      "kind": "document",
+      "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(b)",
+      "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",
+      "locator": "\u00a7 8C.3(2)(b), PDF page 4",
+      "quote": "Require the applicant to establish other options for collocation instead of the construction of a new tower",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E22": {
+      "id": "E22",
+      "kind": "document",
+      "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(c)",
+      "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",
+      "locator": "\u00a7 8C.3(2)(c), PDF page 4",
+      "quote": "an authority shall require an applicant applying for the construction of a new tower to provide an explanation regarding the reason for choosing the proposed location and the reason the applicant did not choose collocation.",
+      "retrieved": "2026-12-02",
+      "verified": true
+    },
+    "E23": {
+      "id": "E23",
+      "kind": "document",
+      "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.4",
+      "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=5",
+      "locator": "\u00a7 8C.4, PDF page 5",
+      "quote": "The authority's timeframe of one hundred fifty days for review of the application begins running again",
+      "retrieved": "2026-12-02",
+      "verified": true
+    }
+  }
+}

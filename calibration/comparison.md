@@ -9,7 +9,7 @@ Generated audits vs. the client's human audits for the five calibration sites. T
 | TI-OPP-35820 | 3,281 / 450 ft | 455 / 430-550 ft | Pottawattamie County (unincorporated) 100% (A-2 100%) | Proceed to SCIP | county 2 | 26 / 2 / 11 | 10 | Proceed to SCIP / county none |
 | TI-OPP-34659 | 3,281 / 270 ft | 275 / 275-380 ft | Pottawattamie County (unincorporated) 100% (A-4 52%, A-2 48%) | Proceed to SCIP | county 2 | 27 / 3 / 7 | 12 | Proceed to SCIP / county none |
 | TI-OPP-35482 | 779 / 125 ft | 130 / 135-200 ft | City of Council Bluffs, IA 100% (R-1 81%, A-2 19%) | Proceed to SCIP | council bluffs 4 | 6 / 10 / 4 | 6 | Proceed to SCIP / council bluffs none |
-| TI-OPP-37954 | 979 / 120 ft | 125 / 125-245 ft | Pottawattamie County (unincorporated) 21% (R-2 100%); City of Council Bluffs, IA 79% (R-1 97%, R-3 3%) | Proceed to SCIP | county 4, council bluffs 4 | 12 / 12 / 69 | 11 | Proceed to SCIP / council bluffs 3, county 4 |
+| TI-OPP-37954 | 979 / 120 ft | 125 / 125-215 ft | Pottawattamie County (unincorporated) 21% (R-2 100%); City of Council Bluffs, IA 79% (R-1 97%, R-3 3%) | Proceed to SCIP | county 4, council bluffs 4 | 10 / 14 / 69 | 9 | Proceed to SCIP / council bluffs 3, county 4 |
 | TI-OPP-43986 | 3,281 * / 215 ft | 220 / 235-325 ft | Pottawattamie County (unincorporated) 59% (R-2 96%, A-2 4%); City of Oakland, IA 41% | Proceed to SCIP | county 4, oakland 4 | 25 / 92 / 188 | 14 | Proceed to SCIP / oakland 4, county 3 |
 
 \* ring radius blank in the tranche sheet; filled from the client's DA/SCIP (`inputs/supplements.yaml`).
@@ -172,16 +172,20 @@ The generated audit lists every parcel intersecting the ring (20); 13 are not na
 
 The generated audit lists every parcel intersecting the ring (305); 298 are not named in the human audit (often further parcels of owners the human grouped as '+ other property', or small residential lots the human did not list).
 
-### Tower height formula vs. the client's SCIP
+### Tower height: our formula vs. the client's SCIP
 
-SCIP: existing ground 1268 ft + requested RAD 215 ft = target AMSL 1483 ft. Generated audit used existing ground 1268.0 ft (input), target 1483.0 ft.
+**In short:** our tower-height formula gives exactly the SCIP's numbers for 2 of 2 candidates. The client's SCIP chose Lisa White and Loess Trails Farm Inc.; our audit ranked them #1 and #2 of its primary pursuit candidates. Where our tower height differs, the formula is the same; only the ground elevation it starts from differs.
 
-| SCIP candidate | In ring | SCIP ground / RAD / tower | Formula from SCIP ground | Generated letter / disposition / tower / rank | Agree? |
-|---|---|---|---|---|---|
-| Lisa White | no | 1244 / 240 / 245 ft | RAD 240, tower 245 ft | P / Pursue / 250 ft / rank 1 | formula reproduces SCIP |
-| Loess Trails Farm Inc. | yes | 1250 / 235 / 240 ft | RAD 235, tower 240 ft | N / Pursue / 240 ft / rank 2 | formula reproduces SCIP |
+How the height is set (the client's SCIP method, used by the generator for every candidate):
+1. Target antenna height above sea level (AMSL) = existing site ground + requested RAD. SCIP: 1268 + 215 = 1483 ft. Our audit: 1,268 + 215 = 1,483 ft (existing ground taken from the client document).
+2. At a candidate: RAD = target - ground at the candidate, rounded up to 5 ft; tower = RAD + 5 ft. Lower ground means a taller tower, so the antenna stays at the same height above sea level.
 
-The formula (RAD = target AMSL - candidate ground, rounded up to 5 ft; tower = RAD + 5 ft) reproduces the SCIP's numbers; the generated tower height at a parcel differs from the SCIP only through the ground value (USGS 3DEP at the generated buildable point vs. Google Earth at the SCIP's chosen point).
+How to read the table: column 4 puts the SCIP's own ground into our formula - if it gives the SCIP's RAD and tower, the formula is the same (column 5). Columns 6-8 show what our audit found for the same landlord: our ground is the USGS elevation at our closest buildable point inside the ring; the SCIP's is a Google Earth reading at the point the site acquisition team picked, which may lie outside the ring.
+
+| SCIP candidate | SCIP point in the ring? | SCIP: ground -> RAD -> tower | Our formula on the SCIP's ground | Same result? | Our audit, same landlord | Our ground -> tower | Why our tower differs |
+|---|---|---|---|---|---|---|---|
+| Lisa White | no (outside) | 1244 ft -> RAD 240 -> tower 245 ft | RAD 240 -> tower 245 ft | yes | parcel P, Pursue, ranked #1 | 1,241 ft -> 250 ft | ground 3 ft lower at our point: 1483 - 1,241 = 242, rounded up to RAD 245 (the SCIP's point is outside the ring; ours is inside it; USGS vs Google Earth) |
+| Loess Trails Farm Inc. | yes | 1250 ft -> RAD 235 -> tower 240 ft | RAD 235 -> tower 240 ft | yes | parcel N, Pursue, ranked #2 | 1,251 ft -> 240 ft | same height |
 
 ### Errors visible in the human audit itself
 
@@ -191,4 +195,6 @@ The formula (RAD = target AMSL - candidate ground, rounded up to 5 ft; tower = R
 - Entitlement timeframe given twice with different values (4-5 months and 5-6 months) in each block.
 - 'The entire search ring is partially within the City of Oakland' - self-contradictory; no share given.
 - Header says Customer Region: East; the tranche sheet says WEST.
+- Parcel map: the yellow 'Zoning Preclusions' overlay (hand-drawn) covers the Oakland part of the ring and continues south of Oakland's limit over unincorporated R-2 land (generated parcels AA, W, Y, V: Pursue). Both the county municipal-boundary layer and the City Clerk's zoning map end north of that land, which is under the same county CUP path as the audit's own candidates. Oakland itself is a judgement (text amendment), not a prohibition: the generated audit keeps those parcels Unresolved (Sec. 5 special-use path; no public district map).
+- County zoning screenshot: the ring is not centred on the site. The site pin is just west of the north-south road at Oakland's east edge (the audit's own parcel map); in the screenshot that road and the city edge lie well west of the ring centre (about 1,500 ft at the ring's scale), so the district shares read from it are shifted.
 - County Level 3 = a typical CUP in the template's wording; the county text agrees a CUP is needed (R-2 caps by-right towers at 100 ft, the tower is 220-250 ft) - same path, different scale.

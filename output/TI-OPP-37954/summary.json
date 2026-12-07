@@ -13,7 +13,7 @@
   "completeness_notes": [],
   "proceed": true,
   "reason": "",
-  "reco_summary": "12 parcel(s) can hold a tower of the height their ground needs (125-245 ft) inside the ring under the stated assumptions",
+  "reco_summary": "10 parcel(s) can hold a tower of the height their ground needs (125-215 ft) inside the ring under the stated assumptions",
   "level": 4,
   "jurisdictions": [
     {
@@ -21,7 +21,7 @@
       "label": "Pottawattamie County (unincorporated)",
       "share": 21.433907260552434,
       "n_parcels": 5,
-      "n_pursue": 4,
+      "n_pursue": 3,
       "level": 4,
       "district_source": "county zoning GIS",
       "districts": {
@@ -33,7 +33,7 @@
       "label": "City of Council Bluffs, IA",
       "share": 78.56609273944767,
       "n_parcels": 88,
-      "n_pursue": 8,
+      "n_pursue": 7,
       "level": 4,
       "district_source": "Council Bluffs zoning GIS",
       "districts": {
@@ -43,9 +43,9 @@
     }
   ],
   "dispositions": {
-    "Pursue": 12,
+    "Pursue": 10,
     "Do not pursue": 69,
-    "Unresolved": 12
+    "Unresolved": 14
   },
   "parcels": [
     {
@@ -79,7 +79,7 @@
       "district": "R-3",
       "jurisdiction": "council_bluffs",
       "permission": "conditional",
-      "disposition": "Pursue",
+      "disposition": "Unresolved",
       "in_ring_acres": 0.32,
       "tower_h": 175,
       "ground_ft": 1214
@@ -127,7 +127,7 @@
       "district": "R-2",
       "jurisdiction": "pottawattamie_county",
       "permission": "conditional",
-      "disposition": "Pursue",
+      "disposition": "Unresolved",
       "in_ring_acres": 4.66,
       "tower_h": 245,
       "ground_ft": 1173
@@ -1209,7 +1209,7 @@
   "base_ground_ft": 1260,
   "base_ground_src": "usgs",
   "target_amsl": 1380.0,
-  "n_landlords_pursue": 11,
+  "n_landlords_pursue": 9,
   "ranking": [
     {
       "letter": "H",
@@ -1332,30 +1332,6 @@
       "rank": 5
     },
     {
-      "letter": "A",
-      "owner": "CHRISTIAN, KEVIN J-MICHELLE M",
-      "pin": "754318476006",
-      "jurisdiction": "pottawattamie_county",
-      "district": "R-2",
-      "level": 4,
-      "tower_h": 245,
-      "score": 39,
-      "parts": {
-        "proximity": 0.19,
-        "zoning": 0.4,
-        "elevation": 0.0,
-        "room": 1.0,
-        "access": 1.0,
-        "clean": 0.0
-      },
-      "dist_ft": 793,
-      "ground_diff_ft": -87,
-      "acres": 2.99,
-      "n_pursue_parcels": 1,
-      "why": "3.0 ac buildable; 4 condition(s)",
-      "rank": 6
-    },
-    {
       "letter": "CJ",
       "owner": "ZIMMER, MATTHEW LEE AND KACI",
       "pin": "754318454007",
@@ -1377,7 +1353,7 @@
       "acres": 0.05,
       "n_pursue_parcels": 1,
       "why": "0.0 ac buildable; borders the relo-tower parcel; 1 condition(s)",
-      "rank": 7
+      "rank": 6
     },
     {
       "letter": "AM",
@@ -1401,31 +1377,7 @@
       "acres": 0.0,
       "n_pursue_parcels": 1,
       "why": "0.0 ac buildable; 1 condition(s)",
-      "rank": 8
-    },
-    {
-      "letter": "CK",
-      "owner": "COLE, MATTHEW B",
-      "pin": "754318451021",
-      "jurisdiction": "council_bluffs",
-      "district": "R-3",
-      "level": 4,
-      "tower_h": 175,
-      "score": 30,
-      "parts": {
-        "proximity": 0.04,
-        "zoning": 0.4,
-        "elevation": 0.23,
-        "room": 0.01,
-        "access": 1.0,
-        "clean": 0.66
-      },
-      "dist_ft": 936,
-      "ground_diff_ft": -46,
-      "acres": 0.01,
-      "n_pursue_parcels": 1,
-      "why": "0.0 ac buildable; 1 condition(s)",
-      "rank": 9
+      "rank": 7
     },
     {
       "letter": "CE",
@@ -1449,7 +1401,7 @@
       "acres": 0.02,
       "n_pursue_parcels": 1,
       "why": "0.0 ac buildable; borders the relo-tower parcel; 1 condition(s)",
-      "rank": 10
+      "rank": 8
     },
     {
       "letter": "C",
@@ -1473,7 +1425,7 @@
       "acres": 0.0,
       "n_pursue_parcels": 1,
       "why": "0.0 ac buildable; 3 condition(s)",
-      "rank": 11
+      "rank": 9
     }
   ],
   "towers_half_mi": 2,
@@ -1548,8 +1500,16 @@
       "n": 70
     }
   },
-  "coverage": 0.949,
+  "coverage": 1.0,
   "needs": [
+    {
+      "key": "dwelling_sep",
+      "what": "Separation from a dwelling the footprint layer does not show",
+      "why": "The assessor records a dwelling on parcel(s) 754318451004, 754318476006 within 175 ft (tower height) of the tower spot, but the building footprint layer has no ",
+      "get": "aerial imagery (Google / county Beacon) or the ring drive",
+      "provide": "Yes / No answer with who confirmed it",
+      "put": "client_data/TI-OPP-37954/TI-OPP-37954_fill_in.xlsx, sheet 'Parcel questions'"
+    },
     {
       "key": "cb_relief",
       "what": "Whether the Zoning Board of Adjustment would reduce the dwelling setback",

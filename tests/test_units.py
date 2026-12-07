@@ -100,3 +100,20 @@ def test_resolve_links_unwraps_links_without_target():
 def test_ref_pattern_does_not_link_inside_words():
     from da.report import _REF
     assert [m_.group(1) for m_ in _REF.finditer("[E5] PINE12 N3, NE4 E10-E12")] == ["E5", "N3", "E10", "E12"]
+
+
+def test_map_layer_source_is_client_upload_or_web():
+    """B29: a layer the client uploaded is cited as a client upload (with its file), a public one as a web source."""
+    from types import SimpleNamespace
+    from da import maps
+    from da.evidence import EvidenceLog
+    log = EvidenceLog()
+    web = log.add("dataset", "County parcels", source="https://gis.example/FeatureServer/0", retrieved="2026-12-06")
+    mine = log.add("input", "Client-supplied parcel boundaries (replaces the public layer)",
+                   source="client_data/TI-OPP-1/parcels/p.geojson", retrieved="2026-12-06")
+    ctx = SimpleNamespace(ev_parcels=web, sources={"parcels": {"status": "cache"}})
+    e = maps._layer(ctx, "Parcels", "ev_parcels", "parcels", 3)
+    assert e["kind"] == maps.WEB and e["url"].startswith("https://") and e["status"] == "cache"
+    ctx.ev_parcels = mine
+    e = maps._layer(ctx, "Parcels", "ev_parcels", "parcels", 3)
+    assert e["kind"] == maps.CLIENT and e["url"] == "" and e["ev"] is mine

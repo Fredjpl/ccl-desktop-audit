@@ -166,32 +166,67 @@ def tower_note(s, b, gen_n):
 
 
 def scip_check(s, sc):
-    """Check the tower-height formula against the client's own SCIP for this ring."""
+    """Check the tower-height formula against the client's own SCIP for this ring, in plain words: does the formula
+    give the SCIP's numbers, where does our height differ and why, and where did we rank the SCIP's candidates."""
     import math
     r5 = lambda x: 5 * math.ceil(x / 5)  # noqa: E731
-    out = ["", "### Tower height formula vs. the client's SCIP", "",
-           f"SCIP: existing ground {sc['existing_ground_ft']} ft + requested RAD {sc['requested_rad_ft']} ft = target AMSL "
-           f"{sc['target_amsl']} ft. Generated audit used existing ground {s.get('base_ground_ft')} ft "
-           f"({'input' if s.get('base_ground_src') == 'input' else 'USGS'}), target {s.get('target_amsl')} ft.", "",
-           "| SCIP candidate | In ring | SCIP ground / RAD / tower | Formula from SCIP ground | Generated letter / disposition / tower / rank | Agree? |",
-           "|---|---|---|---|---|---|"]
     gen = {}
     for p in s["parcels"]:
         gen.setdefault(norm_owner(p["owner"]), []).append(p)
     rank_of = {x["letter"]: x["rank"] for x in s.get("ranking", [])}
+    tgt = sc["target_amsl"]
+    rows, n_ok, ranks = [], 0, []
     for c in sc["candidates"]:
-        f_rad = r5(sc["target_amsl"] - c["ground_ft"])
+        f_rad = r5(tgt - c["ground_ft"])
         ok = f_rad == c["rad_ft"] and f_rad + 5 == c["tower_h"]
+        n_ok += ok
         ps = gen.get(norm_owner(c["county_owner"]), [])
-        best = sorted(ps, key=lambda p: {"Pursue": 0, "Unresolved": 1}.get(p["disposition"], 2))[:1]
-        g = (f"{best[0]['letter']} / {best[0]['disposition']} / {best[0].get('tower_h') or '-'} ft / "
-             f"rank {rank_of.get(best[0]['letter'], '-')}") if best else "not in ring"
-        out.append(f"| {c['owner']} | {'yes' if c['in_ring'] else 'no'} | {c['ground_ft']} / {c['rad_ft']} / {c['tower_h']} ft | "
-                   f"RAD {f_rad}, tower {f_rad + 5} ft | {g} | {'formula reproduces SCIP' if ok else 'formula differs'} |")
-    out += ["", "The formula (RAD = target AMSL - candidate ground, rounded up to 5 ft; tower = RAD + 5 ft) reproduces "
-                "the SCIP's numbers; the generated tower height at a parcel differs from the SCIP only through the ground "
-                "value (USGS 3DEP at the generated buildable point vs. Google Earth at the SCIP's chosen point)."]
-    return out
+        best = (sorted(ps, key=lambda p: {"Pursue": 0, "Unresolved": 1}.get(p["disposition"], 2)) or [None])[0]
+        if best is None:
+            ours, our_h, why = "not in the ring", "-", "-"
+        else:
+            rk = rank_of.get(best["letter"])
+            if rk:
+                ranks.append((c["owner"], rk))
+            ours = f"parcel {best['letter']}, {best['disposition']}" + (f", ranked #{rk}" if rk else "")
+            th, gft = best.get("tower_h"), best.get("ground_ft")
+            our_h = (f"{gft:,.0f} ft -> {th} ft" if gft is not None else f"{th} ft") if th else "-"
+            if not th:
+                why = "-"
+            elif th == c["tower_h"]:
+                why = "same height"
+            else:
+                d = (gft - c["ground_ft"]) if gft is not None else None
+                where = ("the SCIP's point is outside the ring; ours is inside it" if not c["in_ring"] else
+                         "a different point on the parcel")
+                step = (f": {tgt} - {gft:,.0f} = {tgt - gft:,.0f}, rounded up to RAD {r5(tgt - gft)}"
+                        if gft is not None else "")
+                why = (f"ground {abs(d):.0f} ft {'lower' if d < 0 else 'higher'} at our point{step} ({where}; USGS vs "
+                       f"Google Earth)" if d is not None else f"different ground value ({where})")
+        rows.append(f"| {c['owner']} | {'yes' if c['in_ring'] else 'no (outside)'} | "
+                    f"{c['ground_ft']} ft -> RAD {c['rad_ft']} -> tower {c['tower_h']} ft | "
+                    f"RAD {f_rad} -> tower {f_rad + 5} ft | {'yes' if ok else '**no**'} | {ours} | {our_h} | {why} |")
+    n = len(sc["candidates"])
+    verdict = (f"**In short:** our tower-height formula gives exactly the SCIP's numbers for {n_ok} of {n} candidates. "
+               + (f"The client's SCIP chose {' and '.join(o for o, _ in ranks)}; our audit ranked them "
+                  f"{' and '.join('#' + str(r) for _, r in ranks)} of its primary pursuit candidates. " if ranks else "")
+               + "Where our tower height differs, the formula is the same; only the ground elevation it starts from "
+                 "differs.")
+    return ["", "### Tower height: our formula vs. the client's SCIP", "", verdict, "",
+            "How the height is set (the client's SCIP method, used by the generator for every candidate):",
+            f"1. Target antenna height above sea level (AMSL) = existing site ground + requested RAD. SCIP: "
+            f"{sc['existing_ground_ft']} + {sc['requested_rad_ft']} = {tgt} ft. Our audit: {s.get('base_ground_ft'):,.0f} "
+            f"+ {sc['requested_rad_ft']} = {s.get('target_amsl'):,.0f} ft "
+            f"({'existing ground taken from the client document' if s.get('base_ground_src') == 'input' else 'existing ground from USGS'}).",
+            "2. At a candidate: RAD = target - ground at the candidate, rounded up to 5 ft; tower = RAD + 5 ft. Lower "
+            "ground means a taller tower, so the antenna stays at the same height above sea level.", "",
+            "How to read the table: column 4 puts the SCIP's own ground into our formula - if it gives the SCIP's RAD "
+            "and tower, the formula is the same (column 5). Columns 6-8 show what our audit found for the same landlord: "
+            "our ground is the USGS elevation at our closest buildable point inside the ring; the SCIP's is a Google "
+            "Earth reading at the point the site acquisition team picked, which may lie outside the ring.", "",
+            "| SCIP candidate | SCIP point in the ring? | SCIP: ground -> RAD -> tower | Our formula on the SCIP's ground | "
+            "Same result? | Our audit, same landlord | Our ground -> tower | Why our tower differs |",
+            "|---|---|---|---|---|---|---|---|", *rows]
 
 
 def level_note(gj, hl):

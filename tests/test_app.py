@@ -262,3 +262,29 @@ def test_http_guards(server):
     assert e.value.code == 403
     # a request addressed to another host name (DNS rebinding) is refused
     assert call(server, "/api/sites", host="evil.example.com")[0] == 403
+
+
+def test_http_listed_files_can_be_downloaded_and_nothing_else(server):
+    d = cd.CLIENT_DIR / cd.SHARED / "zoning_rules"
+    d.mkdir(parents=True, exist_ok=True)
+    cd.write_rules_template("City of Testville", "")
+    code, b = call(server, "/api/site/TI-OPP-43986/file?kind=zoning_rules&scope=shared&name=City%20of%20Testville.xlsx")
+    assert code == 200 and b[:2] == b"PK" and b == (d / "City of Testville.xlsx").read_bytes()
+    # only a plain name inside the folder for that kind: no paths, no other folders, no hidden files
+    for q in ("kind=zoning_rules&scope=shared&name=..%2F..%2F_checks.json",
+              "kind=zoning_rules&scope=shared&name=..%5C..%5Csecret.txt",
+              "kind=zoning_rules&scope=shared&name=_checks.json",
+              "kind=other&scope=shared&name=City%20of%20Testville.xlsx",
+              "kind=zoning_rules&scope=shared&name=missing.xlsx"):
+        assert call(server, "/api/site/TI-OPP-43986/file?" + q)[0] in (400, 404), q
+
+
+def test_a_shapefile_downloads_as_a_zip_with_its_companions():
+    import io
+    import zipfile
+    d = intake.folder("TI-OPP-43986", "parcels", "site")
+    d.mkdir(parents=True, exist_ok=True)
+    for ext in (".shp", ".dbf", ".shx"):
+        (d / f"pp{ext}").write_bytes(b"x")
+    data, name = intake.stored_file("TI-OPP-43986", "parcels", "site", "pp.shp")
+    assert name == "pp.zip" and sorted(zipfile.ZipFile(io.BytesIO(data)).namelist()) == ["pp.dbf", "pp.shp", "pp.shx"]

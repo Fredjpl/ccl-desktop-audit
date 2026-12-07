@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "generated_utc": "2026-12-06T03:36:35Z",
-    "code_version": "e126981-dirty",
+    "generated_utc": "2026-12-07T04:45:39Z",
+    "code_version": "6685925-dirty",
     "cache_mode": "auto",
     "python": "3.11.9",
     "input": {
@@ -26,13 +26,13 @@
       "proceed": true,
       "reason": "",
       "level": 4,
-      "summary": "12 parcel(s) can hold a tower of the height their ground needs (125-245 ft) inside the ring under the stated assumptions",
-      "n_landlords": 11
+      "summary": "10 parcel(s) can hold a tower of the height their ground needs (125-215 ft) inside the ring under the stated assumptions",
+      "n_landlords": 9
     },
     "tower_h_ft": 125,
     "base_ground_ft": 1260,
     "target_amsl": 1380.0,
-    "coverage": 0.948563110882443,
+    "coverage": 1.0,
     "warnings": [],
     "site_unresolved": [
       {
@@ -253,7 +253,7 @@
       "letter": "CK",
       "pin": "754318451021",
       "owner": "COLE, MATTHEW B",
-      "disposition": "Pursue",
+      "disposition": "Unresolved",
       "jurisdiction": "council_bluffs",
       "district": "R-3",
       "district_sources": {
@@ -278,6 +278,12 @@
         {
           "kind": "condition",
           "text": "Elevation concern: ground at the candidate point is 46 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 175 ft tower is needed to hold the antenna AMSL."
+        },
+        {
+          "kind": "unresolved",
+          "missing": "Separation from a dwelling the footprint layer does not show",
+          "why": "The assessor records a dwelling on parcel(s) 754318451004, 754318476006 within 175 ft (tower height) of the tower spot, but the building footprint layer has no building there, so the separation test could not see it.",
+          "next": "Find the house on the aerial (or on the ring drive) and measure its distance to the tower spot."
         }
       ],
       "evidence": [
@@ -418,7 +424,7 @@
       "letter": "A",
       "pin": "754318476006",
       "owner": "CHRISTIAN, KEVIN J-MICHELLE M",
-      "disposition": "Pursue",
+      "disposition": "Unresolved",
       "jurisdiction": "pottawattamie_county",
       "district": "R-2",
       "district_sources": {
@@ -455,6 +461,12 @@
         {
           "kind": "condition",
           "text": "Elevation concern: ground at the candidate point is 87 ft below the existing site (training rule: more than ~30 ft lower may be rejected by RF); a 245 ft tower is needed to hold the antenna AMSL."
+        },
+        {
+          "kind": "unresolved",
+          "missing": "Separation from a dwelling the footprint layer does not show",
+          "why": "The assessor records a dwelling on parcel(s) 754318476006 within 245 ft (tower height) of the tower spot, but the building footprint layer has no building there, so the separation test could not see it.",
+          "next": "Find the house on the aerial (or on the ring drive) and measure its distance to the tower spot."
         }
       ],
       "evidence": [
@@ -3925,7 +3937,7 @@
       "kind": "derived",
       "title": "Run record",
       "source": "this tool",
-      "locator": "code version e126981-dirty; cache mode auto",
+      "locator": "code version 6685925-dirty; cache mode auto",
       "quote": "Data-source requests and raw responses for this run are in data/cache (see trace.json); re-running with --mode offline replays them exactly."
     },
     "E3": {
@@ -4117,6 +4129,42 @@
     },
     "E21": {
       "id": "E21",
+      "kind": "dataset",
+      "title": "Esri WorldImagery basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
+      "retrieved": "2026-12-06"
+    },
+    "E22": {
+      "id": "E22",
+      "kind": "dataset",
+      "title": "Esri WorldStreetMap basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012",
+      "retrieved": "2026-12-06"
+    },
+    "E23": {
+      "id": "E23",
+      "kind": "dataset",
+      "title": "Esri WorldTopoMap basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community",
+      "retrieved": "2026-12-06"
+    },
+    "E24": {
+      "id": "E24",
+      "kind": "dataset",
+      "title": "Esri WorldGrayCanvas basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Esri, DeLorme, NAVTEQ",
+      "retrieved": "2026-12-06"
+    },
+    "E25": {
+      "id": "E25",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.020.020.09",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=84",
@@ -4125,8 +4173,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E22": {
-      "id": "E22",
+    "E26": {
+      "id": "E26",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=54",
@@ -4135,8 +4183,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E23": {
-      "id": "E23",
+    "E27": {
+      "id": "E27",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.06",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=54",
@@ -4145,8 +4193,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E24": {
-      "id": "E24",
+    "E28": {
+      "id": "E28",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.11",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
@@ -4155,8 +4203,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E25": {
-      "id": "E25",
+    "E29": {
+      "id": "E29",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.14",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
@@ -4165,8 +4213,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E26": {
-      "id": "E26",
+    "E30": {
+      "id": "E30",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.10",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
@@ -4175,8 +4223,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E27": {
-      "id": "E27",
+    "E31": {
+      "id": "E31",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.15",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
@@ -4185,8 +4233,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E28": {
-      "id": "E28",
+    "E32": {
+      "id": "E32",
       "kind": "document",
       "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.4",
       "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=5",
@@ -4195,8 +4243,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E29": {
-      "id": "E29",
+    "E33": {
+      "id": "E33",
       "kind": "document",
       "title": "City of Council Bluffs, IA \u00a7 15.31.050(A)",
       "source": "https://councilbluffs.municipalcodeonline.com/book?type=ordinances#name=Chapter_15.31_-_COMMUNICATION_TOWERS",
@@ -4205,8 +4253,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E30": {
-      "id": "E30",
+    "E34": {
+      "id": "E34",
       "kind": "document",
       "title": "City of Council Bluffs, IA \u00a7 15.31.050(D)",
       "source": "https://councilbluffs.municipalcodeonline.com/book?type=ordinances#name=Chapter_15.31_-_COMMUNICATION_TOWERS",
@@ -4215,8 +4263,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E31": {
-      "id": "E31",
+    "E35": {
+      "id": "E35",
       "kind": "document",
       "title": "City of Council Bluffs, IA \u00a7 15.31.050(I)",
       "source": "https://councilbluffs.municipalcodeonline.com/book?type=ordinances#name=Chapter_15.31_-_COMMUNICATION_TOWERS",
@@ -4225,8 +4273,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E32": {
-      "id": "E32",
+    "E36": {
+      "id": "E36",
       "kind": "document",
       "title": "City of Council Bluffs, IA \u00a7 15.31.040",
       "source": "https://councilbluffs.municipalcodeonline.com/book?type=ordinances#name=Chapter_15.31_-_COMMUNICATION_TOWERS",
@@ -4235,8 +4283,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E33": {
-      "id": "E33",
+    "E37": {
+      "id": "E37",
       "kind": "document",
       "title": "City of Council Bluffs, IA \u00a7 15.31.020",
       "source": "https://councilbluffs.municipalcodeonline.com/book?type=ordinances#name=Chapter_15.31_-_COMMUNICATION_TOWERS",
@@ -4245,8 +4293,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E34": {
-      "id": "E34",
+    "E38": {
+      "id": "E38",
       "kind": "document",
       "title": "City of Council Bluffs, IA \u00a7 15.31.060",
       "source": "https://councilbluffs.municipalcodeonline.com/book?type=ordinances#name=Chapter_15.31_-_COMMUNICATION_TOWERS",
@@ -4255,8 +4303,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E35": {
-      "id": "E35",
+    "E39": {
+      "id": "E39",
       "kind": "document",
       "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(a)",
       "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",
@@ -4265,8 +4313,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E36": {
-      "id": "E36",
+    "E40": {
+      "id": "E40",
       "kind": "document",
       "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(b)",
       "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",
@@ -4275,8 +4323,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E37": {
-      "id": "E37",
+    "E41": {
+      "id": "E41",
       "kind": "document",
       "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(c)",
       "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",

@@ -433,3 +433,27 @@ def test_ring_mostly_without_zoning_rules_gives_no_recommendation(world):
     assert ctx.coverage > 0.9                              # parcels are there now ...
     assert ctx.completeness == "INCOMPLETE" and ctx.recommendation["proceed"] is None   # ... but no rules
     assert any("No zoning rules" in n for n in ctx.completeness_notes)
+
+
+def test_client_zoning_map_is_drawn_and_labelled(world, tmp_path, monkeypatch):
+    """B30 (Carter Lake real test): with a client zoning map for a city, the zoning map shows its districts and
+    labels them, does not say 'no public zoning map', and cites the client's file under the map."""
+    from da import maps
+    outside(world)
+    write_geojson(cd.site_dir("TI-OPP-T") / "parcels" / "p.geojson",
+                  [(to_wgs(world.g(-1500, 0, 1500, 1500)), {"PIN": "N1", "OWNER": "NORTH", "ZONING": "M-1"})])
+    write_geojson(cd.site_dir("TI-OPP-T") / "zoning_map" / "z.geojson",
+                  [(to_wgs(world.g(-3000, -3000, 3000, 3000)), {"zoneclass": "M-1"})])
+    ctx = run()
+    texts = []
+    real_save = maps._save
+
+    def save(fig, path):
+        texts.extend(t.get_text() for ax in fig.axes for t in ax.texts)
+        return real_save(fig, path)
+    monkeypatch.setattr(maps, "_save", save)
+    monkeypatch.setattr(maps, "_basemap", lambda *a, **k: None)
+    maps.render_all(ctx, tmp_path / "maps")
+    assert "M-1" in texts and not any("no public zoning map" in t for t in texts)
+    kinds = {e["kind"] for e in ctx.map_sources["zoning"]}
+    assert maps.CLIENT in kinds

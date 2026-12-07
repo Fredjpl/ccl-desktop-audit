@@ -21,7 +21,8 @@ list of the sheet's sites. Per site the page generates the report, shows which d
 upload) and which is missing, with what type of data, where to get it, and a drop zone or question for each item.
 Each upload is checked before it is stored (readable, polygons, covers this ring ...); a file the generator could
 not use is refused with the reason. Client data wins over public data and tool defaults, and the report lists every
-item it used. The app runs on this computer only. Guide: [docs/CLIENT_DATA.md](docs/CLIENT_DATA.md).
+item it used. **Open a new sheet…** (top of the page) loads another tranche sheet, e.g. the evaluation rings; it is
+checked first and rows it cannot read are listed with the reason. The app runs on this computer only. Guide: [docs/CLIENT_DATA.md](docs/CLIENT_DATA.md).
 Without the app the same works through `client_data/` folders, the generated Excel workbook and
 `Generate report.bat`.
 
@@ -30,8 +31,10 @@ Changes per version, and the reason for each, are in [HISTORY.md](HISTORY.md).
 Further documents:
 - [docs/CLIENT_DATA.md](docs/CLIENT_DATA.md): for users: how to add parcels, zoning, rules and field-visit answers, and re-run.
 - [docs/FLOW.md](docs/FLOW.md): processing flow charts, the function behind each step, and the path each kind of input takes.
+- [docs/METHODS.md](docs/METHODS.md): how each check works - the coordinate system and distance measure, how ordinance quotes are verified, every rule, threshold and formula, and the known limits.
 - [docs/FAULT_TOLERANCE.md](docs/FAULT_TOLERANCE.md): what can fail, how the audit degrades (COMPLETE / PROVISIONAL / INCOMPLETE), the rules for conflicting data, what a person must supply, and how every conclusion traces back to raw data.
 - [docs/TEST_REPORT.md](docs/TEST_REPORT.md): what is tested, how, bugs found and fixed.
+- [docs/APP.md](docs/APP.md): the local app's design decisions, trade-offs and next steps.
 - [docs/PERFORMANCE.md](docs/PERFORMANCE.md): time per stage, before / after, what runs in parallel and why.
 
 ## Setup

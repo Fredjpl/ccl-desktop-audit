@@ -1,0 +1,180 @@
+{
+  "opp_id": "TI-OPP-38098",
+  "tower_h_ft": 165,
+  "radius_ft": 3281.0,
+  "rad_ft": 160.0,
+  "airport_flags": [],
+  "completeness": "INCOMPLETE",
+  "completeness_notes": [
+    "Only 0% of the ring has county parcel data - the ring is mostly outside the area this tool covers."
+  ],
+  "proceed": null,
+  "reason": "Cannot conclude",
+  "reco_summary": "no recommendation - Only 0% of the ring has county parcel data - the ring is mostly outside the area this tool covers.",
+  "level": null,
+  "jurisdictions": [
+    {
+      "key": "other_county:Marshall County",
+      "label": "Marshall County (unincorporated)",
+      "share": 57.445055939967254,
+      "n_parcels": 0,
+      "n_pursue": 0,
+      "level": null,
+      "district_source": "not published",
+      "districts": {}
+    },
+    {
+      "key": "other:State Center",
+      "label": "City of State Center",
+      "share": 42.554944060032916,
+      "n_parcels": 0,
+      "n_pursue": 0,
+      "level": null,
+      "district_source": "not published",
+      "districts": {}
+    }
+  ],
+  "dispositions": {},
+  "parcels": [],
+  "towers_2mi": 1,
+  "towers_2mi_split": {
+    "constructed": 1,
+    "granted": 0,
+    "pending": 0,
+    "other": 0
+  },
+  "towers_gone_2mi": [],
+  "towers_edge": [],
+  "base_ground_ft": 1038,
+  "base_ground_src": "usgs",
+  "target_amsl": 1198.0,
+  "n_landlords_pursue": 0,
+  "ranking": [],
+  "towers_half_mi": 0,
+  "relo": null,
+  "filled_inputs": {},
+  "warnings": [
+    "The ring is in Marshall County (US Census). This tool's built-in GIS covers Pottawattamie County only; parcels, zoning and buildings there must be supplied in client_data/."
+  ],
+  "sources": {
+    "parcels": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "n": 0
+    },
+    "municipal": {
+      "status": "Census fallback",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "n": 1
+    },
+    "county_zoning": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "n": 0
+    },
+    "cb_zoning": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "n": 0
+    },
+    "buildings": {
+      "status": "not covered",
+      "retrieved": "2026-12-07",
+      "error": "the public layer covers Pottawattamie County only; the ring is in Marshall County",
+      "n": 0
+    },
+    "flood": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "n": 8
+    },
+    "wetlands": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "n": 10
+    },
+    "airports": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "n": 0
+    },
+    "asr": {
+      "status": "live",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 1
+    },
+    "elevation": {
+      "status": "live",
+      "retrieved": "2026-12-07",
+      "error": "",
+      "n": 70
+    }
+  },
+  "coverage": 0.0,
+  "needs": [
+    {
+      "key": "parcels",
+      "what": "Parcel boundaries for Marshall County",
+      "why": "Only 0% of the ring has parcel data; parcels decide the candidate list. This tool reads Pottawattamie County's public GIS only.",
+      "get": "Marshall County Assessor / GIS office (ask for a parcel shapefile or GeoJSON of the ring area, or download from the county GIS / Beacon site); the Iowa statewide parcel layer (2017) as a stop-gap",
+      "provide": "Parcel polygons with parcel number, owner, site address (and zoning, if they have it). GeoJSON (.geojson), Shapefile (.shp with .dbf/.prj, or all zipped in one .zip), KML or KMZ (Google Earth).",
+      "put": "client_data/TI-OPP-38098/parcels/ (this site) or client_data/_shared/parcels/ (whole county)"
+    },
+    {
+      "key": "rules:Marshall County (unincorporated)",
+      "what": "Zoning rules for Marshall County (unincorporated)",
+      "why": "Without them neither the tower use nor height / setback limits are known; parcels there stay Unresolved.",
+      "get": "Marshall County (unincorporated) zoning ordinance (city / county code website, or the clerk): the district list and the wireless / tower section",
+      "provide": "1) the ordinance as PDF/TXT/HTML; 2) the zoning-rules workbook filled from it (one row per district, quotes copied word for word, 'filled_by' completed)",
+      "put": "1) client_data/_shared/ordinances/  2) client_data/_shared/zoning_rules/Marshall County (unincorporated).xlsx"
+    },
+    {
+      "key": "rules:City of State Center",
+      "what": "Zoning rules for City of State Center",
+      "why": "Without them neither the tower use nor height / setback limits are known; parcels there stay Unresolved.",
+      "get": "City of State Center zoning ordinance (city / county code website, or the clerk): the district list and the wireless / tower section",
+      "provide": "1) the ordinance as PDF/TXT/HTML; 2) the zoning-rules workbook filled from it (one row per district, quotes copied word for word, 'filled_by' completed)",
+      "put": "1) client_data/_shared/ordinances/  2) client_data/_shared/zoning_rules/City of State Center.xlsx"
+    },
+    {
+      "key": "access",
+      "what": "Road access / frontage of candidate parcels",
+      "why": "Access was assumed, not tested; a landlocked parcel or a long access road can make a parcel unworkable.",
+      "get": "Ring drive (field visit)",
+      "provide": "Per parcel: road access OK (Yes / No), exclude (Yes), notes",
+      "put": "client_data/TI-OPP-38098/TI-OPP-38098_fill_in.xlsx, sheet 'Field visit'"
+    },
+    {
+      "key": "buildings",
+      "what": "Building footprints for Marshall County",
+      "why": "No public building layer covers this ring, so the separation from homes / buildings was not tested; Pursue parcels stay Unresolved until it is.",
+      "get": "Marshall County GIS office, or Microsoft US Building Footprints (free download, by state)",
+      "provide": "Building polygons. GeoJSON (.geojson), Shapefile (.shp with .dbf/.prj, or all zipped in one .zip), KML or KMZ (Google Earth).",
+      "put": "client_data/TI-OPP-38098/buildings/ or client_data/_shared/buildings/"
+    }
+  ],
+  "place": {
+    "county": "Marshall County",
+    "retrieved": "2026-12-07",
+    "city": null
+  },
+  "kb_jurisdictions": [
+    "council_bluffs",
+    "iowa_8c",
+    "oakland",
+    "pottawattamie_county"
+  ],
+  "client": {
+    "files": {},
+    "values": {},
+    "problems": []
+  }
+}

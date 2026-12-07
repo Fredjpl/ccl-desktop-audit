@@ -12,10 +12,15 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
-  header { background: #16233a; color: #fff; padding: 12px 22px; display: flex; align-items: baseline; gap: 16px; }
+  header { background: #16233a; color: #fff; padding: 10px 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   header h1 { font-size: 17px; margin: 0; font-weight: 600; }
   header .sub { color: #aab4c5; font-size: 12.5px; }
-  .wrap { display: grid; grid-template-columns: 290px 1fr; height: calc(100vh - 46px); }
+  header select { font: inherit; font-size: 12.5px; padding: 3px 6px; border-radius: 5px; border: 1px solid #3b4a66; background: #22314d; color: #fff; max-width: 280px; }
+  .hbtn { font-size: 12.5px; padding: 3px 10px; background: #22314d; color: #fff; border-color: #3b4a66; }
+  .hbtn:hover { border-color: #8aa0c4; }
+  #sheetMsg .banner { margin: 0; border-radius: 0; }
+  body { display: flex; flex-direction: column; height: 100vh; }
+  .wrap { display: grid; grid-template-columns: 290px 1fr; flex: 1; min-height: 0; }
   aside { border-right: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; min-height: 0; }
   aside .search { padding: 12px; border-bottom: 1px solid var(--line); }
   aside input { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
@@ -100,7 +105,12 @@
 </style>
 </head>
 <body>
-<header><h1>Desktop Audit</h1><span class="sub" id="sheet"></span></header>
+<header><h1>Desktop Audit</h1>
+  <span class="sub">Tranche sheet:</span>
+  <select id="sheetSel" title="Which tranche sheet to work from"></select>
+  <button id="sheetUp" class="hbtn">Open a new sheet…</button><input type="file" id="sheetFile" accept=".xlsx" hidden>
+  <span class="sub" id="sheet"></span></header>
+<div id="sheetMsg"></div>
 <div class="wrap">
   <aside>
     <div class="search"><input id="q" placeholder="Find a site (e.g. 36565)" autocomplete="off"></div>
@@ -135,7 +145,8 @@ async function loadSites() {
   try {
     const d = await api("/api/sites");
     SITES = d.sites;
-    $("#sheet").textContent = "Tranche sheet: " + d.sheet + " · " + d.sites.length + " sites";
+    $("#sheet").textContent = d.sites.length + " sites" + (d.rejected_rows.length ? ` · ${d.rejected_rows.length} row(s) not usable` : "");
+    $("#sheet").title = d.rejected_rows.join("\n");
     drawSites();
   } catch (e) { $("#sites").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
 }
@@ -162,6 +173,7 @@ async function openSite(id, keepScroll) {
 }
 
 function draw() {
+  KC = {};
   const d = DETAIL, s = d.summary, run = d.run || {};
   const running = d.running || POLL;
   const gen = !!s;   // the last finished report, even if a later run failed
@@ -216,21 +228,28 @@ function draw() {
     if (probs.length) html += `<div class="card"><h3>Not used in the last report</h3><ul class="small">${probs.map(p => `<li>${esc(p)}</li>`).join("")}</ul><div class="muted small">Fix and generate again.</div></div>`;
   }
   $("#main").innerHTML = html;
-  wire();
+  wire(); showResults();
 }
 
 const KIND_LABEL = {parcels: "Parcel boundaries", city_limits: "City limits", zoning_map: "Zoning map", buildings: "Building footprints", ordinances: "Ordinance", zoning_rules: "Zoning-rules workbook"};
 const MAP_TYPES = "GeoJSON, zipped Shapefile (or .shp + .dbf + .shx + .prj together), KML / KMZ";
 const ACCEPT = {ordinances: ".pdf,.txt,.html,.htm", zoning_rules: ".xlsx"};
 
-let DZ = 0;
+let DZ = 0, KC = {};
+// Upload results per site and per dropzone, kept across redraws until the next report is generated.
+const UPRES = {};
+function upKey(kind) { KC[kind] = (KC[kind] || 0) + 1; return kind + "#" + KC[kind]; }
+function showResults() {
+  const r = UPRES[DETAIL.id] || {};
+  document.querySelectorAll(".up").forEach(up => { const l = r[up.dataset.key]; if (l) $(".res", up).innerHTML = l.join(""); });
+}
 function dropzone(kind, scope, label) {
   const g = "sc" + (++DZ);
   const types = kind === "ordinances" ? "PDF, TXT or HTML" : kind === "zoning_rules" ? "the filled .xlsx" : MAP_TYPES;
   const scopeSel = ["parcels", "buildings", "city_limits", "zoning_map"].includes(kind) ? `
     <div class="scope"><label><input type="radio" name="${g}" value="site" ${scope === "site" ? "checked" : ""}> This site only</label>
     <label><input type="radio" name="${g}" value="shared" ${scope === "shared" ? "checked" : ""}> Every site it covers (e.g. a whole county)</label></div>` : "";
-  return `<div class="up" data-kind="${kind}">${scopeSel}
+  return `<div class="up" data-kind="${kind}" data-key="${upKey(kind)}">${scopeSel}
     <div class="drop"><b>${esc(label || "Drop the file here")}</b> or click to choose<br><span class="small">${types}</span>
     <input type="file" hidden multiple accept="${ACCEPT[kind] || ".geojson,.json,.zip,.shp,.dbf,.shx,.prj,.cpg,.kml,.kmz"}"></div><div class="res"></div></div>`;
 }
@@ -268,7 +287,8 @@ function filesBlock(files) {
       ${f.error ? `<div class="err">${esc(f.error)}</div>` : ""}
       <div class="muted small">${esc((f.details || []).join(" · "))}</div>
       ${(f.warnings || []).map(w => `<div class="small" style="color:var(--warn)">${esc(w)}</div>`).join("")}
-      </div><div><button class="rm small" data-kind="${esc(f.kind)}" data-scope="${esc(f.scope)}" data-name="${esc(f.name)}">Remove</button></div></div>`).join("")
+      ${f.template ? `<div class="muted small">Made by the tool for a place your sites touch. Download it, fill it in Excel, and upload it again (same name) to use it.</div>` : ""}
+      </div><div style="display:flex;gap:6px;align-items:flex-start"><a class="btn small" href="/api/site/${esc(DETAIL.id)}/file?kind=${encodeURIComponent(f.kind)}&scope=${encodeURIComponent(f.scope)}&name=${encodeURIComponent(f.name)}" title="Download this file to look at it">Download</a><button class="rm small" data-kind="${esc(f.kind)}" data-scope="${esc(f.scope)}" data-name="${esc(f.name)}">Remove</button></div></div>`).join("")
     + `<details style="margin-top:10px"><summary>Upload other data (replaces the built-in data)</summary>${otherUploads()}</details>`;
 }
 function otherUploads() {
@@ -356,23 +376,24 @@ function wireDrop(up) {
     if (!files.length) return;
     const kind = up.dataset.kind;
     const sc = $('input[type=radio]:checked', up);
-    res.innerHTML = `<div class="result r-busy"><span class="spinner"></span> Checking ${esc(files.map(f => f.name).join(", "))} …</div>`;
+    const list = ((UPRES[DETAIL.id] ||= {})[up.dataset.key] ||= []);
+    const when = new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+    res.innerHTML = `<div class="result r-busy"><span class="spinner"></span> Checking ${esc(files.map(f => f.name).join(", "))} …</div>` + list.join("");
     const payload = await Promise.all(files.map(f => new Promise((ok, bad) => {
       const r = new FileReader(); r.onload = () => ok({name: f.name, data: String(r.result).split(",")[1] || ""}); r.onerror = bad; r.readAsDataURL(f);
     })));
     let r;
     try { r = await api(`/api/site/${DETAIL.id}/upload`, {kind, scope: sc ? sc.value : "site", files: payload}); }
     catch (e) { r = {ok: false, error: e.message}; }
-    if (!r.ok) { res.innerHTML = `<div class="result r-bad"><b>Not accepted.</b> ${esc(r.error)}</div>`; return; }
-    res.innerHTML = `<div class="result r-ok"><b>Accepted: ${esc(r.main)}</b> → ${esc(r.folder)}<ul>${r.details.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    // newest first; earlier results in this box stay below it
+    list.unshift(!r.ok
+      ? `<div class="result r-bad"><b>Not accepted: ${esc(files.map(f => f.name).join(", "))}</b> <span class="small muted">${when}</span><br>${esc(r.error)}</div>`
+      : `<div class="result r-ok"><b>Accepted: ${esc(r.main)}</b> → ${esc(r.folder)} <span class="small muted">${when}</span><ul>${r.details.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       ${r.warnings.length ? `<div style="color:var(--warn);margin-top:4px">${r.warnings.map(esc).join("<br>")}</div>` : ""}
-      <div style="margin-top:4px">Generate again to use it.</div></div>`;
-    const keep = res.innerHTML;
+      <div style="margin-top:4px">Generate again to use it.</div></div>`);
+    if (!r.ok) { res.innerHTML = list.join(""); return; }
     DETAIL = await api("/api/site/" + DETAIL.id); const y = $("#main").scrollTop;
-    // redraw everything except this result, which stays visible where the user dropped the file
-    const idx = [...document.querySelectorAll(".up")].indexOf(up);
-    draw(); $("#main").scrollTop = y;
-    const ups = document.querySelectorAll(".up"); if (ups[idx]) $(".res", ups[idx]).innerHTML = keep;
+    draw(); $("#main").scrollTop = y;        // draw() puts every kept result back in its box
   }
 }
 
@@ -388,6 +409,7 @@ async function saveRow(tr) {
 async function generate(ids) {
   let j;
   try { j = await api("/api/generate", {ids}); } catch (e) { alert(e.message); return; }
+  ids.forEach(id => delete UPRES[id]);    // the new report uses the files; the upload notes are done
   POLL = j.job; draw();
   const t0 = Date.now();
   const tick = async () => {
@@ -405,6 +427,33 @@ async function generate(ids) {
   };
   setTimeout(tick, 800);
 }
+
+// ------------------------------------------------------------------ tranche sheet
+async function loadSheets() {
+  const d = await api("/api/sheets");
+  $("#sheetSel").innerHTML = d.sheets.map(n => `<option ${n === d.current ? "selected" : ""}>${esc(n)}</option>`).join("");
+}
+function sheetMsg(html, cls) {
+  $("#sheetMsg").innerHTML = html ? `<div class="banner ${cls}">${html}</div>` : "";
+}
+function sheetResult(r, verb) {
+  if (!r.ok) { sheetMsg(`<b>Sheet not used.</b> ${esc(r.error)}`, "b-bad"); return; }
+  const rej = r.rejected_rows || [];
+  sheetMsg(`<b>${verb} ${esc(r.sheet)}</b>: ${r.n} site(s) ready${rej.length ? `; ${rej.length} row(s) not usable — ${rej.map(esc).join(" · ")}` : ""}.
+    <button class="link" onclick="sheetMsg('')">Hide</button>`, rej.length ? "b-warn" : "b-ok");
+  CUR = null; $("#main").innerHTML = '<div class="empty">Choose a site on the left.</div>';
+  loadSheets(); loadSites();
+}
+$("#sheetSel").onchange = async e => sheetResult(await api("/api/sheet", {name: e.target.value}).catch(x => ({ok: false, error: x.message})), "Using");
+$("#sheetUp").onclick = () => $("#sheetFile").click();
+$("#sheetFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  sheetMsg(`<span class="spinner"></span> Checking ${esc(f.name)} …`, "b-info");
+  const data = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.readAsDataURL(f); });
+  sheetResult(await api("/api/sheet-upload", {name: f.name, data}).catch(x => ({ok: false, error: x.message})), "Opened");
+  e.target.value = "";
+};
+loadSheets();
 
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== CUR) openSite(h); });
 loadSites().then(() => { const h = location.hash.slice(1); if (h) openSite(h); });

@@ -82,6 +82,8 @@ class SiteContext:
     ev_flood: object = None
     ev_wetlands: object = None
     ev_airports: object = None
+    ev_client_zoning: object = None                  # client zoning map (client_data/), if any
+    map_sources: dict = field(default_factory=dict)   # map key -> what is drawn on it and where it comes from
     ev_asr: object = None
     ev_elev: object = None
     ev_assumptions: object = None
@@ -198,7 +200,7 @@ def _apply_place_and_client_layers(ctx: SiteContext, area_parcels, area_city):
     spec = [("parcels", "parcels_all", "ev_parcels", "parcels", area_parcels, "parcel boundaries"),
             ("city_limits", "municipal", "ev_municipal", "municipal", area_city, "city limits"),
             ("buildings", "buildings", "ev_buildings", "buildings", area_parcels, "building footprints"),
-            ("zoning_map", "client_zoning", None, None, area_city, "zoning districts")]
+            ("zoning_map", "client_zoning", "ev_client_zoning", None, area_city, "zoning districts")]
     for kind, attr, ev_attr, skey, area, label in spec:
         lay = cd.load_layer(opp, kind, area)
         ctx.client_layers[kind] = lay
@@ -418,6 +420,8 @@ def run(row: SiteRow, overrides: dict | None = None) -> SiteContext:
         _per_candidate_height(ctx)
     profile.count("pursue", sum(r.disposition == "Pursue" for r in ctx.results))
     with profile.stage("degrade + site level + ranking"):
+        _check_city_limits(ctx)
+        _check_buildings(ctx)
         _degrade(ctx)
         _site_level(ctx)
         from . import ranking
@@ -435,17 +439,22 @@ def _elev_at(pt_utm):
     return elev_at_wgs(w.x, w.y)[0]
 
 
+ROW_GAP_M = 60     # gaps between parcels narrower than 2 x this (~400 ft: streets, highways, rail) are not "missing"
+
+
 def _coverage(ctx: SiteContext):
-    """Share of the ring covered by county parcel polygons. Road rights-of-way are not parcels (a few % of a ring);
-    a large gap means part of the ring is outside the county's data - another county, another state (Council
-    Bluffs faces Omaha across the Missouri River), or a river. That part is not analysed, and the report says so."""
+    """Share of the ring covered by county parcel data. Rights-of-way are not parcels: in downtown Council Bluffs
+    streets and rail are ~40% of a ring (TI-OPP-90001 dry run: 62% raw), so narrow gaps between parcels are closed
+    first (dilate then erode by ROW_GAP_M). A large gap still counts: part of the ring outside the county's data -
+    another county, another state (Council Bluffs faces Omaha across the Missouri River), or a river. That part is
+    not analysed, and the report says so."""
     if ctx.sources.get("parcels", {}).get("status") == "failed":
         return
     if not ctx.parcels:
         ctx.coverage = 0.0
     else:
-        ctx.coverage = unary_union([p["geom_utm"].buffer(0) for p in ctx.parcels]).intersection(ctx.ring_utm).area \
-            / ctx.ring_utm.area
+        land = unary_union([p["geom_utm"].buffer(0) for p in ctx.parcels]).buffer(ROW_GAP_M).buffer(-ROW_GAP_M)
+        ctx.coverage = min(1.0, land.intersection(ctx.ring_utm).area / ctx.ring_utm.area)
     if ctx.coverage < COVERAGE_WARN:
         ctx.site_unresolved.append({
             "missing": "Parcels for part of the ring",
@@ -578,10 +587,86 @@ def _per_candidate_height(ctx: SiteContext):
     ctx.results = out
 
 
+CENSUS_CITY_MIN = 0.10     # share of the ring a Census place must cover before its absence from the county layer counts
+
+
+def _check_city_limits(ctx: SiteContext):
+    """An empty or partial answer from the county city-limit layer is not proof that the ring is unincorporated.
+    The US Census places (fetched for every ring) are an independent record: a city that covers at least 10% of
+    the ring in the Census but does not appear in the county layer at all means the county answer is incomplete.
+    The layer is then 'suspect' and treated as unavailable (every parcel Unresolved), instead of county rules being
+    applied to city land."""
+    src = ctx.sources.get("municipal")
+    places = ctx.place.get("places")
+    if not src or src["status"] not in ("live", "cache", "stale cache") or not places:
+        return
+    have = {str(m_["props"].get("City") or "").strip().lower() for m_ in ctx.municipal
+            if m_["geom_utm"].intersects(ctx.ring_utm)}
+    ring_a = ctx.ring_utm.area
+    missing = []
+    for f in places:
+        name = str(f["props"].get("BASENAME") or "").strip()
+        share = to_utm(f["geom"]).intersection(ctx.ring_utm).area / ring_a if ring_a else 0
+        if name and share >= CENSUS_CITY_MIN and name.lower() not in have:
+            missing.append(f"{name} ({100 * share:.0f}% of the ring)")
+    if missing:
+        src.update(status="suspect", effect=SOURCE_ROLE["municipal"][1],
+                   error=f"the US Census places {', '.join(missing)} in the ring, but the county city-limit layer "
+                         f"does not - the layer is treated as unavailable")
+        ctx.warnings.append(f"City limits: the US Census places {', '.join(missing)} in the ring, but the county layer "
+                            f"does not show it; city or county rules cannot be assigned with confidence.")
+
+
+def _check_buildings(ctx: SiteContext):
+    """A building layer that answers is not proof that no building is there. The county assessor records a dwelling
+    value per parcel; a parcel with a dwelling value but no footprint on it is a house the footprint layer misses
+    (new construction, or a layer problem). Two consequences:
+      * the layer returned no buildings at all although the ring area has dwellings -> the layer is 'suspect' and
+        treated like a failed source (every Pursue becomes Unresolved);
+      * a Pursue parcel whose tower spot is within tower height of such a parcel -> Unresolved: the separation
+        from that dwelling is not proven."""
+    src = ctx.sources.get("buildings")
+    if not src or src["status"] in ("failed", "not covered", "suspect"):
+        return
+    fp = [b["geom_utm"] for b in ctx.buildings]
+    ghosts = [p for p in ctx.parcels if float(p["props"].get("DWELLVALUE") or 0) > 0
+              and not any(b.intersects(p["geom_utm"]) for b in fp)]
+    if not ghosts:
+        return
+    if not fp:
+        src.update(status="suspect", effect=SOURCE_ROLE["buildings"][1],
+                   error=f"no building footprints returned, but the assessor records a dwelling on {len(ghosts)} "
+                         f"parcel(s) in the area - the layer is treated as unavailable")
+        ctx.warnings.append(f"Building footprints: the layer returned none, but {len(ghosts)} parcel(s) nearby have an "
+                            f"assessed dwelling; separation was not counted as passed.")
+        return
+    for r in ctx.results:
+        if r.disposition != "Pursue" or r.candidate_pt is None:
+            continue
+        near = [p for p in ghosts if p["geom_utm"].distance(r.candidate_pt) < m(r.tower_h)]
+        ans = ((ctx.answers.parcels if ctx.answers else {}).get(r.pin) or {}).get("dwelling_sep")
+        if near and ans and ans["value"] == "Yes":
+            r.conditions.append(f"An assessed dwelling the footprint layer does not show is near the tower spot; it is "
+                                f"at least {r.tower_h:.0f} ft away (client answer: {ans['source']}).")
+        elif near and ans:
+            r.disposition = "Do not pursue"
+            r.reasons.append(f"A dwelling the footprint layer does not show is within {r.tower_h:.0f} ft of the tower "
+                             f"spot (client answer: {ans['source']}).")
+        elif near:
+            pins = ", ".join(str(p["props"].get("PIN")) for p in near[:3])
+            r.unresolved.append({
+                "missing": "Separation from a dwelling the footprint layer does not show",
+                "why": f"The assessor records a dwelling on parcel(s) {pins} within {r.tower_h:.0f} ft (tower height) "
+                       f"of the tower spot, but the building footprint layer has no building there, so the separation "
+                       f"test could not see it.",
+                "next": "Find the house on the aerial (or on the ring drive) and measure its distance to the tower spot."})
+            r.disposition = "Unresolved"
+
+
 def _degrade(ctx: SiteContext):
     """Cap each conclusion at what the available data supports. A test that could not run is never counted as
     passed: the parcel becomes Unresolved (with the missing source named) instead of Pursue."""
-    failed = {k for k, v in ctx.sources.items() if v["status"] in ("failed", "not covered")}
+    failed = {k for k, v in ctx.sources.items() if v["status"] in ("failed", "not covered", "suspect")}
 
     def cap(r, missing, why, nxt):
         r.unresolved.append({"missing": missing, "why": why, "next": nxt})

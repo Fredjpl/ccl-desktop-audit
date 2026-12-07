@@ -101,3 +101,30 @@ def test_find_rows_accepts_short_and_full_ids(tmp_path):
     rows, _ = load_rows(sheet(tmp_path, [["TI-OPP-35820", 1, "IA", 41.3, -95.8, 150, 1000]]))
     hit, missing = find_rows(rows, ["35820", "TI-OPP-35820", "99999"])
     assert len(hit) == 2 and missing == ["99999"]
+
+
+def test_a_sheet_that_is_not_identical_still_loads(tmp_path):
+    """The evaluation inputs are 'same format as (but not identical to)' the tranche sheet: a title row above the
+    header, the data on the second sheet, other header spellings, units in the header, numbers typed as text."""
+    import openpyxl
+    wb = openpyxl.Workbook()
+    wb.active.title = "Notes"
+    wb.active["A1"] = "read me"
+    ws = wb.create_sheet("Evaluation")
+    ws.append(["Evaluation rings - Dec 2026"])
+    ws.append(["Opportunity ID", "Latitude", "Longitude", "Requested RAD (ft)", "Search Ring Radius (ft)", "Extra"])
+    ws.append(["TI-OPP-90001", "41.2619", "-95.8608", "120 ft", "1,000", "x"])
+    ws.append(["EVAL-2", 41.35, -95.70, 150, 2500, None])
+    p = tmp_path / "eval.xlsx"
+    wb.save(p)
+    rows, errs = load_rows(p)
+    assert not errs and [r.opp_id for r in rows] == ["TI-OPP-90001", "EVAL-2"]
+    assert rows[0].radius_ft == 1000 and rows[0].rad_ft == 120 and rows[0].lat == 41.2619
+    assert rows[0].sheet == "Evaluation" and rows[0].row_number == 3
+
+
+def test_the_sheet_is_not_left_open(tmp_path):
+    """Read-only openpyxl keeps the file open until closed; on Windows that blocked replacing or deleting it."""
+    p = sheet(tmp_path, [["TI-OPP-1", 1, "IA", 41.3, -95.8, 150, 1000]])
+    load_rows(p)
+    p.rename(tmp_path / "moved.xlsx")          # fails on Windows while a handle is open

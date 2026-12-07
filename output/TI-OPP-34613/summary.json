@@ -1,0 +1,173 @@
+{
+  "opp_id": "TI-OPP-34613",
+  "tower_h_ft": 195,
+  "radius_ft": 3005.0,
+  "rad_ft": 190.0,
+  "airport_flags": [
+    {
+      "airport": "Village Oaks (60IA)",
+      "text": "Private-use airfield 12,475 ft away (no Part 77 notice trigger for private fields, but check for local airport zoning)."
+    }
+  ],
+  "completeness": "INCOMPLETE",
+  "completeness_notes": [
+    "Only 0% of the ring has county parcel data - the ring is mostly outside the area this tool covers."
+  ],
+  "proceed": null,
+  "reason": "Cannot conclude",
+  "reco_summary": "no recommendation - Only 0% of the ring has county parcel data - the ring is mostly outside the area this tool covers.",
+  "level": null,
+  "jurisdictions": [
+    {
+      "key": "other_county:Muscatine County",
+      "label": "Muscatine County (unincorporated)",
+      "share": 100.0,
+      "n_parcels": 0,
+      "n_pursue": 0,
+      "level": null,
+      "district_source": "not published",
+      "districts": {}
+    }
+  ],
+  "dispositions": {},
+  "parcels": [],
+  "towers_2mi": 3,
+  "towers_2mi_split": {
+    "constructed": 3,
+    "granted": 0,
+    "pending": 0,
+    "other": 0
+  },
+  "towers_gone_2mi": [],
+  "towers_edge": [],
+  "base_ground_ft": 782,
+  "base_ground_src": "usgs",
+  "target_amsl": 972.0,
+  "n_landlords_pursue": 0,
+  "ranking": [],
+  "towers_half_mi": 1,
+  "relo": {
+    "reg": "1225414",
+    "owner": "American Towers LLC",
+    "type": "LTOWER",
+    "overall_agl_ft": 207,
+    "dist_ft": 0
+  },
+  "filled_inputs": {},
+  "warnings": [
+    "The ring is in Muscatine County (US Census). This tool's built-in GIS covers Pottawattamie County only; parcels, zoning and buildings there must be supplied in client_data/."
+  ],
+  "sources": {
+    "parcels": {
+      "status": "live",
+      "retrieved": "2026-12-06",
+      "error": "",
+      "n": 0
+    },
+    "municipal": {
+      "status": "Census fallback",
+      "retrieved": "2026-12-06",
+      "error": "",
+      "n": 1
+    },
+    "county_zoning": {
+      "status": "live",
+      "retrieved": "2026-12-06",
+      "error": "",
+      "n": 0
+    },
+    "cb_zoning": {
+      "status": "live",
+      "retrieved": "2026-12-06",
+      "error": "",
+      "n": 0
+    },
+    "buildings": {
+      "status": "not covered",
+      "retrieved": "2026-12-06",
+      "error": "the public layer covers Pottawattamie County only; the ring is in Muscatine County",
+      "n": 0
+    },
+    "flood": {
+      "status": "live",
+      "retrieved": "2026-12-06",
+      "error": "",
+      "n": 11
+    },
+    "wetlands": {
+      "status": "live",
+      "retrieved": "2026-12-06",
+      "error": "",
+      "n": 32
+    },
+    "airports": {
+      "status": "live",
+      "retrieved": "2026-12-06",
+      "error": "",
+      "n": 1
+    },
+    "asr": {
+      "status": "live",
+      "retrieved": "2026-12-05",
+      "error": "",
+      "n": 3
+    },
+    "elevation": {
+      "status": "live",
+      "retrieved": "2026-12-06",
+      "error": "",
+      "n": 70
+    }
+  },
+  "coverage": 0.0,
+  "needs": [
+    {
+      "key": "parcels",
+      "what": "Parcel boundaries for Muscatine County",
+      "why": "Only 0% of the ring has parcel data; parcels decide the candidate list. This tool reads Pottawattamie County's public GIS only.",
+      "get": "Muscatine County Assessor / GIS office (ask for a parcel shapefile or GeoJSON of the ring area, or download from the county GIS / Beacon site); the Iowa statewide parcel layer (2017) as a stop-gap",
+      "provide": "Parcel polygons with parcel number, owner, site address (and zoning, if they have it). GeoJSON (.geojson), Shapefile (.shp with .dbf/.prj, or all zipped in one .zip), KML or KMZ (Google Earth).",
+      "put": "client_data/TI-OPP-34613/parcels/ (this site) or client_data/_shared/parcels/ (whole county)"
+    },
+    {
+      "key": "rules:Muscatine County (unincorporated)",
+      "what": "Zoning rules for Muscatine County (unincorporated)",
+      "why": "Without them neither the tower use nor height / setback limits are known; parcels there stay Unresolved.",
+      "get": "Muscatine County (unincorporated) zoning ordinance (city / county code website, or the clerk): the district list and the wireless / tower section",
+      "provide": "1) the ordinance as PDF/TXT/HTML; 2) the zoning-rules workbook filled from it (one row per district, quotes copied word for word, 'filled_by' completed)",
+      "put": "1) client_data/_shared/ordinances/  2) client_data/_shared/zoning_rules/Muscatine County (unincorporated).xlsx"
+    },
+    {
+      "key": "access",
+      "what": "Road access / frontage of candidate parcels",
+      "why": "Access was assumed, not tested; a landlocked parcel or a long access road can make a parcel unworkable.",
+      "get": "Ring drive (field visit)",
+      "provide": "Per parcel: road access OK (Yes / No), exclude (Yes), notes",
+      "put": "client_data/TI-OPP-34613/TI-OPP-34613_fill_in.xlsx, sheet 'Field visit'"
+    },
+    {
+      "key": "buildings",
+      "what": "Building footprints for Muscatine County",
+      "why": "No public building layer covers this ring, so the separation from homes / buildings was not tested; Pursue parcels stay Unresolved until it is.",
+      "get": "Muscatine County GIS office, or Microsoft US Building Footprints (free download, by state)",
+      "provide": "Building polygons. GeoJSON (.geojson), Shapefile (.shp with .dbf/.prj, or all zipped in one .zip), KML or KMZ (Google Earth).",
+      "put": "client_data/TI-OPP-34613/buildings/ or client_data/_shared/buildings/"
+    }
+  ],
+  "place": {
+    "county": "Muscatine County",
+    "retrieved": "2026-12-06",
+    "city": null
+  },
+  "kb_jurisdictions": [
+    "council_bluffs",
+    "iowa_8c",
+    "oakland",
+    "pottawattamie_county"
+  ],
+  "client": {
+    "files": {},
+    "values": {},
+    "problems": []
+  }
+}

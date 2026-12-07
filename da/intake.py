@@ -10,10 +10,12 @@ parcels, an ordinance as the jurisdiction's ordinance. The MVP trusts the client
 """
 from __future__ import annotations
 
+import io
 import json
 import re
 import shutil
 import tempfile
+import zipfile
 from datetime import datetime
 from pathlib import Path
 
@@ -240,6 +242,24 @@ def remove(opp: str, kind: str, scope: str, name: str) -> list[str]:
     checks.pop(n, None)
     _write_checks(dest, checks)
     return [p.name for p in group]
+
+
+def stored_file(opp: str, kind: str, scope: str, name: str) -> tuple[bytes, str]:
+    """The bytes of a listed file, for the app's Download button. Only a plain file name inside the folder for that
+    kind is accepted, so nothing outside client_data/ can be read. A shapefile comes back as a .zip with its
+    companion files."""
+    dest = folder(opp, kind, scope)
+    n = safe_name(name)
+    main = dest / n
+    if not main.is_file() or main.resolve().parent != dest.resolve():
+        raise Rejected(f"{n} is not in {cd._rel(dest)}")
+    if main.suffix.lower() != ".shp":
+        return main.read_bytes(), n
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for q in [main] + [q for q in dest.iterdir() if q.stem.lower() == main.stem.lower() and q != main]:
+            z.write(q, q.name)
+    return buf.getvalue(), main.stem + ".zip"
 
 
 # ---------------------------------------------------------------------------------------------- what is there now

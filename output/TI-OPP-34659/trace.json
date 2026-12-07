@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "generated_utc": "2026-12-06T03:36:34Z",
-    "code_version": "e126981-dirty",
+    "generated_utc": "2026-12-07T04:45:29Z",
+    "code_version": "6685925-dirty",
     "cache_mode": "auto",
     "python": "3.11.9",
     "input": {
@@ -32,7 +32,7 @@
     "tower_h_ft": 275,
     "base_ground_ft": 1308,
     "target_amsl": 1578.0,
-    "coverage": 0.9070689236092834,
+    "coverage": 0.9511273582579928,
     "warnings": [],
     "site_unresolved": [
       {
@@ -1772,7 +1772,7 @@
       "kind": "derived",
       "title": "Run record",
       "source": "this tool",
-      "locator": "code version e126981-dirty; cache mode auto",
+      "locator": "code version 6685925-dirty; cache mode auto",
       "quote": "Data-source requests and raw responses for this run are in data/cache (see trace.json); re-running with --mode offline replays them exactly."
     },
     "E3": {
@@ -1944,6 +1944,42 @@
     },
     "E19": {
       "id": "E19",
+      "kind": "dataset",
+      "title": "Esri WorldImagery basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
+      "retrieved": "2026-12-06"
+    },
+    "E20": {
+      "id": "E20",
+      "kind": "dataset",
+      "title": "Esri WorldStreetMap basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012",
+      "retrieved": "2026-12-06"
+    },
+    "E21": {
+      "id": "E21",
+      "kind": "dataset",
+      "title": "Esri WorldTopoMap basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community",
+      "retrieved": "2026-12-06"
+    },
+    "E22": {
+      "id": "E22",
+      "kind": "dataset",
+      "title": "Esri WorldGrayCanvas basemap tiles (map background only)",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer",
+      "locator": "raster tiles behind the map; no test or disposition uses them",
+      "quote": "Tiles (C) Esri -- Esri, DeLorme, NAVTEQ",
+      "retrieved": "2026-12-06"
+    },
+    "E23": {
+      "id": "E23",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.010.030.20",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=72",
@@ -1952,8 +1988,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E20": {
-      "id": "E20",
+    "E24": {
+      "id": "E24",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.010.070",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=73",
@@ -1962,8 +1998,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E21": {
-      "id": "E21",
+    "E25": {
+      "id": "E25",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=54",
@@ -1972,8 +2008,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E22": {
-      "id": "E22",
+    "E26": {
+      "id": "E26",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.06",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=54",
@@ -1982,8 +2018,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E23": {
-      "id": "E23",
+    "E27": {
+      "id": "E27",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.11",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
@@ -1992,8 +2028,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E24": {
-      "id": "E24",
+    "E28": {
+      "id": "E28",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.14",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
@@ -2002,8 +2038,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E25": {
-      "id": "E25",
+    "E29": {
+      "id": "E29",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.10",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
@@ -2012,8 +2048,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E26": {
-      "id": "E26",
+    "E30": {
+      "id": "E30",
       "kind": "document",
       "title": "Pottawattamie County, IA (unincorporated) \u00a7 8.004.220.15",
       "source": "https://www.pottcounty-ia.gov/files/county_code/_53666.pdf#page=55",
@@ -2022,8 +2058,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E27": {
-      "id": "E27",
+    "E31": {
+      "id": "E31",
       "kind": "document",
       "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.4",
       "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=5",
@@ -2032,8 +2068,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E28": {
-      "id": "E28",
+    "E32": {
+      "id": "E32",
       "kind": "document",
       "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(a)",
       "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",
@@ -2042,8 +2078,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E29": {
-      "id": "E29",
+    "E33": {
+      "id": "E33",
       "kind": "document",
       "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(b)",
       "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",
@@ -2052,8 +2088,8 @@
       "retrieved": "2026-12-02",
       "verified": true
     },
-    "E30": {
-      "id": "E30",
+    "E34": {
+      "id": "E34",
       "kind": "document",
       "title": "State of Iowa - Iowa Code Chapter 8C (Cell Siting Act) \u00a7 8C.3(2)(c)",
       "source": "https://www.legis.iowa.gov/docs/code/8C.pdf#page=4",

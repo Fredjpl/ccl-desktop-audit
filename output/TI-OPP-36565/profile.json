@@ -1,60 +1,60 @@
 {
   "site": "TI-OPP-36565",
   "mode": "auto",
-  "total_seconds": 4.736,
+  "total_seconds": 6.0,
   "stages": [
     {
       "name": "setup (KB load + quote check)",
       "depth": 0,
-      "seconds": 0.071,
+      "seconds": 0.072,
       "order": 0
     },
     {
       "name": "fetch all sources (parallel)",
       "depth": 0,
-      "seconds": 0.374,
+      "seconds": 0.319,
       "order": 1
     },
     {
       "name": "fetch parcels  [parallel]",
       "depth": 1,
-      "seconds": 0.003,
+      "seconds": 0.012,
       "order": 2
     },
     {
       "name": "fetch municipal  [parallel]",
       "depth": 1,
-      "seconds": 0.006,
+      "seconds": 0.012,
       "order": 3
     },
     {
       "name": "fetch county_zoning  [parallel]",
       "depth": 1,
-      "seconds": 0.005,
+      "seconds": 0.012,
       "order": 4
     },
     {
       "name": "fetch cb_zoning  [parallel]",
       "depth": 1,
-      "seconds": 0.01,
+      "seconds": 0.009,
       "order": 5
     },
     {
       "name": "fetch buildings  [parallel]",
       "depth": 1,
-      "seconds": 0.004,
+      "seconds": 0.015,
       "order": 6
     },
     {
       "name": "fetch flood  [parallel]",
       "depth": 1,
-      "seconds": 0.359,
+      "seconds": 0.307,
       "order": 7
     },
     {
       "name": "fetch wetlands  [parallel]",
       "depth": 1,
-      "seconds": 0.013,
+      "seconds": 0.016,
       "order": 8
     },
     {
@@ -66,19 +66,19 @@
     {
       "name": "fcc_asr (bulk file + scan)  [parallel]",
       "depth": 1,
-      "seconds": 0.334,
+      "seconds": 0.285,
       "order": 10
     },
     {
       "name": "elevation grid (USGS)  [parallel]",
       "depth": 1,
-      "seconds": 0.365,
+      "seconds": 0.308,
       "order": 11
     },
     {
       "name": "census county / city  [parallel]",
       "depth": 1,
-      "seconds": 0.31,
+      "seconds": 0.263,
       "order": 12
     },
     {
@@ -108,19 +108,19 @@
     {
       "name": "degrade + site level + ranking",
       "depth": 0,
-      "seconds": 0.034,
+      "seconds": 0.029,
       "order": 17
     },
     {
       "name": "maps",
       "depth": 0,
-      "seconds": 3.421,
+      "seconds": 4.48,
       "order": 18
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.091,
+      "seconds": 0.108,
       "order": 19
     },
     {
@@ -132,109 +132,109 @@
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.084,
+      "seconds": 0.081,
       "order": 21
     },
     {
       "name": "draw + save street.png",
       "depth": 1,
-      "seconds": 0.206,
+      "seconds": 0.199,
       "order": 22
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.091,
+      "seconds": 0.083,
       "order": 23
     },
     {
       "name": "draw + save topo.png",
       "depth": 1,
-      "seconds": 0.268,
+      "seconds": 0.27,
       "order": 24
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.088,
+      "seconds": 0.121,
       "order": 25
     },
     {
       "name": "draw + save parcels.png",
       "depth": 1,
-      "seconds": 0.238,
+      "seconds": 0.342,
       "order": 26
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.059,
+      "seconds": 0.079,
       "order": 27
     },
     {
       "name": "draw + save zoning.png",
       "depth": 1,
-      "seconds": 0.139,
+      "seconds": 0.201,
       "order": 28
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.086,
+      "seconds": 0.117,
       "order": 29
     },
     {
       "name": "draw + save towers_ring.png",
       "depth": 1,
-      "seconds": 0.225,
+      "seconds": 0.34,
       "order": 30
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.128,
+      "seconds": 0.17,
       "order": 31
     },
     {
       "name": "draw + save towers_2mi.png",
       "depth": 1,
-      "seconds": 0.257,
+      "seconds": 0.392,
       "order": 32
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.082,
+      "seconds": 0.121,
       "order": 33
     },
     {
       "name": "draw + save flood.png",
       "depth": 1,
-      "seconds": 0.259,
+      "seconds": 0.377,
       "order": 34
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.088,
+      "seconds": 0.107,
       "order": 35
     },
     {
       "name": "draw + save wetlands.png",
       "depth": 1,
-      "seconds": 0.247,
+      "seconds": 0.345,
       "order": 36
     },
     {
       "name": "report (.docx build)",
       "depth": 0,
-      "seconds": 0.477,
+      "seconds": 0.71,
       "order": 37
     },
     {
       "name": "write summary + trace",
       "depth": 0,
-      "seconds": 0.049,
+      "seconds": 0.068,
       "order": 38
     }
   ],

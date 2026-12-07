@@ -39,7 +39,8 @@ Flow and function names: [FLOW.md](FLOW.md). Tests behind every statement below:
 | FCC ASR | download fails | exception | previous copy kept; else source failed | source status |
 | KB | ordinance quote not found in the source text | anchor check each run | rule marked unverified; result PROVISIONAL | "NO" in the Verified column |
 | Geometry | invalid parcel polygon (self-intersecting) | `buffer(0)` | repaired | - |
-| Geometry | ring outside the county's data | parcel coverage share | below 80%: open item; below 30%: INCOMPLETE | status banner |
+| Data | a source answers normally but leaves something out (footprints miss houses; city limits return nothing) | independent record: assessor dwelling value vs footprints; Census places vs city limits (>= 10% of the ring) | source marked **suspect** (treated like failed); affected parcels Unresolved with the missing fact named (v0.8, B25 / B26) | source status "suspect"; "What to supply next" |
+| Geometry | ring outside the county's data | parcel coverage share (streets up to ~400 ft wide are not counted as missing, B27) | below 80%: open item; below 30%: INCOMPLETE | status banner |
 | Geometry | parcel split by a city limit | overlap with city polygons | base search limited to the governing part; other part named | condition / open item |
 | Analysis | unexpected exception for one site | `try` per site | site marked failed with stage and error; batch continues | `run_status.json`, exit 1 |
 | Output | .docx open in Word | `PermissionError` | new version kept as `*.new.docx`; message says to close Word and `--resume` | clear error |

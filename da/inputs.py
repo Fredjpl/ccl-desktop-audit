@@ -28,6 +28,17 @@ HEADER_MAP = {
     "existing ground elevation (amsl)": "ground_ft",
     "existing ground elevation: (amsl)": "ground_ft",
 }
+# Other spellings seen or likely in "same format, not identical" sheets. Matched after _norm, which also drops a
+# trailing unit in brackets ("Search Ring Radius (ft)") and a trailing colon.
+HEADER_ALIASES = {
+    "opportunity id": "opp_id", "opp id": "opp_id", "tinlam opp id": "opp_id", "opportunity": "opp_id",
+    "site id": "opp_id",
+    "fa number": "fa_number", "fa": "fa_number",
+    "latitude": "lat", "lat": "lat", "site latitude": "lat",
+    "longitude": "lon", "lon": "lon", "long": "lon", "site longitude": "lon",
+    "rad": "rad_ft", "requested rad ft": "rad_ft",
+    "search radius": "radius_ft", "ring radius": "radius_ft", "search ring": "radius_ft",
+}
 REQUIRED = ["opp_id", "lat", "lon", "rad_ft", "radius_ft"]
 # Plausibility bounds: a value outside them is almost always a unit or typing error, so the row is rejected with
 # the reason rather than run (never guessed). Client rings seen: 779-3,281 ft; RADs 120-500 ft.
@@ -67,6 +78,46 @@ def _norm(h) -> str:
     return re.sub(r"\s+", " ", str(h or "")).strip().lower()
 
 
+def _head(h) -> str | None:
+    """Header cell -> attribute name, or None."""
+    n = _norm(h)
+    if n in HEADER_MAP:
+        return HEADER_MAP[n]
+    n2 = re.sub(r"\s*[\(\[][^)\]]*[\)\]]\s*$", "", n).rstrip(": ").strip()   # drop "(ft)", "[deg]", ":"
+    return HEADER_MAP.get(n2) or HEADER_ALIASES.get(n2)
+
+
+def _number(v):
+    """Numeric cell -> float. Text like '3,281', '120 ft' or '41.26°' is read; anything else raises ValueError."""
+    if isinstance(v, (int, float)):
+        return float(v)
+    t = re.sub(r"(?i)(feet|ft\.?|['°\s]|,)", "", str(v or ""))
+    return float(t)
+
+
+def _find_table(wb, path):
+    """The worksheet and header row that hold the required columns: the active sheet first, then the others; the
+    header may sit below a title row (first 15 rows are searched)."""
+    sheets = [wb.active] + [w for w in wb.worksheets if w is not wb.active]
+    first = None
+    for ws in sheets:
+        rows = list(ws.iter_rows(values_only=True))
+        for i, r in enumerate(rows[:15]):
+            col = {}
+            for j, h in enumerate(r or ()):
+                k = _head(h)
+                if k and k not in col:
+                    col[k] = j
+            if all(k in col for k in REQUIRED):
+                return ws, rows, i, col
+            if r and any(v not in (None, "") for v in r) and (first is None or len(col) > first[1]):
+                first = ([_norm(h) for h in r], len(col), [k for k in REQUIRED if k not in col])
+    if first is None:
+        raise InputError(f"{path.name}: empty sheet")
+    raise InputError(f"{path.name}: missing required columns {first[2]} (opportunity id, latitude, longitude, "
+                     f"requested RAD, search ring radius); found {first[0]}")
+
+
 def load_supplements(path: str | Path | None) -> dict:
     """Optional YAML of values for cells that are blank in the sheet, each with the document it came from."""
     if not path or not Path(path).exists():
@@ -100,21 +151,14 @@ def load_rows(path: str | Path, supplements: dict | None = None) -> tuple[list[S
     path = Path(path)
     supplements = supplements or {}
     wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
-    ws = wb.active
-    rows = list(ws.iter_rows(values_only=True))
-    if not rows:
-        raise InputError(f"{path.name}: empty sheet")
-    header = [_norm(h) for h in rows[0]]
-    col = {}
-    for i, h in enumerate(header):
-        if h in HEADER_MAP:
-            col[HEADER_MAP[h]] = i
-    missing = [k for k in REQUIRED if k not in col]
-    if missing:
-        raise InputError(f"{path.name}: missing required columns {missing}; found {header}")
+    try:
+        ws, rows, hr, col = _find_table(wb, path)
+        sheet_title = ws.title
+    finally:
+        wb.close()        # read-only mode keeps the file open (and locked on Windows) until closed
 
     good, errors, seen = [], [], {}
-    for rn, r in enumerate(rows[1:], start=2):
+    for rn, r in enumerate(rows[hr + 1:], start=hr + 2):
         if not any(v not in (None, "") for v in r):
             continue
         get = lambda k: r[col[k]] if k in col and col[k] < len(r) else None  # noqa: E731
@@ -128,10 +172,10 @@ def load_rows(path: str | Path, supplements: dict | None = None) -> tuple[list[S
                 if v in (None, ""):
                     v = sup[k]["value"]
                     filled[k] = sup[k]
-                elif float(v) != float(sup[k]["value"]):
+                elif _number(v) != float(sup[k]["value"]):
                     errors.append(f"row {rn} {opp}: supplement for {k} ({sup[k]['value']}) ignored - sheet has {v}")
             try:
-                vals[k] = float(v)
+                vals[k] = _number(v)
             except (TypeError, ValueError):
                 problems.append(f"{k} is missing or not numeric ({v!r})")
         ground = get("ground_ft") if "ground_ft" in col else None
@@ -139,7 +183,7 @@ def load_rows(path: str | Path, supplements: dict | None = None) -> tuple[list[S
             ground = sup["ground_ft"]["value"]
             filled["ground_ft"] = sup["ground_ft"]
         try:
-            ground = float(ground) if ground not in (None, "") else None
+            ground = _number(ground) if ground not in (None, "") else None
         except (TypeError, ValueError):
             problems.append(f"existing ground elevation is not numeric ({ground!r})")
             ground = None
@@ -180,7 +224,7 @@ def load_rows(path: str | Path, supplements: dict | None = None) -> tuple[list[S
             customer_market=str(get("customer_market") or ""), state=str(get("state") or ""),
             customer_region=str(get("customer_region") or ""), tinlam_region=str(get("tinlam_region") or ""),
             lat=vals["lat"], lon=vals["lon"], rad_ft=vals["rad_ft"], radius_ft=vals["radius_ft"],
-            sheet=ws.title, row_number=rn, source_file=path.name, filled=filled,
+            sheet=sheet_title, row_number=rn, source_file=path.name, filled=filled,
             ground_ft=ground,
         ))
     return good, errors

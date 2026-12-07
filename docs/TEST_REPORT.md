@@ -1,4 +1,4 @@
-# Test report (v0.7)
+# Test report (v0.8)
 
 What was tested, how, what failed, and what was changed. Flow: [FLOW.md](FLOW.md). Error handling:
 [FAULT_TOLERANCE.md](FAULT_TOLERANCE.md).
@@ -11,22 +11,23 @@ What was tested, how, what failed, and what was changed. Flow: [FLOW.md](FLOW.md
 $env:RUN_NETWORK=1; .venv\Scripts\python -m pytest tests/test_live.py -s   # live checks of the public services
 ```
 
-Result on 2026-12-05 (v0.7): **237 passed, 10 skipped** (the 10 live tests, skipped unless `RUN_NETWORK=1`), about 70 s.
+Result on 2026-12-06 (v0.8): **254 passed, 10 skipped** (the 10 live tests, skipped unless `RUN_NETWORK=1`), about 70 s.
 Live run with `RUN_NETWORK=1`: **10 passed**.
 
 ## 2. What is tested, and how
 
 | File | Tests | Level | Method |
 |---|---|---|---|
-| `test_units.py` | 37 | unit | SCIP formula against the client's own SCIP workbook values; 5-ft rounding; tower type by height; parcel letters; geometry helpers; evidence registry; citation compression; report link checker |
-| `test_inputs.py` | 20 | unit | a generated xlsx per case: missing column, blank / non-numeric cells, swapped lat/lon, positive longitude, outside the US, radius in miles, RAD in inches, blank id, duplicate id, supplements, overrides without a source |
+| `test_units.py` | 38 | unit | map sources (client upload vs web); SCIP formula against the client's own SCIP workbook values; 5-ft rounding; tower type by height; parcel letters; geometry helpers; evidence registry; citation compression; report link checker |
+| `test_inputs.py` | 22 | unit | a generated xlsx per case: a sheet that is not identical to the tranche sheet (title rows, another sheet name, renamed headers, units in cells), the workbook is closed after reading, missing column, blank / non-numeric cells, swapped lat/lon, positive longitude, outside the US, radius in miles, RAD in inches, blank id, duplicate id, supplements, overrides without a source |
 | `test_http.py` | 24 | unit | `requests` replaced by a scripted fake; time.sleep replaced: timeout then success, 429 / 5xx / HTML error page / ArcGIS error JSON exhaust retries, 404 not retried, cache fallback, stale cache, corrupt cache file, offline mode, circuit breaker, download keeps the old copy |
 | `test_sources.py` | 25 | unit | ArcGIS client against fake layer metadata and pages: dropped fields, paging, truncation, unexpected payload, features without geometry; USGS sentinel and junk values; FCC ASR zip built in the test; KB quote anchors found across a page break; **every anchor in the real KB verified against the source PDFs** |
 | `test_analysis_edge.py` | 43 | unit / component | a synthetic-site builder (`conftest.Site`) draws parcels, city limits, zoning, buildings, flood and wetland polygons in feet around a ring centre, then runs `analysis.analyse_one` on them |
 | `test_pipeline_faults.py` | 21 | integration | `pipeline.run` against a fake "world" of all public sources; each source made to fail in turn |
-| `test_integration.py` | 16 | end to end | CLI -> pipeline -> maps -> .docx / summary / trace on the fake world; plus a regression run on the cached real API responses of the 5 calibration sites and 34620 |
-| `test_client_data.py` | 28 | unit / integration | client intake (v0.6): GeoJSON / Shapefile (written byte by byte in the test, with .prj, and zipped) / KML / KMZ reading and their error messages; column-name matching; the fill-in workbook round trip (answers kept, answers without a source ignored); every answer type's effect; client files replacing public layers; outside-county path; client zoning-rules workbooks (quote verification, `filled_by` required) |
-| `test_app.py` | 23 | unit / HTTP | local app (v0.7): every upload check (far-away file, points, PDF map, two maps at once, shapefile without .dbf / .prj, zoning map without a district column, unreadable file, path in the file name, short ordinance, unfilled and malformed rules workbooks); store / replace / remove keep a copy; a refused upload stores nothing; files copied by hand are checked; answers written by the app are read by the generator, clearing an answer, workbook open in Excel; road-access item closes; checklist and task actions; log messages in plain words; the HTTP server on a free port: pages, 404 / 400, upload and answer endpoints, the cross-site header guard and the Host guard |
+| `test_integration.py` | 17 | end to end | CLI -> pipeline -> maps -> .docx / summary / trace on the fake world; every map has a "Map sources" list; plus a regression run on the cached real API responses of the 5 calibration sites and 34620 |
+| `test_client_data.py` | 29 | unit / integration | client intake (v0.6): GeoJSON / Shapefile (written byte by byte in the test, with .prj, and zipped) / KML / KMZ reading and their error messages; column-name matching; the fill-in workbook round trip (answers kept, answers without a source ignored); every answer type's effect; client files replacing public layers; outside-county path; client zoning-rules workbooks (quote verification, `filled_by` required) |
+| `test_app.py` | 25 | unit / HTTP | local app (v0.7): every upload check (far-away file, points, PDF map, two maps at once, shapefile without .dbf / .prj, zoning map without a district column, unreadable file, path in the file name, short ordinance, unfilled and malformed rules workbooks); store / replace / remove keep a copy; a refused upload stores nothing; files copied by hand are checked; answers written by the app are read by the generator, clearing an answer, workbook open in Excel; road-access item closes; checklist and task actions; log messages in plain words; the HTTP server on a free port: pages, 404 / 400, upload and answer endpoints, file download (a listed file is served, a shapefile as a .zip; a path, a hidden file, an unknown kind or a missing file is refused), the cross-site header guard and the Host guard |
+| `test_silent_empty.py` | 10 | unit / integration | a source that answers but leaves something out (v0.8): no footprints where the assessor records a dwelling (suspect); a dwelling missing from the footprint layer near the tower spot (Unresolved; the client's Yes / No answer); a far one changes nothing; a Census city missing from the county's city limits (suspect), a sliver ignored; city streets are not missing parcel data, half a ring without parcels is |
 | `test_live.py` | 10 | live (opt-in) | every ArcGIS layer, USGS and FCC ASR called for real, with no cache, to catch outages and schema changes |
 
 ## 3. Edge cases (synthetic)
@@ -154,6 +155,28 @@ Found by driving the app in a browser on 36565 (DEMO data in scratch folders) an
 | B22 | Clearing an answer in the app did not clear it | openpyxl's `ws.cell(row, col, value=None)` ignores `None` | the value is assigned to the cell directly | `test_answers_saved_by_the_app_are_read_by_the_generator` |
 | B23 | "Road access" stayed on the to-do list after the field visit confirmed access on every Pursue parcel | the item was added on every run, whatever the answers | added only while a Pursue parcel has no confirmed access | `test_road_access_item_closes_once_every_pursue_parcel_is_confirmed` |
 | B24 | Page: the "this site / every site" choice showed neither option selected; the headline read "do not proceed - Other" for a ring with 3 Unresolved parcels | radio groups shared one name across drop zones; the template's "Other" reason shown without its note | one group per drop zone; the headline shows the reason's note ("Do not proceed yet - no parcel clears every test; 3 parcel(s) are unresolved"), the report's checkbox is unchanged | checked in the browser |
+
+### Found while preparing the demo (v0.8)
+
+Checked with a cold dry run of three new rings in a sheet laid out differently from the tranche sheet (Council
+Bluffs downtown, unincorporated county, and the edge between them), plus a ring on the Missouri River.
+
+| # | Symptom | Cause | Fix | Test |
+|---|---|---|---|---|
+| B25 | 37954: parcels with a house were Pursue although no building separation could be tested there | the 2024 footprint layer answers normally but does not show some houses the assessor records (`DWELLVALUE` > 0); zero footprints read as "nothing there" (same family as the v0.4 bug where an empty answer read as a pass) | a parcel with an assessor dwelling and no footprint is a "ghost dwelling". No footprints at all while the assessor records dwellings -> buildings source "suspect", Pursue -> Unresolved. A ghost within the tower's fall distance of the candidate spot -> Unresolved "Separation from a dwelling the footprint layer does not show", unless the client answers it (Yes -> condition, No -> Do not pursue). 37954: 12 -> 10 Pursue, 2 more Unresolved | `test_silent_empty.py` (5 tests) |
+| B26 | a city-limit layer that answers with nothing would silently apply county rules inside a city | same: an empty answer taken as "unincorporated" | Census places cross-check: a Census place covering >= 10% of the ring that the county layer does not show -> municipal source "suspect", no parcel Pursue | `test_silent_empty.py` (3 tests); no change on the 5 calibration sites |
+| B27 | downtown Council Bluffs read 62% parcel coverage -> PROVISIONAL and a false "parcels missing" request | streets are not parcels; in a dense grid they are a third of the ring | coverage measured on the parcel union closed by 60 m (gaps up to ~400 ft are streets); 99.7% -> COMPLETE. A ring half on the river still reads INCOMPLETE and asks for the other county's parcels | `test_silent_empty.py` (2 tests) |
+| B29 | maps had no sources: the text cited evidence, the maps did not; a client zoning map was used in the analysis but not drawn | maps were drawn without recording what went on them | `maps.py` records every element drawn (web layer / client file / generated, with basis); the report prints "Map sources" under each map with links and evidence ids; client zoning is drawn | `test_every_map_says_where_its_content_comes_from`, `test_map_layer_source_is_client_upload_or_web` |
+| B30 | Carter Lake real test: with a client zoning map, the zoning map still said "no public zoning map", printed no district labels, and its legend was hidden under the district polygons | labels and the "no map" note only looked at the public layers; the legend had a lower z-order than the polygons | labels read the client's districts; the note is skipped where the client's map covers the city; legend drawn on top; in-ring districts get distinct colours first | `test_client_zoning_map_is_drawn_and_labelled` |
+| B28 | opening a new sheet from the app failed with HTTP 500 | `load_rows` left the workbook open; Windows could not delete the temporary copy | the workbook is closed in a `finally` | `test_the_sheet_is_not_left_open` |
+
+### Real new-city test (Carter Lake, 2026-12-07)
+
+A city with no built-in rules, completed with real data through the app only (details in the test folder, not in
+git). Before: INCOMPLETE, 9 parcels "zoning rules unknown". The ordinance file, the rules workbook filled from it
+(19 of 19 quotes verified) and the county's Carter Lake zoning layer were uploaded. After: COMPLETE, Level 4,
+6 Pursue in M-1 / M-2. Open: the dwelling-distance rule is applied to every mapped building, which is too strict in
+industrial areas.
 
 ## 8. Not covered
 
