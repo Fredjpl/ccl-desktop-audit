@@ -63,9 +63,12 @@ The result levels:
 
 | Status | Meaning | Recommendation |
 |---|---|---|
-| **COMPLETE** | every source answered (live or fresh cache) and every ordinance quote verified | given |
-| **PROVISIONAL** | some check could not run, data is stale, coverage is partial, or a quote is unverified; affected parcels are capped | given, with the caps listed in the status banner |
-| **INCOMPLETE** | a critical source failed, or less than 30% of the ring has data | **none**: neither box is ticked; the banner says why |
+| **INCOMPLETE** | a critical source (parcels, city limits) cannot be used; or parcel coverage < 30%; or jurisdictions with no zoning rules cover >= 50% of the ring | **none**: neither box is ticked; the banner says why |
+| **PROVISIONAL** | not INCOMPLETE, and a degrading source cannot be used, or a stale cache (> 30 days) was used, or parcel coverage < 80%, or a rule's quote was not found (built-in or client workbook); affected parcels are capped | given, with the reasons listed in the status banner |
+| **COMPLETE** | none of the above | given |
+
+"Cannot be used" means failed, not covered or suspect. The exact rules, boundaries and examples are in
+[METHODS.md section 6.1](METHODS.md#61-how-the-result-status-complete--provisional--incomplete-is-decided).
 
 Before v0.5, a failed parcel query or a ring outside the county produced "Do not proceed - Preclusive Zoning"
 (TEST_REPORT.md, bug B1). That turned *no data* into *a negative finding*. INCOMPLETE now separates the two.

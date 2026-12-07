@@ -375,6 +375,22 @@ def test_unverified_quote_is_flagged(world):
     assert j.districts["I-1"]["by_right_prov"].verified is not True and any("I-1" in p for p in j.problems)
 
 
+@pytest.mark.parametrize("quote_ok,expected", [(True, "COMPLETE"), (False, "PROVISIONAL")])
+def test_unverified_client_quote_makes_the_audit_provisional(world, quote_ok, expected):
+    """As for the built-in KB: a rule the report cannot trace to the ordinance caps the audit at PROVISIONAL."""
+    outside(world)
+    world.layers["us_places"] = []
+    world.add("us_places", world.g(-3000, -3000, 3000, 3000), BASENAME="Testville", NAME="Testville city")
+    write_geojson(cd.site_dir("TI-OPP-T") / "parcels" / "p.geojson",
+                  [(to_wgs(world.g(-1500, 0, 1500, 1500)), {"PIN": "N1", "ZONING": "I-1"}),
+                   (to_wgs(world.g(-1500, -1500, 1500, 0)), {"PIN": "S1", "ZONING": "I-1"})])
+    _far_building(world)
+    fill_rules("City of Testville", "City: Testville", [("I-1", "By right", None)], quote_ok=quote_ok)
+    ctx = run()
+    assert ctx.completeness == expected
+    assert any("quote for" in n for n in ctx.completeness_notes) == (not quote_ok)
+
+
 # ------------------------------------------------------------------ the fill-in workbook
 def test_workbook_round_trip_keeps_answers_and_needs_a_source(world):
     ctx = run()

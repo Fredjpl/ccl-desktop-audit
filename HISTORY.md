@@ -30,12 +30,13 @@ it), found four defects (B25-B28 in docs/TEST_REPORT.md).
 | 14 | **Calibration folder per site:** the generated audits of the five calibration sites moved from `output/<id>/` to `calibration/<id>/`, each next to the client's human DA (`HUMAN DA - <original name>.docx`, kept out of git as a client document). `calibration.compare` reads from there; README gives `--out calibration` for regenerating them. | User request: open the tool's report and the human one side by side. |
 | 15 | **Ranking: bordering the relo-tower parcel now adds 5 points** (`ranking.BORDERS_RELO_BONUS`). Before, it was only printed in the "why" text, although v0.3 row 7b said it counted as a plus. | The SCIP training names it as a reason for a top candidate. Effect on the calibration sites (offline, cached data): only 37954 changes order (Weikert, bordering, #3 -> #2 above the City of Council Bluffs; #5 / #6 swap); on 43986 the two landlords the SCIP chose stay #1 and #2. 5 points, not more, so it breaks near-ties without outweighing proximity. |
 | 16 | **GeoJSON with null M values is read** (B31): positions are cut to x, y before reading. | A real county export (Woodbury, 36565) was refused with a misleading "points or lines" message. |
+| 17 | **An unverified quote in a client rules workbook now makes the audit PROVISIONAL**, as one in the built-in KB already did. **METHODS section 6.1** states the full status rules: source states, the INCOMPLETE conditions I-1 to I-3, the PROVISIONAL conditions P-1 to P-4, boundaries and examples; FAULT_TOLERANCE's table now matches it. | METHODS said any unverified quote gave PROVISIONAL, but the code only matched the built-in KB's wording. The user read every document and could not tell how the status was decided: the rules were spread over three files and partly missing (the no-rules 50% rule, suspect / not covered). |
 
 Results:
 - 37954: 12 / 12 / 69 -> 10 / 14 / 69 (Pursue / Unresolved / Do not pursue); the other calibration sites unchanged.
   `calibration/comparison.md` regenerated.
 - Dry run: three new rings, cold, in parallel: about 1 min 46 s; all COMPLETE after B27.
-- 259 tests pass, 10 live tests skipped (22 new).
+- 261 tests pass, 10 live tests skipped (24 new).
 
 ---
 

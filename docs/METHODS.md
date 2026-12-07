@@ -10,7 +10,7 @@ Contents
 3. Where the rules come from, and how the tool knows a quote is real
 4. The checks for one parcel, in order
 5. Tower height per candidate
-6. Site-wide checks (data coverage, missing sources, airports, towers)
+6. Site-wide checks (data coverage, missing sources, airports, towers) and the result status
 7. Ranking the Pursue landlords
 8. How accuracy is checked
 9. What the tool does not do (known limits)
@@ -246,7 +246,7 @@ is 1,483 ft. P's tower spot is at 1,241 ft (27 ft lower): 1,483 − 1,241 = 242 
 
 ---
 
-## 6. Site-wide checks
+## 6. Site-wide checks and the result status
 
 | Check | Algorithm | Threshold | Effect |
 |---|---|---|---|
@@ -260,6 +260,70 @@ is 1,483 ft. P's tower spot is at 1,241 ft (27 ft lower): 1,483 − 1,241 = 242 
 The airport check is a screen, not the FAA's determination. It measures to the airport reference point, not the
 nearest runway end. It uses the 100:1 slope for every public airport, which is stricter than the 50:1 that applies
 to short-runway airports.
+
+### 6.1 How the result status (COMPLETE / PROVISIONAL / INCOMPLETE) is decided
+
+Code: `pipeline._degrade` and the end of `pipeline._site_level`. The status describes **how much of the data the
+conclusion rests on**. Whether a parcel is Pursue, Do not pursue or Unresolved is decided separately (section 4).
+
+**Step 1: the state of each source.** Each source ends the run with one status: `live`, `cache` (a copy less than
+30 days old), `stale cache` (older than 30 days, used only because the source is down), `client file`, or one of
+three that mean **the source cannot be used**:
+- `failed`: no answer after the retries;
+- `not covered`: the tool's public layer does not cover this place (e.g. the county building layer outside
+  Pottawattamie County);
+- `suspect`: it answered, but an independent record shows it left something out. Two cases: no building footprints
+  while the assessor records dwellings; or a Census city covering 10% or more of the ring is missing from the
+  city-limit layer.
+
+Each source has a role (`pipeline.SOURCE_ROLE`):
+- **critical**: parcels, city limits;
+- **degrading**: county zoning, Council Bluffs zoning, buildings, flood, wetlands, airports, FCC towers, elevation.
+
+**Step 2: INCOMPLETE** (no recommendation; neither box ticked) if **any** of these holds:
+
+| # | Condition | Boundary |
+|---|---|---|
+| I-1 | a **critical** source cannot be used (failed / not covered / suspect) | any |
+| I-2 | parcel coverage of the ring is below 30% (`COVERAGE_FAIL`) | 29.9% → INCOMPLETE; 30% → not by this rule |
+| I-3 | jurisdictions with **no zoning rules at all** (none built in, no client rules workbook) cover 50% or more of the ring (`NO_RULES_FAIL`) | 50% → INCOMPLETE; 49% → not by this rule (those parcels are Unresolved) |
+
+**Step 3: PROVISIONAL** (recommendation given, with the reasons in the status banner) if it is not INCOMPLETE and
+**any** of these holds:
+
+| # | Condition | Boundary |
+|---|---|---|
+| P-1 | a **degrading** source cannot be used (failed / not covered / suspect) | any |
+| P-2 | a source was served from a `stale cache` | older than 30 days (`CACHE_MAX_AGE_DAYS`) |
+| P-3 | parcel coverage is below 80% (`COVERAGE_WARN`) | 79.9% → PROVISIONAL; 80% → not by this rule |
+| P-4 | a rule's quote was not re-found in its ordinance file, in the built-in KB **or** a client rules workbook (also a client rule given with no quote) | one unverified rule is enough |
+
+**Step 4: COMPLETE** if none of the above holds.
+
+Notes on the boundaries:
+- Coverage is measured after closing gaps of up to about 400 ft (streets, rail) by growing and shrinking the parcel
+  union by 60 m, so a dense street grid does not read as missing parcels.
+- A ring with a client parcel file is measured on that file; outside the county without one, coverage is near 0
+  and I-2 applies.
+- A partial elevation answer (fewer than half the samples) is a warning, not a status change; a fully failed
+  elevation service is P-1.
+- Rules in a client workbook count for I-3 only once the workbook is used (it needs `filled_by`).
+
+**What each status does to the parcels.** The status is a label for the whole audit. In addition, each missing
+check caps the parcels it affects, so a check that did not run is never counted as passed:
+- buildings unusable → Pursue becomes Unresolved ("separation not tested");
+- city limits unusable → every parcel carries an Unresolved item;
+- flood / wetlands unusable → Pursue keeps a "not checked" condition;
+- zoning layer unusable → district from the parcel record only, with a "not cross-checked" condition;
+- airports / FCC towers unusable → a site-level open item.
+
+**Examples.**
+- 43986: every source live or fresh, 54 of 54 quotes verified, coverage 100% → COMPLETE.
+- 36565 with no client files: Woodbury County, no parcels → coverage 0% → INCOMPLETE (I-2). The banner gives only
+  that reason: I-3 is checked only when the audit is not already INCOMPLETE, so the missing Sioux City rules appear
+  as an open item, not in the banner.
+- The same ring with parcels, buildings and a filled rules workbook supplied → COMPLETE.
+- Any ring while the FEMA service is down → PROVISIONAL (P-1); its Pursue parcels carry "floodplain not checked".
 
 ---
 
@@ -293,7 +357,7 @@ so a reviewer can re-weigh by hand.
 | Quotes | re-found word for word in the ordinance at every run; 54 of 54 for the built-in rules (the 30 county quotes also in the second published copy) | `python -m da.cli kb-check` |
 | Results vs human audits | each of the client's human DAs is compared field by field: district, jurisdiction, tower counts, height, candidates, Pursue / Do not pursue. Every difference is explained as ours, theirs or a data date | `calibration/compare.py`, `calibration/comparison.md` |
 | SCIP height formula | the formula reproduces the SCIP's own tower heights from the SCIP's ground values | same comparison, SCIP section |
-| Edge cases | 259 automated tests, including failed sources, empty answers, conflicts, slivers, straddling parcels | `docs/TEST_REPORT.md` |
+| Edge cases | 261 automated tests, including failed sources, empty answers, conflicts, slivers, straddling parcels | `docs/TEST_REPORT.md` |
 | New city with real rules | Carter Lake: the ordinance, rules workbook and zoning map supplied through the app; 19 of 19 quotes verified; report COMPLETE | `_demo_prep/carter_lake/RESULTS.md` (not in git) |
 
 ---

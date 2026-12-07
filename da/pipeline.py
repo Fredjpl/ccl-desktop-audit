@@ -715,7 +715,9 @@ def _degrade(ctx: SiteContext):
             if v["status"] == "stale cache"]
     if ctx.coverage is not None and ctx.coverage < COVERAGE_WARN:
         deg.append(f"Only {100 * ctx.coverage:.0f}% of the ring has county parcel data.")
-    deg += [w for w in ctx.warnings if "anchor" in w and "not found" in w]
+    # a rule whose quote was not re-found in the ordinance: built-in KB ("anchor ... not found") or a client rules
+    # workbook ("quote for ... not found in the ordinance files" / "none given")
+    deg += [w for w in ctx.warnings if ("anchor" in w and "not found" in w) or ": quote for " in w]
     if deg:
         ctx.completeness, ctx.completeness_notes = "PROVISIONAL", deg
 
