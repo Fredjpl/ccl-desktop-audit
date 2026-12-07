@@ -1,6 +1,10 @@
 """Compare generated audits with the client's human audits and write calibration/comparison.md.
 
+  python -m da.cli generate --xlsx "inputs/Tinlam Tranche Release.xlsx" --ids 35820 34659 35482 37954 43986 --out calibration
   python -m calibration.compare
+
+Each calibration/<site>/ folder holds the generated audit (<site>_Desktop_Audit.docx, summary, trace, maps) and the
+client's human audit ("HUMAN DA - <original name>.docx", not in git: client document), so the two open side by side.
 
 The human audits are a REFERENCE, not ground truth: the client confirmed (e-mail 2026-12-02) that the 35820 audit
 contains human errors and should not be used as a golden set. So every difference is reported with which side the
@@ -15,7 +19,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "output"
+OUT = ROOT / "calibration"   # calibration/<site>/: the generated audit next to the human one
 BASE = ROOT / "calibration" / "baselines"
 SITES = ["TI-OPP-35820", "TI-OPP-34659", "TI-OPP-35482", "TI-OPP-37954", "TI-OPP-43986"]
 
@@ -34,7 +38,7 @@ def main():
     lines = ["# Calibration comparison", "",
              "Generated audits vs. the client's human audits for the five calibration sites. The human audits are a "
              "reference, not ground truth - the client confirmed that the 35820 audit contains human errors. Each "
-             "difference states which result the evidence supports. Generated facts trace to `output/<site>/summary.json` "
+             "difference states which result the evidence supports. Generated facts trace to `calibration/<site>/summary.json` "
              "and the Evidence appendix of each .docx; human facts trace to `calibration/baselines/<site>.yaml`, a "
              "transcription of the human .docx.", "",
              "## Site-level results", "",

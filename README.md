@@ -49,8 +49,9 @@ python -m venv .venv
 ## Commands
 
 ```powershell
-# generate the calibration sites
-.venv\Scripts\python -m da.cli generate --xlsx "inputs/Tinlam Tranche Release.xlsx" --ids 35820 34659 35482 37954 43986
+# generate the calibration sites into calibration/<id>/ (next to the human DA), then rebuild the comparison
+.venv\Scripts\python -m da.cli generate --xlsx "inputs/Tinlam Tranche Release.xlsx" --ids 35820 34659 35482 37954 43986 --out calibration
+.venv\Scripts\python -m calibration.compare
 
 # generate every valid row of a new sheet
 .venv\Scripts\python -m da.cli generate --xlsx path\to\new.xlsx --all
@@ -84,7 +85,8 @@ mostly wait on the network.
 `--overrides inputs/overrides.yaml` (default) holds facts a reviewer obtained after a first run, such as an Oakland
 parcel's district from the City Clerk. Each entry must name its source, and it is cited in the report.
 
-Output in `output/<TI-OPP-id>/`:
+Output in `output/<TI-OPP-id>/` (the five calibration sites: `calibration/<TI-OPP-id>/`, each with the client's
+human DA beside it as `HUMAN DA - <original name>.docx`; those copies are not in git):
 - `<id>_Desktop_Audit.docx`
 - `maps/*.png`
 - `summary.json`: counts, result status, source status

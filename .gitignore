@@ -13,3 +13,5 @@ inputs/archive/
 client_data/
 output/_app_jobs/
 _demo_prep/
+calibration/*/maps/
+calibration/*/HUMAN DA - *

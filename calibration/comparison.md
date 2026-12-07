@@ -1,6 +1,6 @@
 # Calibration comparison
 
-Generated audits vs. the client's human audits for the five calibration sites. The human audits are a reference, not ground truth - the client confirmed that the 35820 audit contains human errors. Each difference states which result the evidence supports. Generated facts trace to `output/<site>/summary.json` and the Evidence appendix of each .docx; human facts trace to `calibration/baselines/<site>.yaml`, a transcription of the human .docx.
+Generated audits vs. the client's human audits for the five calibration sites. The human audits are a reference, not ground truth - the client confirmed that the 35820 audit contains human errors. Each difference states which result the evidence supports. Generated facts trace to `calibration/<site>/summary.json` and the Evidence appendix of each .docx; human facts trace to `calibration/baselines/<site>.yaml`, a transcription of the human .docx.
 
 ## Site-level results
 
