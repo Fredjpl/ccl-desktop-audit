@@ -28,12 +28,14 @@ it), found four defects (B25-B28 in docs/TEST_REPORT.md).
 | 12 | **docs/METHODS.md**: the rules, algorithms and logic of every check (UTM 15N planar distance edge to edge; areas built by buffering instead of testing single points; quotes re-found by exact normalised substring, no keyword or fuzzy match; thresholds, formulas, ranking weights, known limits). ARCHITECTURE's quote count corrected to 54/54 (Oakland's 11 were added after it was written). | Reviewer question: how are distances measured and how does the tool find the right provisions in a long ordinance. |
 | 13 | **Two new rule types in the client rules workbook:** `separation_districts` (distance from the districts marked "Yes" in a new 8th Districts column) and `separation_towers` (distance from other FCC-registered towers). Both use the same buffer-and-subtract as the other distances (`analysis._extra_separations`). The tower being replaced is handled apart: if only it blocks a parcel, the parcel is Unresolved, since "other towers" may not include it. | Sioux City (36565) has both rules (25.02.190.25.e.2.A.II and .V) and the tool could not apply them, so its result was more permissive than the code. With them, its 3 Pursue parcels (all in NC.4, a residential district) become Do not pursue. |
 | 14 | **Calibration folder per site:** the generated audits of the five calibration sites moved from `output/<id>/` to `calibration/<id>/`, each next to the client's human DA (`HUMAN DA - <original name>.docx`, kept out of git as a client document). `calibration.compare` reads from there; README gives `--out calibration` for regenerating them. | User request: open the tool's report and the human one side by side. |
+| 15 | **Ranking: bordering the relo-tower parcel now adds 5 points** (`ranking.BORDERS_RELO_BONUS`). Before, it was only printed in the "why" text, although v0.3 row 7b said it counted as a plus. | The SCIP training names it as a reason for a top candidate. Effect on the calibration sites (offline, cached data): only 37954 changes order (Weikert, bordering, #3 -> #2 above the City of Council Bluffs; #5 / #6 swap); on 43986 the two landlords the SCIP chose stay #1 and #2. 5 points, not more, so it breaks near-ties without outweighing proximity. |
+| 16 | **GeoJSON with null M values is read** (B31): positions are cut to x, y before reading. | A real county export (Woodbury, 36565) was refused with a misleading "points or lines" message. |
 
 Results:
 - 37954: 12 / 12 / 69 -> 10 / 14 / 69 (Pursue / Unresolved / Do not pursue); the other calibration sites unchanged.
   `calibration/comparison.md` regenerated.
 - Dry run: three new rings, cold, in parallel: about 1 min 46 s; all COMPLETE after B27.
-- 257 tests pass, 10 live tests skipped (20 new).
+- 259 tests pass, 10 live tests skipped (22 new).
 
 ---
 

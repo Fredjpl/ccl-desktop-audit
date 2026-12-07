@@ -1,96 +1,96 @@
 {
   "site": "TI-OPP-37954",
   "mode": "auto",
-  "total_seconds": 12.279,
+  "total_seconds": 12.683,
   "stages": [
     {
       "name": "setup (KB load + quote check)",
       "depth": 0,
-      "seconds": 0.149,
+      "seconds": 0.155,
       "order": 0
     },
     {
       "name": "fetch all sources (parallel)",
       "depth": 0,
-      "seconds": 0.127,
+      "seconds": 0.651,
       "order": 1
     },
     {
       "name": "fetch parcels  [parallel]",
       "depth": 1,
-      "seconds": 0.034,
+      "seconds": 0.078,
       "order": 2
     },
     {
       "name": "fetch municipal  [parallel]",
       "depth": 1,
-      "seconds": 0.022,
+      "seconds": 0.072,
       "order": 3
     },
     {
       "name": "fetch county_zoning  [parallel]",
       "depth": 1,
-      "seconds": 0.022,
+      "seconds": 0.065,
       "order": 4
     },
     {
       "name": "fetch cb_zoning  [parallel]",
       "depth": 1,
-      "seconds": 0.03,
+      "seconds": 0.057,
       "order": 5
     },
     {
       "name": "fetch buildings  [parallel]",
       "depth": 1,
-      "seconds": 0.076,
+      "seconds": 0.073,
       "order": 6
     },
     {
       "name": "fetch flood  [parallel]",
       "depth": 1,
-      "seconds": 0.045,
+      "seconds": 0.056,
       "order": 7
     },
     {
       "name": "fetch wetlands  [parallel]",
       "depth": 1,
-      "seconds": 0.033,
+      "seconds": 0.041,
       "order": 8
     },
     {
       "name": "fetch airports  [parallel]",
       "depth": 1,
-      "seconds": 0.034,
+      "seconds": 0.038,
       "order": 9
     },
     {
       "name": "fcc_asr (bulk file + scan)  [parallel]",
       "depth": 1,
-      "seconds": 0.079,
+      "seconds": 0.088,
       "order": 10
     },
     {
       "name": "elevation grid (USGS)  [parallel]",
       "depth": 1,
-      "seconds": 0.092,
+      "seconds": 0.637,
       "order": 11
     },
     {
       "name": "census county / city  [parallel]",
       "depth": 1,
-      "seconds": 0.054,
+      "seconds": 0.088,
       "order": 12
     },
     {
       "name": "coverage check",
       "depth": 0,
-      "seconds": 0.012,
+      "seconds": 0.01,
       "order": 13
     },
     {
       "name": "analyse parcels",
       "depth": 0,
-      "seconds": 0.168,
+      "seconds": 0.197,
       "order": 14
     },
     {
@@ -102,151 +102,151 @@
     {
       "name": "per-candidate height (USGS per candidate + re-test)",
       "depth": 0,
-      "seconds": 0.174,
+      "seconds": 0.435,
       "order": 16
     },
     {
       "name": "degrade + site level + ranking",
       "depth": 0,
-      "seconds": 0.012,
+      "seconds": 0.013,
       "order": 17
     },
     {
       "name": "maps",
       "depth": 0,
-      "seconds": 8.812,
+      "seconds": 8.465,
       "order": 18
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.554,
+      "seconds": 0.376,
       "order": 19
     },
     {
       "name": "draw + save site_aerial.png",
       "depth": 1,
-      "seconds": 0.55,
+      "seconds": 0.4,
       "order": 20
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.439,
+      "seconds": 0.447,
       "order": 21
     },
     {
       "name": "draw + save street.png",
       "depth": 1,
-      "seconds": 0.338,
+      "seconds": 0.384,
       "order": 22
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.487,
+      "seconds": 0.407,
       "order": 23
     },
     {
       "name": "draw + save topo.png",
       "depth": 1,
-      "seconds": 0.421,
+      "seconds": 0.418,
       "order": 24
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.157,
+      "seconds": 0.163,
       "order": 25
     },
     {
       "name": "draw + save parcels.png",
       "depth": 1,
-      "seconds": 0.563,
+      "seconds": 0.59,
       "order": 26
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.134,
+      "seconds": 0.114,
       "order": 27
     },
     {
       "name": "draw + save parcels_detail.png",
       "depth": 1,
-      "seconds": 0.606,
+      "seconds": 0.523,
       "order": 28
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.257,
+      "seconds": 0.289,
       "order": 29
     },
     {
       "name": "draw + save zoning.png",
       "depth": 1,
-      "seconds": 0.301,
+      "seconds": 0.277,
       "order": 30
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.147,
+      "seconds": 0.151,
       "order": 31
     },
     {
       "name": "draw + save towers_ring.png",
       "depth": 1,
-      "seconds": 0.362,
+      "seconds": 0.345,
       "order": 32
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.246,
+      "seconds": 0.254,
       "order": 33
     },
     {
       "name": "draw + save towers_2mi.png",
       "depth": 1,
-      "seconds": 0.409,
+      "seconds": 0.418,
       "order": 34
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.177,
+      "seconds": 0.135,
       "order": 35
     },
     {
       "name": "draw + save flood.png",
       "depth": 1,
-      "seconds": 0.452,
+      "seconds": 0.433,
       "order": 36
     },
     {
       "name": "basemap tiles",
       "depth": 1,
-      "seconds": 0.144,
+      "seconds": 0.134,
       "order": 37
     },
     {
       "name": "draw + save wetlands.png",
       "depth": 1,
-      "seconds": 0.38,
+      "seconds": 0.479,
       "order": 38
     },
     {
       "name": "report (.docx build)",
       "depth": 0,
-      "seconds": 2.59,
+      "seconds": 2.505,
       "order": 39
     },
     {
       "name": "write summary + trace",
       "depth": 0,
-      "seconds": 0.059,
+      "seconds": 0.068,
       "order": 40
     }
   ],
@@ -273,7 +273,7 @@
       "slept": 0.0,
       "bytes": 0
     },
-    "fwspublicservices.wim.usgs.gov": {
+    "hazards.fema.gov": {
       "calls": 2,
       "cache": 2,
       "network": 0,
@@ -284,7 +284,7 @@
       "slept": 0.0,
       "bytes": 0
     },
-    "hazards.fema.gov": {
+    "fwspublicservices.wim.usgs.gov": {
       "calls": 2,
       "cache": 2,
       "network": 0,

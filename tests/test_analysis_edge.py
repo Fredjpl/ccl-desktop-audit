@@ -319,6 +319,18 @@ def test_ranking_penalises_parcel_that_already_has_a_tower(site):
     assert "tower already on parcel" in top["why"] and rk[0]["owner"] == "NEXT"
 
 
+def test_ranking_adds_a_bonus_for_bordering_the_relo_tower_parcel(site):
+    from da.ranking import BORDERS_RELO_BONUS
+    s = site()
+    s.parcel(-300, -300, 300, 300, owner="CENTRE")
+    s.parcel(300, -300, 900, 300, owner="EAST")        # touches the centre parcel
+    s.parcel(-910, -300, -310, 300, owner="WEST")      # same size, 10 ft away: does not touch
+    rk = {x["owner"]: x for x in _ranked(s)}
+    assert "borders the relo-tower parcel" in rk["EAST"]["why"] and "borders" not in rk["WEST"]["why"]
+    assert rk["EAST"]["rank"] < rk["WEST"]["rank"]
+    assert rk["EAST"]["score"] - rk["WEST"]["score"] >= round(100 * BORDERS_RELO_BONUS) - 1
+
+
 def test_ranking_flags_public_owner(site):
     s = site()
     s.parcel(-300, -300, 300, 300, owner="CITY OF COUNCIL BLUFFS")

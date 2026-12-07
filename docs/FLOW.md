@@ -85,7 +85,10 @@ flowchart TD
     F1 -- yes --> F2{"Separation from dwellings / structures"}
     F2 -- "fails, county" --> X4["Do not pursue"]
     F2 -- "fails, Council Bluffs" --> U1["Unresolved (board may reduce)"]
-    F2 -- ok --> F3{"Buildable area outside flood / wetland?"}
+    F2 -- ok --> F2b{"Client rules: far enough from listed districts / other towers?"}
+    F2b -- "no room left" --> X5["Do not pursue"]
+    F2b -- "only the tower being replaced in the way" --> U4["Unresolved (ask the city)"]
+    F2b -- "ok / no such rule" --> F3{"Buildable area outside flood / wetland?"}
     F3 -- none --> U2["Unresolved (client flood policy)"]
     F3 -- partly --> C1["Condition: keep compound out"]
     F3 -- yes --> F4

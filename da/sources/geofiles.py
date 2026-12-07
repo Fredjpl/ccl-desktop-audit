@@ -93,6 +93,19 @@ def _check_lonlat(feats, name):
 
 
 # ---------------------------------------------------------------- GeoJSON
+def _xy(c):
+    """Keep x, y of every position. ArcGIS exports may write x, y, z, m with m = null, which shapely cannot read."""
+    if isinstance(c, (list, tuple)) and c and isinstance(c[0], (int, float)):
+        return [c[0], c[1]]
+    return [_xy(x) for x in c] if isinstance(c, (list, tuple)) else c
+
+
+def _flat(geom: dict) -> dict:
+    if geom.get("type") == "GeometryCollection":
+        return {**geom, "geometries": [_flat(g) for g in geom.get("geometries") or []]}
+    return {**geom, "coordinates": _xy(geom.get("coordinates"))}
+
+
 def _geojson(d: dict, name: str):
     if d.get("type") == "Feature":
         d = {"type": "FeatureCollection", "features": [d]}
@@ -108,7 +121,7 @@ def _geojson(d: dict, name: str):
     feats, skipped = [], 0
     for f in d.get("features") or []:
         try:
-            g = _polys(shape(f["geometry"])) if f.get("geometry") else None
+            g = _polys(shape(_flat(f["geometry"]))) if f.get("geometry") else None
         except Exception:  # noqa: BLE001
             g = None
         if g is None:

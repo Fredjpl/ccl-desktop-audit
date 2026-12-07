@@ -24,6 +24,7 @@ WEIGHTS = {            # sum = 1.0
     "access": 0.10,      # proxy: the parcel has an assessor situs address (road frontage likely)
     "clean": 0.10,       # fewer conditions (fall-zone letter, flood/wetland edge, elevation note)
 }
+BORDERS_RELO_BONUS = 0.05     # +5 points when the parcel borders the parcel under the existing (relo) tower
 TOP_N = 3
 TOWER_ON_PARCEL_FACTOR = 0.6   # whole score scaled down when a registered tower already stands on the parcel
 PUBLIC = re.compile(r"\b(CITY OF|COUNTY|STATE OF|SCHOOL|DISTRICT|TOWNSHIP|UNITED STATES|DEPT|DEPARTMENT)\b|, CITY O", re.I)
@@ -44,10 +45,14 @@ def _score(ctx, r, centre_parcel_geom) -> dict:
     clean = max(0.0, 1 - 0.34 * len(r.conditions))
     parts = {"proximity": prox, "zoning": zoning, "elevation": elev, "room": room, "access": access, "clean": clean}
     total = sum(WEIGHTS[k] * v for k, v in parts.items())
-    if tower_here:   # SCIP training: "We stay away from towers being already on the property"
-        total *= TOWER_ON_PARCEL_FACTOR
+    # SCIP training names "borders the relo tower parcel" as a reason for a top candidate: a small bonus that breaks
+    # near-ties; it does not outweigh proximity, which already credits a neighbour of the centre parcel
     borders = centre_parcel_geom is not None and r.geom.buffer(1).intersects(centre_parcel_geom) \
         and not r.geom.contains(ctx.center_utm)
+    if borders:
+        total += BORDERS_RELO_BONUS
+    if tower_here:   # SCIP training: "We stay away from towers being already on the property"
+        total *= TOWER_ON_PARCEL_FACTOR
     return {"score": round(100 * total), "parts": parts, "dist_ft": d_ft, "ground_diff_ft": diff, "borders_relo": borders,
             "towers_here": tower_here}
 
@@ -66,7 +71,7 @@ def _why(ctx, r, s) -> str:
     """Only what the table's other columns do not already show (distance, level, ground, tower, score)."""
     bits = [f"{r.candidate_area_sqft / 43560:.1f} ac buildable"]
     if s["borders_relo"]:
-        bits.append("borders the relo-tower parcel")
+        bits.append(f"borders the relo-tower parcel (+{round(BORDERS_RELO_BONUS * 100)})")
     if s["towers_here"]:
         bits.append(f"tower already on parcel ({', '.join(s['towers_here'])}; score x{TOWER_ON_PARCEL_FACTOR})")
     if PUBLIC.search(r.owner):

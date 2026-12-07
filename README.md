@@ -5,8 +5,9 @@ a zoning analysis, a disposition for every parcel that intersects the ring, and 
 every material claim to an input field, a dataset record, or a verified ordinance passage.
 
 Coverage: City of Council Bluffs, City of Oakland and unincorporated Pottawattamie County, Iowa (plus Iowa Code 8C).
-Rings that touch another municipality still run; parcels there come out **Unresolved** with the missing ordinance
-named. The report layout follows the client's most recent DA template (TI-OPP-43986, May 2026).
+Rings that touch another municipality, or lie outside the county, still run; parcels there come out **Unresolved**
+with the missing ordinance or data named, until the client supplies it (a rules workbook filled from the ordinance,
+parcel / zoning / building files; [docs/CLIENT_DATA.md](docs/CLIENT_DATA.md)). The report layout follows the client's most recent DA template (TI-OPP-43986, May 2026).
 
 Each audit also gives:
 - **Primary pursuit candidates**: Pursue landlords ranked by proximity, zoning path, ground elevation, room,
@@ -64,9 +65,6 @@ python -m venv .venv
 
 # re-verify every ordinance quote in kb/ against the source documents
 .venv\Scripts\python -m da.cli kb-check
-
-# compare generated audits with the human baselines -> calibration/comparison.md
-.venv\Scripts\python -m calibration.compare
 ```
 
 `--supplements inputs/supplements.yaml` (default) fills cells that are **blank** in the sheet from a named client
@@ -139,7 +137,7 @@ da/pipeline.py     orchestration, evidence log, per-candidate tower height, site
 da/ranking.py      primary pursuit ranking of Pursue landlords
 da/maps.py         map rendering
 da/report.py       .docx writer
-da/client_data.py client intake: client_data/ folders, fill-in workbook, zoning-rules workbooks, "what to supply next"
+da/client_data.py  client intake: client_data/ folders, fill-in workbook, zoning-rules workbooks, "what to supply next"
 da/sources/geofiles.py  reads client GeoJSON / Shapefile / KML / KMZ (no GIS library)
 da/app.py          local app: HTTP server (standard library), site data, generate jobs
 da/app_static/     the app's page (one HTML file, no build step)
@@ -147,18 +145,18 @@ da/intake.py       checks an uploaded file before it is stored in client_data/
 da/profile.py      per-stage timing (profile.json, profile_report.md)
 da/trace.py        trace.json (statement -> evidence -> raw response) and run manifest
 tests/             pytest suite (see docs/TEST_REPORT.md)
-docs/              flow, fault tolerance, test report
+docs/              methods, flow, fault tolerance, client data, app, performance, test report
 kb/                zoning knowledge base (one YAML per jurisdiction)
 client_data/       files and answers supplied by the client (not in git; see docs/CLIENT_DATA.md)
 Start Desktop Audit app.bat  double-click: opens the local app in the browser
 Generate report.bat  double-click: generate from a console window (no browser)
-calibration/       human baselines, comparison script, SCIP tower-height formula check
+calibration/       per site: the generated audit next to the human DA; baselines, comparison, SCIP formula check
 ```
 
 ## Adding a jurisdiction
 
 Without code: in the app, the missing jurisdiction's task offers the rules template; fill it and upload it with the
-ordinance (or put both in `client_data/_shared/`; docs/CLIENT_DATA.md section 4). Built in (for a jurisdiction used often):
+ordinance (or put both in `client_data/_shared/`; docs/CLIENT_DATA.md section 5). Built in (for a jurisdiction used often):
 
 1. Save the ordinance (PDF or captured text) in `data/ordinances/`.
 2. Write `kb/<name>.yaml` with the district rules; every rule needs an `anchor` copied verbatim from the source.

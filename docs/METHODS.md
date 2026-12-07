@@ -106,7 +106,7 @@ The person filling it does what a human desk auditor does. They are not doing ke
    Pottawattamie A-1 in `kb/pottawattamie_county.yaml`.
 3. **Record each rule with its section, page and a verbatim quote** (the "anchor"). For a use table, the quote is
    the legend or the sentence that gives the letters their meaning, and the table row is copied into the text file.
-   The Sioux City and Carter Lake tests in `_demo_prep/` show this.
+   The Sioux City and Carter Lake tests in `_demo_prep/` (not in git) show this.
 4. **Leave out what is ambiguous, and say so.** Two passages that conflict, or a rule the tool cannot represent,
    are written down as open items. Examples: Carter Lake P-1, where the use matrix says "C" but §167.09.1.B says
    "M-1 and M-2 only"; Council Bluffs `not_reviewed` (airport hazard chapter). The tool reports them; it does not guess.
@@ -160,6 +160,7 @@ inside the ring may hold the tower.
 | 5 | Sliver | – | in-ring area < 0.05 ac | Do not pursue |
 | 6 | Setback from parcel lines | per jurisdiction (below) | parcel shrunk inward by max(setback, 50 ft) | empty → Do not pursue |
 | 7 | Separation from buildings | per jurisdiction (below) | buildings within reach grown by the distance and cut out | empty → Do not pursue (Council Bluffs: Unresolved, the board may reduce it) |
+| 7b | Distance from listed districts / other towers | client rules workbook only (section 4.2a) | district polygons or tower points grown by the distance and cut out | empty → Do not pursue; only the tower being replaced in the way → Unresolved |
 | 8 | Floodplain / wetland | FEMA zones A, AE, AH, AO, AR, A99, V, VE; NWI wetlands | polygons cut out | only wet land left → Unresolved (client policy), or by the client's answer |
 | 9 | Wetland nearby | client SCIP training | buildable area within 150 ft of a wetland | condition (environmental review) |
 | 10 | Guy anchors (towers over 300 ft only) | training: anchors at 80% of H | owner's land shrunk by 0.8 × H | Unresolved (easement question) |
@@ -276,7 +277,10 @@ Pursue parcel), 0–100:
 | Access | 0.10 | 1.0 with an assessor site address, else 0.4 (a stand-in: road access is not tested) |
 | Clean | 0.10 | 1 − 0.34 × number of conditions |
 
-The total is multiplied by 0.6 when a registered tower already stands on the parcel (SCIP training: "We stay away
+A parcel that borders the parcel under the existing tower (the one containing the ring centre) gets +5 points
+(SCIP training: a top candidate "borders the relo tower parcel"). It is a small bonus that breaks near-ties: such a
+parcel is close to the centre and already scores well on proximity. Then the total is multiplied by 0.6 when a
+registered tower already stands on the parcel (SCIP training: "We stay away
 from towers being already on the property"). Ties go to the shorter distance. The report prints each factor's value,
 so a reviewer can re-weigh by hand.
 
@@ -289,7 +293,7 @@ so a reviewer can re-weigh by hand.
 | Quotes | re-found word for word in the ordinance at every run; 54 of 54 for the built-in rules (the 30 county quotes also in the second published copy) | `python -m da.cli kb-check` |
 | Results vs human audits | each of the client's human DAs is compared field by field: district, jurisdiction, tower counts, height, candidates, Pursue / Do not pursue. Every difference is explained as ours, theirs or a data date | `calibration/compare.py`, `calibration/comparison.md` |
 | SCIP height formula | the formula reproduces the SCIP's own tower heights from the SCIP's ground values | same comparison, SCIP section |
-| Edge cases | 257 automated tests, including failed sources, empty answers, conflicts, slivers, straddling parcels | `docs/TEST_REPORT.md` |
+| Edge cases | 259 automated tests, including failed sources, empty answers, conflicts, slivers, straddling parcels | `docs/TEST_REPORT.md` |
 | New city with real rules | Carter Lake: the ordinance, rules workbook and zoning map supplied through the app; 19 of 19 quotes verified; report COMPLETE | `_demo_prep/carter_lake/RESULTS.md` (not in git) |
 
 ---

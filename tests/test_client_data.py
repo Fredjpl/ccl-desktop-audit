@@ -117,6 +117,19 @@ def outside(w, city="Testville"):
 
 
 # ------------------------------------------------------------------ geofiles
+def test_geojson_with_null_m_values_is_read(tmp_path):
+    """ArcGIS exports may write each position as x, y, z, m with m = null (found on the Woodbury County export)."""
+    ring = [[LON - 0.001, LAT - 0.001, 0, None], [LON + 0.001, LAT - 0.001, 0, None],
+            [LON + 0.001, LAT + 0.001, 0, None], [LON - 0.001, LAT - 0.001, 0, None]]
+    d = {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"PIN": "1"}, "geometry": {"type": "Polygon", "coordinates": [ring]}},
+        {"type": "Feature", "properties": {"PIN": "2"}, "geometry": {"type": "MultiPolygon", "coordinates": [[ring]]}}]}
+    f = tmp_path / "m.geojson"
+    f.write_text(json.dumps(d), encoding="utf-8")
+    feats, info = geofiles.read(f)
+    assert [x["props"]["PIN"] for x in feats] == ["1", "2"] and info["skipped"] == 0
+
+
 def test_geojson_wgs84_and_projected(tmp_path):
     g = box(LON - 0.001, LAT - 0.001, LON + 0.001, LAT + 0.001)
     feats, info = geofiles.read(write_geojson(tmp_path / "a.geojson", [(g, {"PIN": "9"})]))

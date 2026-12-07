@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "generated_utc": "2026-12-07T04:45:29Z",
-    "code_version": "6685925-dirty",
+    "generated_utc": "2026-12-07T09:29:52Z",
+    "code_version": "8f1afc4-dirty",
     "cache_mode": "auto",
     "python": "3.11.9",
     "input": {
@@ -1772,7 +1772,7 @@
       "kind": "derived",
       "title": "Run record",
       "source": "this tool",
-      "locator": "code version 6685925-dirty; cache mode auto",
+      "locator": "code version 8f1afc4-dirty; cache mode auto",
       "quote": "Data-source requests and raw responses for this run are in data/cache (see trace.json); re-running with --mode offline replays them exactly."
     },
     "E3": {
@@ -1949,7 +1949,7 @@
       "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
       "locator": "raster tiles behind the map; no test or disposition uses them",
       "quote": "Tiles (C) Esri -- Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
-      "retrieved": "2026-12-06"
+      "retrieved": "2026-12-07"
     },
     "E20": {
       "id": "E20",
@@ -1958,7 +1958,7 @@
       "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer",
       "locator": "raster tiles behind the map; no test or disposition uses them",
       "quote": "Tiles (C) Esri -- Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012",
-      "retrieved": "2026-12-06"
+      "retrieved": "2026-12-07"
     },
     "E21": {
       "id": "E21",
@@ -1967,7 +1967,7 @@
       "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer",
       "locator": "raster tiles behind the map; no test or disposition uses them",
       "quote": "Tiles (C) Esri -- Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community",
-      "retrieved": "2026-12-06"
+      "retrieved": "2026-12-07"
     },
     "E22": {
       "id": "E22",
@@ -1976,7 +1976,7 @@
       "source": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer",
       "locator": "raster tiles behind the map; no test or disposition uses them",
       "quote": "Tiles (C) Esri -- Esri, DeLorme, NAVTEQ",
-      "retrieved": "2026-12-06"
+      "retrieved": "2026-12-07"
     },
     "E23": {
       "id": "E23",

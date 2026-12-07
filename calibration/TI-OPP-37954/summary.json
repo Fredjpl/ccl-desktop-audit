@@ -1219,7 +1219,7 @@
       "district": "R-1",
       "level": 4,
       "tower_h": 150,
-      "score": 66,
+      "score": 71,
       "parts": {
         "proximity": 0.8,
         "zoning": 0.4,
@@ -1232,8 +1232,32 @@
       "ground_diff_ft": -25,
       "acres": 2.85,
       "n_pursue_parcels": 1,
-      "why": "2.8 ac buildable; borders the relo-tower parcel; no situs address - check access; 1 condition(s)",
+      "why": "2.8 ac buildable; borders the relo-tower parcel (+5); no situs address - check access; 1 condition(s)",
       "rank": 1
+    },
+    {
+      "letter": "BZ",
+      "owner": "WEIKERT, BRET R-JESSIE L",
+      "pin": "754319226002",
+      "jurisdiction": "council_bluffs",
+      "district": "R-1",
+      "level": 4,
+      "tower_h": 170,
+      "score": 52,
+      "parts": {
+        "proximity": 0.54,
+        "zoning": 0.4,
+        "elevation": 0.27,
+        "room": 0.14,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 447,
+      "ground_diff_ft": -44,
+      "acres": 0.14,
+      "n_pursue_parcels": 1,
+      "why": "0.1 ac buildable; borders the relo-tower parcel (+5); 1 condition(s)",
+      "rank": 2
     },
     {
       "letter": "CL",
@@ -1257,30 +1281,6 @@
       "acres": 7.37,
       "n_pursue_parcels": 2,
       "why": "7.4 ac buildable; tower already on parcel (ASR 1228914, ASR 1206271; score x0.6); public owner - lease needs a council/board vote; no situs address - check access",
-      "rank": 2
-    },
-    {
-      "letter": "BZ",
-      "owner": "WEIKERT, BRET R-JESSIE L",
-      "pin": "754319226002",
-      "jurisdiction": "council_bluffs",
-      "district": "R-1",
-      "level": 4,
-      "tower_h": 170,
-      "score": 47,
-      "parts": {
-        "proximity": 0.54,
-        "zoning": 0.4,
-        "elevation": 0.27,
-        "room": 0.14,
-        "access": 1.0,
-        "clean": 0.66
-      },
-      "dist_ft": 447,
-      "ground_diff_ft": -44,
-      "acres": 0.14,
-      "n_pursue_parcels": 1,
-      "why": "0.1 ac buildable; borders the relo-tower parcel; 1 condition(s)",
       "rank": 3
     },
     {
@@ -1291,7 +1291,7 @@
       "district": "R-2",
       "level": 4,
       "tower_h": 215,
-      "score": 40,
+      "score": 45,
       "parts": {
         "proximity": 0.49,
         "zoning": 0.4,
@@ -1304,8 +1304,32 @@
       "ground_diff_ft": -67,
       "acres": 0.48,
       "n_pursue_parcels": 1,
-      "why": "0.5 ac buildable; borders the relo-tower parcel; 4 condition(s)",
+      "why": "0.5 ac buildable; borders the relo-tower parcel (+5); 4 condition(s)",
       "rank": 4
+    },
+    {
+      "letter": "CJ",
+      "owner": "ZIMMER, MATTHEW LEE AND KACI",
+      "pin": "754318454007",
+      "jurisdiction": "council_bluffs",
+      "district": "R-3",
+      "level": 4,
+      "tower_h": 170,
+      "score": 41,
+      "parts": {
+        "proximity": 0.22,
+        "zoning": 0.4,
+        "elevation": 0.28,
+        "room": 0.05,
+        "access": 1.0,
+        "clean": 0.66
+      },
+      "dist_ft": 760,
+      "ground_diff_ft": -43,
+      "acres": 0.05,
+      "n_pursue_parcels": 1,
+      "why": "0.0 ac buildable; borders the relo-tower parcel (+5); 1 condition(s)",
+      "rank": 5
     },
     {
       "letter": "AI",
@@ -1329,30 +1353,6 @@
       "acres": 0.05,
       "n_pursue_parcels": 1,
       "why": "0.0 ac buildable; 1 condition(s)",
-      "rank": 5
-    },
-    {
-      "letter": "CJ",
-      "owner": "ZIMMER, MATTHEW LEE AND KACI",
-      "pin": "754318454007",
-      "jurisdiction": "council_bluffs",
-      "district": "R-3",
-      "level": 4,
-      "tower_h": 170,
-      "score": 36,
-      "parts": {
-        "proximity": 0.22,
-        "zoning": 0.4,
-        "elevation": 0.28,
-        "room": 0.05,
-        "access": 1.0,
-        "clean": 0.66
-      },
-      "dist_ft": 760,
-      "ground_diff_ft": -43,
-      "acres": 0.05,
-      "n_pursue_parcels": 1,
-      "why": "0.0 ac buildable; borders the relo-tower parcel; 1 condition(s)",
       "rank": 6
     },
     {
@@ -1387,7 +1387,7 @@
       "district": "R-1",
       "level": 4,
       "tower_h": 190,
-      "score": 27,
+      "score": 32,
       "parts": {
         "proximity": 0.05,
         "zoning": 0.4,
@@ -1400,7 +1400,7 @@
       "ground_diff_ft": -65,
       "acres": 0.02,
       "n_pursue_parcels": 1,
-      "why": "0.0 ac buildable; borders the relo-tower parcel; 1 condition(s)",
+      "why": "0.0 ac buildable; borders the relo-tower parcel (+5); 1 condition(s)",
       "rank": 8
     },
     {

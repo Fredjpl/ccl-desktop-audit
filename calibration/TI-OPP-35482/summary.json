@@ -337,7 +337,7 @@
       "district": "R-1",
       "level": 4,
       "tower_h": 135,
-      "score": 82,
+      "score": 87,
       "parts": {
         "proximity": 0.83,
         "zoning": 0.4,
@@ -350,7 +350,7 @@
       "ground_diff_ft": -5,
       "acres": 3.27,
       "n_pursue_parcels": 1,
-      "why": "3.3 ac buildable; borders the relo-tower parcel",
+      "why": "3.3 ac buildable; borders the relo-tower parcel (+5)",
       "rank": 1
     },
     {

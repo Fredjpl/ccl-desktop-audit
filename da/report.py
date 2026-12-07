@@ -19,7 +19,7 @@ from docx.shared import Pt, Inches, RGBColor
 
 from . import analysis
 from .pipeline import LEVEL_LABEL
-from .ranking import WEIGHTS as RANK_WEIGHTS
+from .ranking import BORDERS_RELO_BONUS as RANK_BORDERS, WEIGHTS as RANK_WEIGHTS
 
 PROP_CLASS = {"A": "agricultural", "R": "residential", "C": "commercial", "I": "industrial", "E": "exempt/public",
               "M": "multi-residential", "X": "exempt"}
@@ -441,6 +441,8 @@ def build(ctx, maps: dict, out_path: Path) -> Path:
         "Guy-anchor room is tested only above 300 ft.",
         "Primary pursuit ranking orders outreach only; it does not change any disposition. Weights: "
         + ", ".join(f"{k} {int(v * 100)}%" for k, v in RANK_WEIGHTS.items())
+        + f"; +{round(RANK_BORDERS * 100)} points when the parcel borders the relo-tower parcel (SCIP training: a top "
+          "candidate 'borders the relo tower parcel')"
         + "; the score is multiplied by 0.6 when a registered tower already stands on the parcel (SCIP training: "
           "Tinlam stays away from parcels that already carry a tower).",
         f"Compound: {analysis.COMPOUND_FT} x {analysis.COMPOUND_FT} ft lease area centred on the tower; the tower base must "

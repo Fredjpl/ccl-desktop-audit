@@ -530,7 +530,7 @@
       "district": "A-2",
       "level": 2,
       "tower_h": 450,
-      "score": 75,
+      "score": 80,
       "parts": {
         "proximity": 0.37,
         "zoning": 1.0,
@@ -543,7 +543,7 @@
       "ground_diff_ft": 9,
       "acres": 3.61,
       "n_pursue_parcels": 7,
-      "why": "3.6 ac buildable; borders the relo-tower parcel; no situs address - check access",
+      "why": "3.6 ac buildable; borders the relo-tower parcel (+5); no situs address - check access",
       "rank": 1
     },
     {

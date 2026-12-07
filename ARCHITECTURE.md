@@ -24,7 +24,7 @@ no keys. Parcel records also carry zoning fields, which are used as a cross-chec
 | Narrative text | code templates | - | no model at run time, so no invented facts |
 | Final review, outreach, ring drive | human | - | Unresolved table is the hand-off list |
 
-No LLM runs inside the pipeline. That is deliberate: rules for two jurisdictions are few, stable and checkable,
+No LLM runs inside the pipeline. That is deliberate: rules for the few jurisdictions involved are stable and checkable,
 and a deterministic run is reproducible in the demo. Models were used where they help most and are checked:
 drafting the KB from the ordinance text, with every quote machine-verified against the source.
 
