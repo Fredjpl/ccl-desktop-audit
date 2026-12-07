@@ -580,6 +580,12 @@ def _fit(ctx, res: ParcelResult, H, bldgs, dwell_pins, flood, wet):
                                    f"({sep_txt}).")
             return
 
+    # Client rules of two more shapes: distance from listed districts, distance from other towers
+    if gj is not None:
+        t_sep = _extra_separations(ctx, res, gj, H, t_sep)
+        if t_sep is None:
+            return
+
     # Floodplain / wetlands - constraints, not prohibitions (client policy dependent)
     t_dry = t_sep
     flood_hit = flood is not None and not flood.is_empty and t_sep.intersects(flood)
@@ -653,6 +659,96 @@ def _fit(ctx, res: ParcelResult, H, bldgs, dwell_pins, flood, wet):
             _decide(res, "Unresolved", None)
         else:
             _decide(res, "Pursue", None)
+
+
+RELO_FT = 300    # a registered tower this close to ring centre is the existing (relocation) site, as in the report
+
+
+def _small(g) -> bool:
+    return g.is_empty or g.area < 1
+
+
+def _district_polys(ctx) -> list[tuple[str, object]]:
+    """(district code, UTM polygon) from the client zoning map, else from the zoning column of the client parcels."""
+    if getattr(ctx, "client_zoning", None):
+        return [(str(f["props"].get("district") or "").strip(), f["geom_utm"]) for f in ctx.client_zoning]
+    return [(str(f["props"]["CLIENT_ZONING"]).strip(), f["geom_utm"]) for f in ctx.parcels_all
+            if f["props"].get("CLIENT_ZONING")]
+
+
+def _extra_separations(ctx, res, j, H, area):
+    """'X ft from any <listed> district' and 'X ft from other towers' (client rules workbook). Same method as the
+    building separation: grow what must be kept away from by X and cut it out of the buildable area. Returns the
+    area left, or None when the parcel is decided (Do not pursue) here."""
+    from .client_data import dist_ft
+    from .geo import to_utm
+    d_ft, prot = dist_ft(j.raw.get("separation_districts"), H), set(j.raw.get("protected_districts") or ())
+    if d_ft and prot:
+        if "separation_districts" in j.general:
+            res.cites.append(ctx.cite_prov(j.general["separation_districts"]))
+        zones = _district_polys(ctx)
+        names = ", ".join(sorted(prot))
+        if not zones:
+            res.unresolved.append({
+                "missing": f"District map for the {d_ft:.0f} ft distance from {names} ({j.name})",
+                "why": f"{j.name} requires {d_ft:.0f} ft from the {names} district(s), but no zoning map or district "
+                       f"column was supplied, so the distance could not be measured.",
+                "next": f"Upload {j.name}'s zoning map (GIS file), then generate again."})
+            if not res.disposition:
+                _decide(res, "Unresolved", None)
+        else:
+            near = [(c, g) for c, g in zones if c in prot and g.distance(area) < m(d_ft)]
+            if near:
+                left = area.difference(unary_union([g for _, g in near]).buffer(m(d_ft)))
+                if _small(left):
+                    hit = ", ".join(sorted({c for c, _ in near}))
+                    own = f" The parcel itself is in {res.district}." if res.district in prot else ""
+                    _decide(res, None, f"Every candidate base point is within {d_ft:.0f} ft of a {hit} district "
+                                       f"({j.name} client-supplied rules: {d_ft:.0f} ft from {names}).{own}")
+                    return None
+                area = left
+    t_ft = dist_ft(j.raw.get("separation_towers"), H)
+    if t_ft:
+        if "separation_towers" in j.general:
+            res.cites.append(ctx.cite_prov(j.general["separation_towers"]))
+        if (getattr(ctx, "sources", {}).get("asr") or {}).get("status") == "failed":
+            res.unresolved.append({
+                "missing": f"Distance from other towers ({t_ft:.0f} ft, {j.name})",
+                "why": "The FCC tower registrations could not be read, so the distance to other towers is unknown.",
+                "next": "Generate again later, or check the FCC ASR map by hand."})
+            if not res.disposition:
+                _decide(res, "Unresolved", None)
+            return area
+        res.cites.append(ctx.ev_asr.id)
+        towers = sorted(ctx.towers, key=lambda t: t["dist_ft"])
+        relo = towers[0] if towers and towers[0]["dist_ft"] <= RELO_FT else None
+        pts = [(t, to_utm(Point(t["lon"], t["lat"]))) for t in towers]
+        others = [(t, p) for t, p in pts if t is not relo and p.distance(area) < m(t_ft)]
+        left = area.difference(unary_union([p for _, p in others]).buffer(m(t_ft))) if others else area
+        if _small(left):
+            regs = ", ".join(f"ASR {t['reg']}" for t, _ in others[:3])
+            _decide(res, None, f"Every candidate base point is within {t_ft:.0f} ft of {len(others)} registered "
+                               f"tower(s) ({regs}; {j.name} client-supplied rules).")
+            return None
+        if relo is not None:
+            rp = next(p for t, p in pts if t is relo)
+            if rp.distance(left) < m(t_ft):
+                left2 = left.difference(rp.buffer(m(t_ft)))
+                if _small(left2):
+                    res.unresolved.append({
+                        "missing": f"Whether the tower being replaced counts for the {t_ft:.0f} ft tower distance",
+                        "why": f"The only tower within {t_ft:.0f} ft of every buildable point is the existing site "
+                               f"(ASR {relo['reg']}, {relo['dist_ft']} ft from ring centre), which this new tower is "
+                               f"meant to replace.",
+                        "next": f"Ask {j.name} whether the distance applies to a tower that will be removed."})
+                    if not res.disposition:
+                        _decide(res, "Unresolved", None)
+                    return left
+                res.conditions.append(f"Kept {t_ft:.0f} ft from the existing tower (ASR {relo['reg']}) as well, "
+                                      f"although it is the site being replaced ({j.name} client-supplied rules).")
+                left = left2
+        area = left
+    return area
 
 
 def _decide(res: ParcelResult, disp, reason):

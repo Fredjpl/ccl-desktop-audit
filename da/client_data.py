@@ -629,10 +629,18 @@ GEN_ITEMS = [   # key, label, how to write the value
     ("setback", "Tower setback from the host parcel's lines", "feet (e.g. 50), or H = tower height, or 110%H"),
     ("separation_dwellings", "Minimum distance from dwellings (homes)", "feet, or H, or 300%H; blank = none"),
     ("separation_buildings", "Minimum distance from any building", "feet, or H; blank = none"),
+    ("separation_districts", "Minimum distance from the districts marked 'Yes' in the last column of the Districts "
+                             "sheet (e.g. 'from any residential district')", "feet, or H, or n%H; blank = none"),
+    ("separation_towers", "Minimum distance from other towers (FCC-registered)", "feet, or H, or n%H; blank = none"),
     ("approval_conditional", "Who approves a conditional / special use", "text (e.g. Board of Adjustment)"),
 ]
 DIST_HEAD = ["District code", "District name", "Towers allowed?", "By right up to (ft)", "Section", "Page",
-             "Quote from the ordinance (word for word)"]
+             "Quote from the ordinance (word for word)", "Keep towers away from this district? (Yes)"]
+DIST_LABEL = {"setback": "Tower setback from the host parcel's lines", "separation_dwellings": "Minimum distance from dwellings (homes)",
+              "separation_buildings": "Minimum distance from any building",
+              "separation_districts": "Minimum distance from the listed districts",
+              "separation_towers": "Minimum distance from other towers"}
+DIST_RULES = tuple(DIST_LABEL)
 ALLOWED = ["By right", "Conditional", "By right up to height, conditional above", "Not allowed"]
 
 
@@ -696,8 +704,8 @@ def write_rules_template(name: str, applies_to: str):
     _answer_cols(ws2, [4, 5, 6, 7], 2, 1 + len(GEN_ITEMS))
     ws3 = wb.create_sheet("Districts")
     ws3.append(DIST_HEAD)
-    _style(ws3, [12, 30, 30, 14, 12, 7, 70], 1)
-    _answer_cols(ws3, list(range(1, 8)), 2, 40)
+    _style(ws3, [12, 30, 30, 14, 12, 7, 70, 22], 1)
+    _answer_cols(ws3, list(range(1, 9)), 2, 40)
     dv = DataValidation(type="list", formula1='"' + ",".join(ALLOWED) + '"', allow_blank=True)
     ws3.add_data_validation(dv)
     dv.add("C2:C200")
@@ -814,9 +822,11 @@ def load_rules_file(p: Path, out: dict, problems: list):
                 continue
             raw[k] = d
         general[k] = prov(k, r[4], r[5], r[6], topic=label)
-    districts = {}
+    districts, protected = {}, set()
     for r in dist:
-        code, dname, allowed, upto, sec, page, quote = (list(r) + [None] * 7)[:7]
+        code, dname, allowed, upto, sec, page, quote, away = (list(r) + [None] * 8)[:8]
+        if str(away or "").strip().lower() in ("yes", "y", "x", "true"):
+            protected.add(str(code).strip())
         a = str(allowed).strip().lower()
         d = {"name": f"{dname or code} ({code})" if dname else str(code)}
         if a.startswith("not"):
@@ -842,12 +852,18 @@ def load_rules_file(p: Path, out: dict, problems: list):
         problems.append(f"{rel}: 'applies_to' must be 'City: <name>' or 'County: <name>'; rules not used")
         return
     raw["max_height_ft"] = raw.get("max_height_ft")
+    raw["protected_districts"] = protected
+    if raw.get("separation_districts") and not protected:
+        problems.append(f"{rel}: 'separation_districts' is set but no district is marked 'Yes' in the last column of "
+                        f"the Districts sheet, so it applies to none")
     appr = raw.get("approval_conditional") or "conditional / special use approval"
     process = {"by_right": {"level": 2, "label": "Building permit (by-right use, per client-supplied rules)"},
                "conditional": {"level": 4, "label": f"{appr} (per client-supplied rules)"}}
     raw["permitting"] = {
         "height_eval": f"{'Maximum ' + format(raw['max_height_ft'], '.0f') + ' ft' if raw.get('max_height_ft') else 'No height limit given'} (client-supplied rules).",
-        "setbacks_eval": "; ".join(f"{lab}: {_fmt_dist(raw.get(k))}" for k, lab, _ in GEN_ITEMS[1:4]),
+        "setbacks_eval": "; ".join(f"{DIST_LABEL[k]}: {_fmt_dist(raw.get(k))}" for k, lab, _ in GEN_ITEMS if k in DIST_RULES
+                                   and (k in ("setback", "separation_dwellings", "separation_buildings") or raw.get(k)))
+                         + (f" (districts: {', '.join(sorted(protected))})" if raw.get("separation_districts") and protected else ""),
         "zoning_map": "Client-supplied zoning map / district answers (client_data/).",
         "timeframe": "Not given in the client-supplied rules - confirm with staff."}
     source = {"title": str(info.get("ordinance_title") or name + " ordinance"),

@@ -20,7 +20,7 @@ Contents
 ## 1. The core idea in one paragraph
 
 The tool does **not** read ordinances with keywords or AI at run time. Each ordinance is turned **once** into
-structured rules (district → towers allowed or not, maximum height, setback, separation). A person writes them,
+structured rules (district → towers allowed or not, maximum height, setback, separations). A person writes them,
 helped by an AI coding agent. Every rule carries a **word-for-word quote** from the ordinance. At every run, the code
 re-opens the ordinance file and checks that each quote is really there. The rules are then applied to the parcels
 with plain geometry: polygons, distances and areas in metres. Every step is deterministic: the same inputs always
@@ -192,6 +192,22 @@ the best level among its Pursue parcels.
 
 Buildings on the host parcel itself count as well, because the rules do not exempt them.
 
+### 4.2a Distance from listed districts and from other towers (client workbook only)
+
+`analysis._extra_separations`, run after the building separation and before flood. Same pattern as every other
+distance test: buffer what must be avoided by the distance, subtract it from the buildable area, see what is left.
+
+| Rule (General rules sheet) | What is avoided | If nothing is left | If the data is missing |
+|---|---|---|---|
+| `separation_districts` (feet, H or n%H) | every zoning polygon whose district is marked "Yes" in the 8th Districts column. Polygons come from the client zoning map, otherwise from the client parcels' ZONING | Do not pursue: "Every candidate base point is within X ft of a … district", plus "The parcel itself is in …" when its own district is listed | Unresolved: no district map to measure from |
+| `separation_towers` (feet, H or n%H) | every FCC ASR tower within 2 mi (dismantled ones excluded), as a point | Do not pursue, naming the ASR numbers | Unresolved if the ASR lookup failed |
+
+The tower being replaced (the nearest ASR tower within 300 ft of the ring centre) is treated apart: the code says
+"other towers", and it is a question for the city whether the tower being replaced counts. If only that tower blocks
+the parcel, the parcel is Unresolved ("Whether the tower being replaced counts…"). Otherwise the tool keeps the
+distance from it as well and adds a condition saying so. A workbook that sets `separation_districts` but marks no
+district is reported as a problem.
+
 ### 4.3 Buildings the footprint layer misses
 
 `pipeline._check_buildings`. A footprint layer that answers does not prove there is no house. For every parcel the
@@ -273,7 +289,7 @@ so a reviewer can re-weigh by hand.
 | Quotes | re-found word for word in the ordinance at every run; 54 of 54 for the built-in rules (the 30 county quotes also in the second published copy) | `python -m da.cli kb-check` |
 | Results vs human audits | each of the client's human DAs is compared field by field: district, jurisdiction, tower counts, height, candidates, Pursue / Do not pursue. Every difference is explained as ours, theirs or a data date | `calibration/compare.py`, `calibration/comparison.md` |
 | SCIP height formula | the formula reproduces the SCIP's own tower heights from the SCIP's ground values | same comparison, SCIP section |
-| Edge cases | 254 automated tests, including failed sources, empty answers, conflicts, slivers, straddling parcels | `docs/TEST_REPORT.md` |
+| Edge cases | 257 automated tests, including failed sources, empty answers, conflicts, slivers, straddling parcels | `docs/TEST_REPORT.md` |
 | New city with real rules | Carter Lake: the ordinance, rules workbook and zoning map supplied through the app; 19 of 19 quotes verified; report COMPLETE | `_demo_prep/carter_lake/RESULTS.md` (not in git) |
 
 ---
@@ -283,10 +299,9 @@ so a reviewer can re-weigh by hand.
 - **Rules are written by a person, not extracted by the code.** The quote check proves a quote exists, not that it
   was read correctly or that nothing else applies. A reviewer's sign-off (`filled_by`) is required.
 - **Rule types are fixed:** use permission by district, height cap, setback (feet or % of H), separation from
-  dwellings or buildings. Rules of other shapes are written down as open items, not applied. Examples:
-  - "200 ft from any residential **district**" (Sioux City);
-  - "200 ft from other towers";
-  - "the setback of the underlying district" (as a third alternative).
+  dwellings or buildings, distance from listed districts, distance from other towers (the last two added in v0.8,
+  section 4.2a). Rules of other shapes are written down as open items, not applied. Example: "the setback of the
+  underlying district" (as a third alternative).
 - **Dwellings vs other buildings:** only Council Bluffs uses the assessor's dwelling value. In the county and in
   client-supplied rules, every footprint counts, which is stricter than a "dwellings only" rule. In an industrial
   area this can exclude parcels a person would keep (Carter Lake test).

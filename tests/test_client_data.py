@@ -15,7 +15,8 @@ from da.sources import geofiles
 from tests.test_pipeline_faults import World, row, run, LAT, LON  # noqa: F401 - fixture helpers
 from da import pipeline
 from da.sources import arcgis, http
-from da.geo import to_wgs
+from da.geo import ft, to_utm, to_wgs
+from shapely.geometry import Point
 
 
 # ------------------------------------------------------------------ helpers
@@ -251,6 +252,94 @@ def test_client_rules_make_a_generic_city(world):
     assert j.kind == "generic_city" and r.district == "I-1" and r.permission == "by_right"
     assert all(p.verified for p in [*j.general.values(), j.districts["I-1"]["by_right_prov"]])
     assert "rules:City of Testville" not in [n["key"] for n in ctx.needs]
+
+
+def add_rules(p, general, protected=()):
+    """Add general rules (key -> (value, quote)) to a filled rules workbook, put each quote in the ordinance file,
+    and mark the protected districts 'Yes' in the Districts sheet's last column."""
+    code = cd.CLIENT_DIR / "_shared" / "ordinances" / "code.txt"
+    code.write_text(code.read_text(encoding="utf-8") + " " + " ".join(q for _, q in general.values()), encoding="utf-8")
+    wb = openpyxl.load_workbook(p)
+    ws = wb["General rules"]
+    for r in range(1, ws.max_row + 1):
+        if ws.cell(r, 1).value in general:
+            v, q = general[ws.cell(r, 1).value]
+            ws.cell(r, 4).value, ws.cell(r, 5).value, ws.cell(r, 7).value = v, "25.12", q
+    ws = wb["Districts"]
+    for r in range(2, ws.max_row + 1):
+        if ws.cell(r, 1).value in protected:
+            ws.cell(r, 8).value = "Yes"
+    wb.save(p)
+
+
+def _far_building(world):
+    write_geojson(cd.site_dir("TI-OPP-T") / "buildings" / "b.geojson",
+                  [(to_wgs(world.g(1400, 1400, 1450, 1450)), {"ID": 1})])
+
+
+def _district_site(world, sep_ft):
+    outside(world)
+    _far_building(world)
+    write_geojson(cd.site_dir("TI-OPP-T") / "parcels" / "p.geojson",
+                  [(to_wgs(world.g(-1500, 0, 1500, 1500)), {"PIN": "N1", "OWNER": "NORTH", "ZONING": "I-1"})])
+    write_geojson(cd.site_dir("TI-OPP-T") / "zoning_map" / "z.geojson",
+                  [(to_wgs(world.g(-1500, -1500, 1500, 0)), {"ZONING": "R-1"}),
+                   (to_wgs(world.g(-1500, 0, 1500, 1500)), {"ZONING": "I-1"})])
+    p = fill_rules("City of Testville", "City: Testville", [("I-1", "By right up to (ft)", 150), ("R-1", "Not allowed", None)])
+    add_rules(p, {"separation_districts": (sep_ft, f"Towers shall be at least {sep_ft} feet from any residential district.")},
+              protected=("R-1",))
+    return world.g(-1500, -1500, 1500, 0)
+
+
+def test_distance_from_a_listed_district_moves_or_blocks_the_tower(world):
+    r1 = _district_site(world, 200)
+    ctx = run()
+    r = next(x for x in ctx.results if x.pin == "N1")
+    j = ctx.kb[r.jurisdiction]
+    assert j.raw["protected_districts"] == {"R-1"} and j.general["separation_districts"].verified
+    assert r.disposition == "Pursue", (r.unresolved, r.reasons)
+    assert ft(r.candidate_pt.distance(r1)) >= 199     # 100 ft without the rule
+    _district_site(world, 2000)
+    r = next(x for x in run().results if x.pin == "N1")
+    assert r.disposition == "Do not pursue" and any("2000 ft of a R-1 district" in x for x in r.reasons)
+
+
+def test_template_has_the_district_and_tower_distance_rows(world):
+    p = cd.write_rules_template("City of Testville", "City: Testville")
+    wb = openpyxl.load_workbook(p)
+    keys = [wb["General rules"].cell(r, 1).value for r in range(1, wb["General rules"].max_row + 1)]
+    assert "separation_districts" in keys and "separation_towers" in keys
+    assert "Keep towers away" in str(wb["Districts"].cell(1, 8).value)
+
+
+def _tower(world, dx, dy, reg):
+    p = to_wgs(world.g(dx, dy, dx + 1, dy + 1)).centroid
+    return {"reg": reg, "lat": p.y, "lon": p.x, "dist_ft": round((dx * dx + dy * dy) ** 0.5), "status_code": "C",
+            "status": "Constructed", "owner": "T", "type": "MTOWER", "overall_agl_ft": 150, "height_ft": 150,
+            "ground_ft": 1200, "constructed": "", "dismantled": "", "address": "", "city": ""}
+
+
+def _tower_site(world, monkeypatch, sep_ft, towers):
+    outside(world)
+    _far_building(world)
+    write_geojson(cd.site_dir("TI-OPP-T") / "parcels" / "p.geojson",
+                  [(to_wgs(world.g(-1500, 0, 1500, 1500)), {"PIN": "N1", "OWNER": "NORTH", "ZONING": "I-1"})])
+    p = fill_rules("City of Testville", "City: Testville", [("I-1", "By right up to (ft)", 150)])
+    add_rules(p, {"separation_towers": (sep_ft, f"Towers shall be at least {sep_ft} feet from other towers.")})
+    monkeypatch.setattr(pipeline.fcc_asr, "towers_near", lambda *a, **k: (towers, "2026-12-01"))
+    return next(x for x in run().results if x.pin == "N1")
+
+
+def test_distance_from_other_towers(world, monkeypatch):
+    t = _tower(world, 0, 250, "111")
+    r = _tower_site(world, monkeypatch, 300, [_tower(world, 0, 0, "999"), t])
+    tp = to_utm(Point(t["lon"], t["lat"]))
+    assert r.disposition == "Pursue" and ft(r.candidate_pt.distance(tp)) >= 299
+    # only the existing site (the tower being replaced) is in the way -> a question for the city, not a no
+    r = _tower_site(world, monkeypatch, 1600, [_tower(world, 0, 0, "999")])
+    assert r.disposition == "Unresolved" and any("tower being replaced" in u["missing"] for u in r.unresolved)
+    r = _tower_site(world, monkeypatch, 1600, [_tower(world, 0, 0, "999"), _tower(world, 0, 500, "111")])
+    assert r.disposition == "Do not pursue" and any("ASR 111" in x for x in r.reasons)
 
 
 def test_rules_without_filled_by_are_not_used(world):

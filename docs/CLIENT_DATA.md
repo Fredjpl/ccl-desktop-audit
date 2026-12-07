@@ -106,7 +106,10 @@ When a ring lies in a jurisdiction with no built-in rules (for example Sioux Cit
 3. **Districts** sheet: one row per district:
    - towers allowed? (By right / Conditional / By right up to a height / Not allowed);
    - the section;
-   - the quote, word for word.
+   - the quote, word for word;
+   - last column, "Keep towers away from this district?": write `Yes` for each district the ordinance keeps towers
+     away from (e.g. "200 feet from any residential district"). The distance goes in `separation_districts` on the
+     General rules sheet. `separation_towers` there is the distance from other FCC-registered towers.
 
 When the report is generated, every quote is searched for in the ordinance file. A quote that is not found is
 marked "not verified" in the report. A workbook without `filled_by` is not used.
